@@ -127,7 +127,7 @@ function drawParts() {
 }
 // 참고값에서 온 부위인지. 비율을 고치면 참고값으로 보지 않는다
 const isRef = p => !!p.ref && num(p.rate) === num(p.ref.v);
-const badge = p => !p.ref ? '' : isRef(p) ? `참고값, 감정 전 추정 (${esc(p.ref.g)}급, ${esc(p.ref.n)}, 직업계수 ${esc(p.ref.c)}). ${esc(p.ref.s)}` : `직접 수정함 (참고값 ${esc(p.ref.v)}%에서)`;
+const badge = p => !p.ref ? '' : isRef(p) ? `참고값, 감정 전 추정 (${esc(p.ref.g)}, ${esc(p.ref.n)}, ${esc(p.ref.c)}). ${esc(p.ref.s)}` : `직접 수정함 (참고값 ${esc(p.ref.v)}%에서)`;
 function drawPays() {
   $('pays').innerHTML = pays.map((p, i) => rowBox('b', i, '지급 내역', `<label for="gj-btype${i}" class="full">급여 종류<select id="gj-btype${i}" data-r="${i}" data-f="type">${Object.entries(PAYS).map(([k, v]) => `<option value="${k}"${p.type === k ? ' selected' : ''}>${v[0]}</option>`).join('')}</select></label>` + cell('b', i, 'amt', p.amt, '지급액(원)', 'class="m" inputmode="numeric"', 'full') + cell('b', i, 'from', p.from, '기간 시작', 'type="date"') + cell('b', i, 'to', p.to, '기간 끝', 'type="date"'))).join('');
 }
@@ -337,22 +337,23 @@ function drawMl() {
   if (found && found.set.it.length === 1) pick = 0;
   $('mlist').innerHTML = !on ? '' : found.set.it.map((it, i) => { const S = C.map(c => stat(it, c)), s = S.find(e => e[1]) || S[0]; return `<label for="gj-mi${i}"${i === pick ? ' class="picked"' : ''}><input type="radio" name="gj-mi" id="gj-mi${i}" value="${i}"${i === pick ? ' checked' : ''}><span>${it.s}</span><b>${fmt(it.v[C[0] - 1], it.v[C[C.length - 1] - 1])}</b><span class="hint">${it.c ? it.c + '. ' : ''}${s[1] && C.length > 1 ? `계수 ${C[S.indexOf(s)]}은 ` : ''}${s[0]}${s[1] ? `: <a href="${LAW(s[2])}">${s[1]}</a>` : ''}</span></label>`; }).join('');
 }
-// 지금 입력에 부위 하나를 더한 목록. 한 칸에 넣은 상실률이 있으면 부위로 옮겨 함께 계산한다
-function withPart(p) {
+// 지금 입력에 부위 목록을 더한 결과. 한 칸에 넣은 상실률이 있으면 부위로 옮겨 함께 계산한다
+function withParts(addList) {
   const L = parts.filter(q => num(q.rate) || String(q.name ?? '').trim()), old = [];
   if (!L.some(q => num(q.rate))) {
     const pre = $('preexist').value, tt = $('tempTerm').value;
     if (num($('loss').value)) old.push({ name: '앞서 넣은 영구장해', rate: $('loss').value, pre, type: '' });
     if (num($('tempLoss').value)) old.push({ name: '앞서 넣은 한시장해', rate: $('tempLoss').value, pre, type: tt || 't', months: tt ? '' : $('tempMonths').value });
   }
-  return { list: [...old, ...L, p], moved: old.length };
+  return { list: [...old, ...L, ...addList], moved: old.length };
 }
+const withPart = p => withParts([p]);
 function range2() {
   const C = coefs(), I = pick < 0 ? found.set.it : [found.set.it[pick]], V = I.flatMap(it => C.map(c => it.v[c - 1])), all = found.set.it.flatMap(it => C.map(c => it.v[c - 1]));
   return { lo: Math.min(...V), hi: Math.max(...V), alo: Math.min(...all), ahi: Math.max(...all) };
 }
 function drawFind() {
-  if (!$('find').open) return;
+  if (!$('find-detail') || !$('find-detail').open) return;
   const v = $('mp').value, g = +$('mg').value, nat = g ? `<p>국가배상법 시행령 별표 2의 ${g}급: <b>${NAT[g]}%</b> <span class="hint">비교용입니다. 맥브라이드보다 높게 정해져 있다고 본 판결이 있습니다.</span></p>` : '';
   $('mjh').textContent = $('mj').value ? JOBG[$('mj').value][1] + ' 직업계수는 부위마다 달라 자동으로 정하지 않습니다.' : '';
   $('mput').hidden = !found;
@@ -370,13 +371,126 @@ function drawFind() {
 }
 function addRef() {
   const c = coefs()[0], it = found.set.it[pick], v = it.v[c - 1], R2 = range2(), s = stat(it, c), t = $('mt').value;
-  const q = withPart({ name: found.m[2], rate: String(v), pre: '', type: t === 'p' ? '' : t, months: '', ref: { v, lo: R2.alo, hi: R2.ahi, g: found.m[0], n: found.set.n + (it.c ? ' ' + it.c : ''), c, s: s[0] + (s[1] ? ': ' + s[1] : '') } });
+  const q = withPart({ name: found.m[2], rate: String(v), pre: '', type: t === 'p' ? '' : t, months: '', ref: { v, lo: R2.alo, hi: R2.ahi, g: `${found.m[0]}급`, n: found.set.n + (it.c ? ' ' + it.c : ''), c: `직업계수 ${c}`, s: s[0] + (s[1] ? ': ' + s[1] : '') } });
+  if (q.list.length > MAX_PARTS) { $('mdone').textContent = `장해 부위는 최대 ${MAX_PARTS}개까지 추가할 수 있습니다.`; return; }
   parts = q.list; if (q.moved) { $('loss').value = ''; $('tempLoss').value = ''; $('preexist').value = ''; }
-  isEx = false; drawParts(); $('mdone').textContent = `${found.m[2]} ${v}%를 장해 부위에 넣었습니다. ${q.moved ? '앞서 넣은 상실률도 부위로 옮겨 합쳤습니다. 같은 장해이면 하나를 삭제하십시오.' : '비율과 기간은 언제든 고칠 수 있습니다.'}`;
+  isEx = false; if (last) editedAfterClear = true; drawParts(); $('mdone').textContent = `${found.m[2]} ${v}%를 장해 부위에 넣었습니다. ${q.moved ? '앞서 넣은 상실률도 부위로 옮겨 합쳤습니다. 같은 장해이면 하나를 삭제하십시오.' : '비율과 기간은 언제든 고칠 수 있습니다.'}`;
   resetFind(); $('find').open = false; draw(); save();
   const row = $('pname' + (parts.length - 1)); row.focus({ preventScroll: true }); row.scrollIntoView({ block: 'center' });
 }
 function resetFind() { $('mg').value = ''; $('mc').value = '56'; $('mj').value = ''; $('mt').value = ''; drawMp(); }
+
+/* 산재 장해등급–맥브라이드 연계 추정 참고표(42건) */
+const refState = { region: '전체', occ: 'outdoor', keyword: '', selectedIds: new Set() };
+function drawRefTable() {
+  if (!$('reftb')) return;
+  $('refth').textContent = refState.occ === 'outdoor' ? '상실률(옥외)' : '상실률(옥내)';
+  const q = refState.keyword.trim().toLowerCase();
+  const filtered = DISABILITY_TABLE.filter(item => {
+    const matchRegion = refState.region === '전체' || item.region === refState.region;
+    const matchQuery = !q ||
+      item.name.toLowerCase().includes(q) ||
+      item.criteria.toLowerCase().includes(q) ||
+      item.gradeLabel.toLowerCase().includes(q) ||
+      item.code.toLowerCase().includes(q);
+    return matchRegion && matchQuery;
+  });
+  $('reftb').innerHTML = filtered.length ? filtered.map(item => {
+    const checked = refState.selectedIds.has(item.id);
+    const val = refState.occ === 'outdoor' ? item.outdoor : item.indoor;
+    const alt = refState.occ === 'outdoor' ? item.indoor : item.outdoor;
+    const altLabel = refState.occ === 'outdoor' ? '옥내' : '옥외';
+    const rateHtml = val === null
+      ? '<span class="rb rb-s">수동 입력</span>'
+      : `<span class="rn">${val}%</span>${val !== alt ? `<span class="rs">${altLabel} ${alt}%</span>` : '<span class="rs">옥내·외 동일</span>'}`;
+    const bCls = item.termType === 'perm' ? 'rb-p' : item.termType === 'temp' ? 'rb-t' : item.termType === 'deny' ? 'rb-d' : 'rb-s';
+    return `<tr class="${checked ? 'sel' : ''}" data-id="${esc(item.id)}"><td><input type="checkbox" data-refcb="${esc(item.id)}"${checked ? ' checked' : ''} aria-label="${esc(item.name)} 선택"></td><td><span class="rb rb-g">${esc(item.gradeLabel)}</span></td><td><div style="font-weight:700">${esc(item.name)}</div><div class="rm">${esc(item.criteria)}</div></td><td><span class="rc">${esc(item.code)}</span></td><td>${rateHtml}</td><td><span class="rb ${bCls}">${esc(item.termLabel)}</span></td><td><div class="rm">${esc(item.note)}</div></td></tr>`;
+  }).join('') : '<tr><td colspan="7" class="rm" style="padding:14px">맞는 항목이 없습니다. 다른 검색어나 부위 탭을 선택하십시오.</td></tr>';
+
+  const sel = DISABILITY_TABLE.filter(item => refState.selectedIds.has(item.id));
+  const combined = calcCombinedMcBride(sel.map(i => refState.occ === 'outdoor' ? i.outdoor : i.indoor));
+  const adjGrade = estimateAdjustedSanjaeGrade(sel.map(i => i.gradeNum));
+  const gInfo = adjGrade ? SANJAE_GRADE_MASTER[adjGrade] : null;
+  $('refmet').innerHTML = `<span>선택 항목: <strong>${sel.length}건</strong></span><span>맥브라이드 합산 상실률: <strong>${combined}%</strong></span><span>참고 산재등급(일시금): <strong>${adjGrade ? `제${adjGrade}급 (${won(gInfo.lumpSumDays)}일분)` : '-'}</strong></span>`;
+  $('refapply').disabled = sel.length === 0;
+}
+function applyRefTable() {
+  const sel = DISABILITY_TABLE.filter(item => refState.selectedIds.has(item.id));
+  if (!sel.length) return;
+  const occLabel = refState.occ === 'outdoor' ? '일반 옥외' : '일반 옥내';
+  const addItems = sel.map(item => {
+    const val = refState.occ === 'outdoor' ? item.outdoor : item.indoor;
+    let type = '', months = '';
+    if (item.termType === 'temp') {
+      if (item.defaultYears === 3) type = '36';
+      else if (item.defaultYears === 5) type = '60';
+      else if (item.defaultYears > 0) { type = 't'; months = String(item.defaultYears * 12); }
+    }
+    if (val === null) {
+      return { name: `${item.name} (수동 입력 필요)`, rate: '', pre: '', type: '', months: '' };
+    }
+    return {
+      name: `${item.name} (${item.code})`,
+      rate: String(val),
+      pre: '',
+      type,
+      months,
+      ref: {
+        v: String(val),
+        lo: Math.min(item.outdoor, item.indoor),
+        hi: Math.max(item.outdoor, item.indoor),
+        g: item.gradeLabel,
+        n: item.code,
+        c: occLabel,
+        s: `연계 참고표(${item.termLabel})`
+      }
+    };
+  });
+  const q = withParts(addItems);
+  if (q.list.length > MAX_PARTS) {
+    $('mdone').textContent = `장해 부위는 최대 ${MAX_PARTS}개까지 추가할 수 있습니다. 기존 항목을 줄이거나 선택 개수를 조정하십시오.`;
+    return;
+  }
+  const firstNewIdx = q.list.length - addItems.length;
+  parts = q.list;
+  if (q.moved) { $('loss').value = ''; $('tempLoss').value = ''; $('preexist').value = ''; }
+
+  const combined = calcCombinedMcBride(sel.map(i => refState.occ === 'outdoor' ? i.outdoor : i.indoor));
+  const adjGrade = estimateAdjustedSanjaeGrade(sel.map(i => i.gradeNum));
+  let gradeNote = '';
+  if (adjGrade) {
+    if (!$('grade').value) { $('grade').value = String(adjGrade); gradeNote = `, 참고 산재 제${adjGrade}급 자동 입력`; }
+    else gradeNote = ` (참고 조정등급: 제${adjGrade}급)`;
+  }
+  const notes = [];
+  if (sel.some(i => i.termType === 'temp')) notes.push('한시장해·기왕증 검토 항목 포함');
+  if (sel.some(i => i.termType === 'deny')) notes.push('불인정주의 항목 포함(실무 0% 검토)');
+  if (sel.some(i => i.termType === 'sub')) notes.push('수동 준용 항목은 상실률을 직접 입력하십시오');
+
+  const payload = {
+    occupation: refState.occ,
+    combinedMcBrideRate: combined,
+    estimatedSanjaeGrade: adjGrade,
+    sanjaeMaster: adjGrade ? SANJAE_GRADE_MASTER[adjGrade] : null,
+    hasTempWarning: sel.some(i => i.termType === 'temp'),
+    requiresManualInput: sel.some(i => i.termType === 'sub'),
+    items: sel
+  };
+  try { window.dispatchEvent(new CustomEvent('applyDisabilityToCalc', { detail: payload })); } catch { }
+
+  refState.selectedIds.clear();
+  drawRefTable();
+  isEx = false;
+  if (last) editedAfterClear = true;
+  drawParts();
+  $('mdone').textContent = `연계 참고표 ${sel.length}건을 장해 부위에 반영했습니다 (합산 상실률 ${combined}%${gradeNote}).${notes.length ? ' ※ ' + notes.join(' · ') + '.' : ''}${q.moved ? ' 앞서 넣은 상실률도 부위로 옮겨 합쳤습니다.' : ''}`;
+  $('find').open = false;
+  draw();
+  save();
+  const row = $('pname' + firstNewIdx);
+  if (row) { row.focus({ preventScroll: true }); row.scrollIntoView({ block: 'center' }); }
+}
+drawRefTable();
 function draw() { paint(); bar(); drawFind(); }
 
 function paint() {
@@ -621,6 +735,10 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'gj-cf' || t.id === 'gj-cq') { drawCases(); return; }
   if (t.id === 'gj-wagefile') return;
+  if (t.closest('#gj-refw')) {
+    if (t.id === 'gj-refq') { refState.keyword = t.value; drawRefTable(); }
+    return;
+  }
   if (!t.closest('#gj-f')) return;
   if (t.classList.contains('m')) {
     const raw = t.value;
@@ -685,7 +803,37 @@ $('wagerst').addEventListener('click', () => {
   draw(); save();
 });
 
-$('find').addEventListener('toggle', drawFind); $('madd').addEventListener('click', addRef);
+$('find').addEventListener('toggle', () => { if ($('find').open) drawRefTable(); });
+$('find-detail').addEventListener('toggle', drawFind);
+$('madd').addEventListener('click', addRef);
+$('refocc').addEventListener('click', e => {
+  const b = e.target.closest('button[data-occ]');
+  if (!b) return;
+  refState.occ = b.dataset.occ;
+  $('refocc').querySelectorAll('button').forEach(el => el.classList.toggle('active', el === b));
+  drawRefTable();
+});
+$('reftabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-region]');
+  if (!b) return;
+  refState.region = b.dataset.region;
+  $('reftabs').querySelectorAll('button').forEach(el => el.classList.toggle('active', el === b));
+  drawRefTable();
+});
+$('reftb').addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-id]');
+  if (!tr) return;
+  const id = tr.dataset.id, wasCb = e.target.tagName === 'INPUT';
+  if (refState.selectedIds.has(id)) refState.selectedIds.delete(id);
+  else refState.selectedIds.add(id);
+  drawRefTable();
+  if (wasCb) {
+    const cb = $('reftb').querySelector(`input[data-refcb="${id}"]`);
+    if (cb) cb.focus({ preventScroll: true });
+  }
+});
+$('refrst').addEventListener('click', () => { refState.selectedIds.clear(); drawRefTable(); });
+$('refapply').addEventListener('click', applyRefTable);
 $('cfold').addEventListener('toggle', () => { $('cfl').textContent = $('cfold').open ? '접기' : '열어보기'; });
 $('bfold').addEventListener('toggle', () => { $('bfl').textContent = $('bfold').open ? '접기' : '열어보기'; });
 $('ctype').addEventListener('change', () => { $('cf').value = $('ctype').value; open = false; drawCases(); });

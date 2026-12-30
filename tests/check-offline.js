@@ -21,7 +21,8 @@ assert.strictEqual(openDetails, closeDetails, `details 태그 불일치: open=${
 
 const requiredIds = [
   'gj', 'gj-f', 'gj-out', 'gj-pay', 'gj-alert', 'gj-items', 'gj-rows',
-  'gj-sens', 'gj-cfold', 'gj-bfold', 'gj-bfl', 'gj-pdf', 'gj-copy', 'gj-maker'
+  'gj-sens', 'gj-cfold', 'gj-bfold', 'gj-bfl', 'gj-pdf', 'gj-copy', 'gj-maker',
+  'gj-refw', 'gj-reftb', 'gj-refapply'
 ];
 for (const id of requiredIds) {
   assert.ok(h.includes(`id="${id}"`), `필수 DOM ID 누락: ${id}`);

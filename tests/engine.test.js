@@ -5,9 +5,10 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 require(path.join(root, '소스', 'engine.js'));
 require(path.join(root, '소스', 'data.js'));
+require(path.join(root, '소스', 'mcb.js'));
 require(path.join(root, '소스', 'report.js'));
 
-const { GJ, GJ_DATA, GJPDF } = globalThis;
+const { GJ, GJ_DATA, GJ_MCB, GJPDF } = globalThis;
 
 function baseDeath(over = {}) {
   return {
@@ -226,6 +227,23 @@ test('H4: 6,000자 초장문 경고·사건조건·표 행도 줄 분할돼 MAX_
   } finally {
     globalThis.document = prevDoc;
   }
+});
+
+test('산재 장해등급–맥브라이드 연계 참고표(42건) 및 복합상실률·조정등급 계산 검증', () => {
+  assert.equal(GJ_MCB.DISABILITY_TABLE.length, 42);
+  const ids = new Set(GJ_MCB.DISABILITY_TABLE.map(i => i.id));
+  assert.equal(ids.size, 42);
+  assert.equal(Object.keys(GJ_MCB.SANJAE_GRADE_MASTER).length, 14);
+
+  // 복합장해 병합: 32% + 24% => 32 + 68 * 0.24 = 48.32%
+  assert.equal(GJ_MCB.calcCombinedMcBride([32, 24]), 48.32);
+  assert.equal(GJ_MCB.calcCombinedMcBride([null, 0]), 0);
+
+  // 산재 조정등급: 10급+11급 => 13급↑ 2개 (+1) => 9급, 8급+8급 => 8급↑ 2개 (+2) => 6급, 4급+5급 => 5급↑ 2개 (+3) => 1급
+  assert.equal(GJ_MCB.estimateAdjustedSanjaeGrade([10, 11]), 9);
+  assert.equal(GJ_MCB.estimateAdjustedSanjaeGrade([8, 8]), 6);
+  assert.equal(GJ_MCB.estimateAdjustedSanjaeGrade([4, 5]), 1);
+  assert.equal(GJ_MCB.estimateAdjustedSanjaeGrade([null]), null);
 });
 
 test('GJPDF 다중 페이지 PDF 1.4 바이너리 생성 구조 검증', async () => {

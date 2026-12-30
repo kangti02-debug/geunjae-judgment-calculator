@@ -62,6 +62,32 @@ padding-bottom:120px;
 .note-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--tint);color:var(--chip);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:14px}.note-bar button{background:var(--card);min-height:38px;padding:4px 12px;font-size:13.5px}
 .stline{background:rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:8px 12px;font-size:13.5px;margin-top:10px!important}
 input[type=file]{padding:10px 12px;min-height:46px;font-size:14px}
+.refw{margin-top:8px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.refw-hd{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:var(--panel)}
+.refw-hd h3{margin:0;font-size:15.5px}.refw-hd p{margin:2px 0 0;font-size:12.5px;color:var(--soft)}
+.occ-sw{display:inline-flex;background:var(--card);padding:3px;border-radius:10px;border:1px solid var(--line);gap:2px}
+.occ-sw button{min-height:32px;padding:4px 10px;font-size:12.5px;border-radius:8px;background:transparent;color:var(--soft);font-weight:600}
+.occ-sw button.active{background:var(--o);color:#fff}
+.refw-tb{padding:10px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px;background:var(--card)}
+.refw-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.refw-tabs button{min-height:32px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--soft);font-size:12.5px;font-weight:600}
+.refw-tabs button.active{background:var(--o);border-color:var(--o);color:#fff}
+.refw-tb input[type=search]{min-height:38px;padding:6px 12px;margin:0;font-size:13.5px;border-radius:10px}
+.refw-bar{padding:10px 14px;background:var(--tint);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.refw-met{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink)}.refw-met strong{color:var(--chip);font-size:14px}
+.refw-act{display:flex;flex-wrap:wrap;gap:6px}.refw-act button{min-height:36px;padding:6px 12px;font-size:13px;border-radius:10px}
+.refw-act .go{background:var(--o);color:#fff}.refw-act .go:disabled{opacity:.45;cursor:default}.refw-act .rst{background:var(--card);border:1px solid var(--line)}
+.refw-tw{overflow-x:auto;max-height:420px;overflow-y:auto}
+.refw-tw table{font-size:12.5px;min-width:740px}
+.refw-tw th,.refw-tw td{text-align:left!important;padding:8px 9px;vertical-align:middle}
+.refw-tw thead th{position:sticky;top:0;z-index:2;background:var(--panel);color:var(--soft);font-size:12px;white-space:nowrap}
+.refw-tw tbody tr{cursor:pointer}.refw-tw tbody tr:hover{background:var(--panel)}.refw-tw tbody tr.sel{background:var(--tint)}
+.refw-tw input[type=checkbox]{width:18px;height:18px;accent-color:var(--o);margin:0;cursor:pointer}
+.rb{display:inline-block;padding:2px 6px;border-radius:6px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.rb-g{background:var(--tint);color:var(--chip)}.rb-p{background:#ecfdf5;color:#047857}.rb-t{background:#fffbeb;color:#b45309}.rb-d{background:#fef2f2;color:#b91c1c}.rb-s{background:var(--panel);color:var(--soft)}
+.rc{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:var(--panel);padding:2px 6px;border-radius:4px;white-space:nowrap}
+.rn{font-size:13.5px;font-weight:700}.rs{display:block;font-size:11px;color:var(--soft)}.rm{font-size:12px;color:var(--soft);line-height:1.4}
+.refw-ft{padding:8px 14px;font-size:11.5px;color:var(--soft);background:var(--panel);border-top:1px solid var(--line)}
 button.go{background:var(--o);color:#fff}#gj-need{margin:0 0 12px;max-width:none}.back{justify-self:start}.fr button{align-self:end}.comb{background:var(--tint);color:var(--chip);border-radius:14px;padding:12px 16px;font-size:15px;font-weight:600;max-width:none}
 &[data-view=input]{#gj-out{display:none}.two{grid-template-columns:minmax(0,760px);justify-content:center}}
 @media(min-width:861px){.back{display:none}}
@@ -96,12 +122,22 @@ button.go{background:var(--o);color:#fff}#gj-need{margin:0 0 12px;max-width:none
 <label for="gj-loss" class="one">영구장해(%)<i class="rq">필수</i><input id="gj-loss" inputmode="decimal" placeholder="없으면 0"></label><label for="gj-preexist">기왕증 기여도(%)<input id="gj-preexist" inputmode="decimal" placeholder="0"><span class="hint" id="gj-preh"></span></label>
 <label for="gj-tempLoss" class="one">한시장해(%)<input id="gj-tempLoss" inputmode="decimal" placeholder="0"></label><label for="gj-tempTerm" class="one">한시장해 기간<select id="gj-tempTerm"><option value="36">3년</option><option value="60">5년</option><option value="">직접 입력</option></select><span class="hint">치료 종결 뒤부터</span></label><label for="gj-tempMonths" class="one" id="gj-tmw">한시장해 기간(개월)<input id="gj-tempMonths" inputmode="numeric" placeholder="0"></label></div>
 <p class="lb" style="margin-top:16px">장해진단 내역(부위별)</p><p class="hint" id="gj-parth">부위가 둘 이상이면 나누어 넣으십시오. 복합장해율을 자동으로 계산합니다.</p><div id="gj-parts"></div><p class="comb" id="gj-comb" style="margin:10px 0 0" hidden></p><button type="button" id="gj-addp" style="margin-top:10px">장해 부위 추가</button>
-<details class="find" id="gj-find"><summary><span>산재 장해등급으로 참고값 찾기<span class="hint">감정서나 장해진단서가 없을 때</span></span></summary><div>
+<details class="find" id="gj-find"><summary><span>산재 장해등급으로 참고값 찾기<span class="hint">감정서나 장해진단서가 없을 때 (연계 참고표 42건·세부 조회)</span></span></summary><div>
+<div class="refw" id="gj-refw">
+<div class="refw-hd"><div><h3>산재 장해등급–맥브라이드 연계 추정 참고표</h3><p>항목을 체크하면 복합장해 병합상실률과 산재 급여일수가 자동 산출되어 장해 부위에 반영됩니다.</p></div>
+<div class="occ-sw" id="gj-refocc" role="group" aria-label="직종 선택"><button type="button" class="active" data-occ="outdoor">일반 옥외근로자</button><button type="button" data-occ="indoor">일반 옥내근로자</button></div></div>
+<div class="refw-tb"><div class="refw-tabs" id="gj-reftabs"><button type="button" class="active" data-region="전체">전체</button><button type="button" data-region="척추·골반">척추·골반</button><button type="button" data-region="상지·수지">상지·수지</button><button type="button" data-region="하지·족지">하지·족지</button><button type="button" data-region="두부·신경">두부·신경</button><button type="button" data-region="감각기·준용">감각기·준용</button></div>
+<input type="search" id="gj-refq" aria-label="연계 참고표 검색" placeholder="진단명, 산재등급, 맥브라이드 코드 검색..."></div>
+<div class="refw-bar"><div class="refw-met" id="gj-refmet"><span>선택 항목: <strong>0건</strong></span><span>맥브라이드 합산 상실률: <strong>0%</strong></span><span>참고 산재등급(일시금): <strong>-</strong></span></div>
+<div class="refw-act"><button type="button" class="rst" id="gj-refrst">선택 초기화</button><button type="button" class="go" id="gj-refapply" disabled>예판금 계산기에 반영</button></div></div>
+<div class="refw-tw" tabindex="0"><table><thead><tr><th style="width:36px">선택</th><th style="width:84px">산재등급</th><th>진단명 및 산재 판정 요건</th><th style="width:124px">맥브라이드 코드</th><th style="width:94px" id="gj-refth">상실률(옥외)</th><th style="width:96px">기간·유형</th><th style="width:220px">실무 보정 메모</th></tr></thead><tbody id="gj-reftb"></tbody></table></div>
+<div class="refw-ft">※ 본 표는 예판금 사전 검토용 참고표이며, 최종 노동능력상실률 및 한시·기왕증 비율은 법원 신체감정 및 판례(대한의학회 KAMS 기준, 공제 후 과실상계 등)에 따라 변동될 수 있습니다.</div></div>
+<details class="find" id="gj-find-detail" style="margin-top:12px"><summary><span>직업계수(1~9)별 세부 맥브라이드 표 조회<span class="hint">등급·관절 각도·직업계수 1~9로 직접 고를 때</span></span></summary><div>
 <p class="mut">맥브라이드 장해율의 후보를 보여 줍니다. 감정 전 추정이며, 눌러야 입력됩니다. 감정서나 진단서가 있으면 그 상실률을 먼저 쓰십시오.</p>
 <div class="g"><label for="gj-mg">그 부위의 산재 등급<select id="gj-mg"></select><span class="hint">여러 장해를 합쳐 올린 최종 등급은 쓰지 마십시오</span></label><label for="gj-mp">장해 부위와 상태<select id="gj-mp"></select></label>
 <label for="gj-mj">직종군<select id="gj-mj"></select></label><label for="gj-mc">직업계수<select id="gj-mc"></select></label></div><p class="hint" id="gj-mjh"></p>
 <div id="gj-mlist" role="radiogroup" aria-label="맥브라이드 후보 항목"></div><div id="gj-mout" aria-live="polite"></div>
-<div id="gj-mput"><label for="gj-mt">영구·한시<select id="gj-mt"><option value="">고르십시오</option><option value="p">영구장해</option><option value="36">한시 3년</option><option value="60">한시 5년</option><option value="t">한시, 직접 입력</option></select></label><button type="button" class="p" id="gj-madd">이 값 넣기</button><p class="hint" id="gj-mwhy"></p></div></div></details><p class="mut" id="gj-mdone" role="status" style="margin:8px 0 0"></p></fieldset>
+<div id="gj-mput"><label for="gj-mt">영구·한시<select id="gj-mt"><option value="">고르십시오</option><option value="p">영구장해</option><option value="36">한시 3년</option><option value="60">한시 5년</option><option value="t">한시, 직접 입력</option></select></label><button type="button" class="p" id="gj-madd">이 값 넣기</button><p class="hint" id="gj-mwhy"></p></div></div></details></div></details><p class="mut" id="gj-mdone" role="status" style="margin:8px 0 0"></p></fieldset>
 
 <fieldset><legend>책임비율</legend><label for="gj-ratio">사업주 책임 <span id="gj-rv"></span></label><input type="range" id="gj-ratio" min="0" max="100" step="5"><p class="mut" id="gj-rhint"></p><p class="mut" id="gj-rref" style="margin-top:6px"></p>
 <label for="gj-ctype">사고 유형<select id="gj-ctype"></select></label></fieldset>
