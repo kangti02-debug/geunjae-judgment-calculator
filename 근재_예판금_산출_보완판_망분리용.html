@@ -100,7 +100,7 @@
 <main><section class="band"><div class="in goal"><h2>같은 손해도 공제 순서에 따라 배상액이 달라집니다</h2><p>옛 산출식은 과실상계를 먼저 하고 산재급여를 뺐습니다. 판결문에 적힌 손해액을 현행 순서로 다시 계산해 비교했습니다. 원금 기준입니다.</p>
 <div class="key"><span><i style="background:var(--cut)"></i>종전 순서</span><span><i style="background:var(--pay)"></i>현행 순서</span></div><div class="redo" id="gj-redo"></div></div></section><section class="band"><div class="in"><details class="fold" id="gj-cfold"><summary><span><h2>책임비율을 뽑은 산재 민사 판결(참고용)</h2><span class="hint" id="gj-cn"></span></span><i id="gj-cfl">열어보기</i></summary><p id="gj-csum"></p>
 <div class="filt"><input id="gj-cq" type="search" aria-label="판결 찾기" placeholder="프레스, 추락, 사건번호"><select id="gj-cf" aria-label="사고 유형으로 거르기"></select><select id="gj-cs" aria-label="자료 구분으로 거르기"><option value="">자료 전체</option><option value="now">기존 판결</option><option value="ref">추가 참고 판례</option></select></div>
-<div id="gj-clist"></div><p style="margin-top:14px"><button type="button" id="gj-more"></button></p></details></div></section><section class="band"><div class="in"><h2>계산 근거</h2><div class="law" id="gj-law"></div>
+<div id="gj-clist"></div><p style="margin-top:14px"><button type="button" id="gj-more"></button></p></details></div></section><section class="band"><div class="in"><details class="fold" id="gj-bfold"><summary><span><h2>계산 근거</h2><span class="hint">대법원 판례 법리 8건, 적용 약관, 확인이 필요한 부분</span></span><i id="gj-bfl">열어보기</i></summary><div class="law" id="gj-law" style="margin-top:8px"></div>
 <div class="pn" style="margin-bottom:12px"><h3>적용한 약관</h3><p>AI 법률검토 PRO에 들어 있는 근로자재해보장책임보험Ⅲ 약관(2026-01-01)의 사용자배상책임 특별약관 제1조, 보통약관 제8조(의무보험과의 관계)와 제9조(보험금의 분담), 피재자과실담보 특별약관을 따랐습니다. 재해보상책임 특별약관의 보험금은 계산하지 않습니다.</p>
 </div><div class="pn"><h3>확인이 필요한 부분</h3><ul>
 <li>자기부담금과 보상한도의 적용 순서, 지연손해금과 소송비용의 보상 여부와 한도 안팎은 약관 자료에서 본문을 찾지 못해 직접 고르게 했습니다. 증권과 약관 원문을 확인하십시오.</li>
@@ -111,7 +111,7 @@
 <li>지급확인원의 실제 서식은 찾지 못해, 산재보험법 제36조의 급여 종류를 기준으로 입력 항목을 만들었습니다. 직업재활급여를 공제할지는 확인이 필요해 공제하지 않았습니다.</li>
 <li>산재 장해등급으로 찾는 맥브라이드 참고값은 공개된 장해율표에서 옮겼고 원서와 대조하지 않았습니다. 등급과 항목의 짝은 두 기준의 문구를 비교한 안이라 자문의 검토가 필요합니다.</li><li>PRO의 하급심은 사건번호와 요지, 비율만 있어 판결문 원문과 확정 여부를 대조하지 못했습니다.</li>
 <li>과거 참고 판례는 법무법인 로운의 판례 목록과 매일노동뉴스 기사에서 옮겼고 판결 원문과 대조하지 못했습니다. 1999~2004년 판결이 대부분이라 지금 기준과 다를 수 있어 책임비율 범위와 예판금 구간에서 뺐습니다.</li>
-<li>보통인부가 아닌 직종은 2024년 5월보다 앞선 노임이 없어, 그 전 사고는 노임을 직접 넣어야 정확합니다.</li></ul></div>
+<li>보통인부가 아닌 직종은 2024년 5월보다 앞선 노임이 없어, 그 전 사고는 노임을 직접 넣어야 정확합니다.</li></ul></div></details>
 <p class="mut" style="margin:14px 4px 0">노임단가: 대한건설협회 건설업 임금실태조사(2026년 9월 1일 적용). 내부 검토용 시뮬레이션이며 실제 판결·합의 결과와 다를 수 있습니다. 최종 판단은 담당자와 법무가 합니다.</p><p id="gj-maker" style="margin:14px 4px 0;font-weight:600">2027년 일반업무지원파트 강태일 제작/배포</p></div></section></main>
 <div id="gj-bar"><span id="gj-barl"></span><button type="button" id="gj-barb"></button></div>
 </div>
@@ -1445,6 +1445,9 @@ ${x}
     $("madd").addEventListener("click", addRef2);
     $("cfold").addEventListener("toggle", () => {
       $("cfl").textContent = $("cfold").open ? "접기" : "열어보기";
+    });
+    $("bfold").addEventListener("toggle", () => {
+      $("bfl").textContent = $("bfold").open ? "접기" : "열어보기";
     });
     $("ctype").addEventListener("change", () => {
       $("cf").value = $("ctype").value;

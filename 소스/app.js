@@ -340,6 +340,7 @@ document.addEventListener('input', e => {
 });
 $('find').addEventListener('toggle', drawFind); $('madd').addEventListener('click', addRef);
 $('cfold').addEventListener('toggle', () => { $('cfl').textContent = $('cfold').open ? '접기' : '열어보기'; });
+$('bfold').addEventListener('toggle', () => { $('bfl').textContent = $('bfold').open ? '접기' : '열어보기'; });
 $('ctype').addEventListener('change', () => { $('cf').value = $('ctype').value; open = false; drawCases(); });
 $('addp').addEventListener('click', () => { parts.push({ rate: '' }); drawParts(); $('pname' + (parts.length - 1)).focus(); draw(); save(); });
 $('addb').addEventListener('click', () => { pays.push({ type: radio('kind') === 'death' ? 'survL' : 'rest' }); drawPays(); $('btype' + (pays.length - 1)).focus(); draw(); save(); });
