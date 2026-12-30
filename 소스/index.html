@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>근재 예판금 산출 (보완판)</title>
+<meta name="claude:search" content="근로자재해보장책임보험(근재보험) 사용자배상책임의 예상판결금과 지급보험금을 계산하는 한국어 계산기 대시보드. 사고일, 소득, 장해율, 책임비율, 산재급여를 넣으면 공제 후 과실상계 방식으로 일실수입, 위자료, 한도 적용 보험금이 나온다. 산재 민사 판결 목록에 과거 참고 판례를 더한 보완판이며 근거 약관을 함께 보고, 결과를 A4 1장 PDF로 저장한다. 주황색 머리띠와 둥근 카드로 된 화면. 손해배상 계산기, 호프만 계산기.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 색과 바탕은 판례·법률검토 대시보드와 같은 값. 이 화면의 모양은 모두 #gj 안에만 적용한다 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1815);--ink:light-dark(#1f1814,#f6f0ec);--soft:light-dark(#5c514b,#cabfb8);--line:light-dark(#e8dfda,#4a3f39);--panel:light-dark(#f6f1ee,#2c2420);--card:light-dark(#fff,#251e1a);--o:#c93c00;--go:light-dark(#c93c00,#ff9866);--tint:light-dark(#fff1ea,#3a2417);--chip:light-dark(#a03000,#ffb48c);--coral:light-dark(#b3261e,#ff9d8f);--rail:light-dark(#fff,#1d1815);--dark:light-dark(#1f1814,#f6f0ec);--shadow:0 8px 28px light-dark(#3c190824,#0008)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+#gj{--loss:light-dark(#7a6a61,#b3a59d);--cut:light-dark(#f3b797,#8a4a2a);--pay:var(--go);
+[hidden]{display:none!important}
+.in{max-width:1180px;margin:auto}.wrap{padding:0 max(3vw,16px)}
+h1{font-size:clamp(32px,4.2vw,46px);line-height:1.22;margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:21px;line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}h3{font-size:19px;line-height:1.35;margin:0 0 8px}
+p{margin:0 0 12px;max-width:44em}a{color:var(--go)}button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.mut{font-size:14px;color:var(--soft)}
+.hero{background:var(--o);color:#fff;padding:36px max(3vw,16px) 84px;border-radius:0 0 32px 32px}.hero p{margin:12px 0 0}.hero .tag{font-size:14px;margin:0 0 12px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start;margin-top:-48px}
+.card{background:var(--card);border-radius:24px;padding:24px 22px;box-shadow:var(--shadow)}
+#gj-out{display:grid;gap:22px}#gj-out>*{margin:0}
+.q{background:var(--o);color:#fff;border-radius:24px;padding:20px}.q p{margin:0;max-width:none;font-size:15px}
+.est{background:#fff;color:#8f3000;border-radius:14px;padding:9px 14px;font-weight:600;margin-top:12px!important}
+.big{font-size:clamp(30px,4vw,46px);line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:4px 0 10px;font-variant-numeric:tabular-nums}.big span{font-size:.6em}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kv div{background:var(--panel);border-radius:18px;padding:14px 16px}.kv dt{font-size:14px;color:var(--soft)}.kv dd{margin:2px 0 0;font-size:19px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.fall{display:grid;gap:11px;background:var(--panel);border-radius:22px;padding:18px}.fall .r{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:15px}.fall b{font-weight:600;font-variant-numeric:tabular-nums}
+.track{grid-column:1/-1;height:12px;border-radius:99px;background:var(--rail);position:relative;overflow:hidden}.track i{position:absolute;top:0;bottom:0;border-radius:99px;min-width:3px}
+.side{border:1px solid var(--line);border-radius:22px;padding:18px}.side p{margin:0 0 10px}.side dl{margin:0;display:grid;gap:12px}.side dl>div{display:grid;grid-template-columns:1fr auto;gap:0 12px}.side dt{font-weight:600}.side dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}.side .hint{grid-column:1/-1;margin:0}
+.alert{border:1.5px solid var(--coral);border-radius:14px;padding:14px 16px;font-size:15px}.alert ul{margin:0;padding-left:20px}
+form{display:grid;gap:26px}fieldset{border:0;margin:0;padding:0}legend{float:left;width:100%;font-size:19px;font-weight:700;margin-bottom:10px;padding:0}legend+*{clear:both}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.full{grid-column:1/-1}
+label,.lb{display:block;font-size:15px;font-weight:600}.hint{font-size:14px;color:var(--soft);font-weight:400;margin-top:4px;display:block}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select{display:block;width:100%;min-height:52px;margin-top:6px;padding:12px 16px;border:1px solid transparent;border-radius:14px;background:var(--panel);color:var(--ink);font-size:16px;font-weight:400;font-variant-numeric:tabular-nums}
+::placeholder{color:var(--soft);opacity:1}input[type=range]{width:100%;height:44px;accent-color:var(--o);margin:0}
+.ck{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 0;font-weight:400}.ck input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--o)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--soft);font-weight:500}.seg input:checked+span{background:var(--tint);color:var(--chip);border-color:transparent}.seg input:checked+span::before{content:"✓";margin-right:6px}.seg input:focus-visible+span{outline:3px solid var(--go);outline-offset:2px}
+button{min-height:46px;padding:8px 18px;border:0;border-radius:14px;background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600}
+button.p{min-height:58px;width:100%;border-radius:18px;font-size:18px;font-weight:700;background:var(--dark);color:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+summary{cursor:pointer;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";width:9px;height:9px;flex:none;margin-right:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}details[open]>summary::after{transform:rotate(45deg)}
+.fr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:right;vertical-align:top}th{background:var(--panel);font-weight:600}th:first-child,td:first-child,.l{text-align:left!important}tr.tot td{font-weight:700}
+.scroll{overflow-x:auto}.scroll table{white-space:nowrap}.now{background:var(--o);color:#fff;font-weight:700;border-radius:8px}
+.band{padding:22px max(3vw,16px)}.goal{background:var(--tint);border-radius:26px;padding:24px 22px}
+.redo{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;margin:16px 0 0}.redo .r{display:grid;gap:4px}.redo .b{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:10px;align-items:center;font-size:14.5px;font-variant-numeric:tabular-nums}.redo .b i{display:block;height:12px;border-radius:99px;min-width:3px}.redo .b span{text-align:right}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft)}.key i{display:inline-block;width:18px;height:10px;border-radius:9px;margin-right:7px}
+.filt{display:grid;grid-template-columns:minmax(0,1fr) 220px 180px;gap:10px;margin:12px 0}
+#gj-clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.case{background:var(--panel);border-radius:22px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:start}.case p{margin:0;grid-column:1/-1;font-size:15.5px}.case>b{font-size:17px;font-weight:600}.nc{font-weight:600;color:var(--coral)}.case .ct{background:var(--tint);color:var(--chip);border-radius:99px;padding:3px 12px;font-size:15px;font-weight:600}.case .ct.off{background:none;box-shadow:inset 0 0 0 1px var(--soft);color:var(--soft)}.case button{background:var(--card);justify-self:start}
+#gj-law{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}#gj-law>div,.pn{background:var(--panel);border-radius:22px;padding:20px}#gj-law p{margin:0 0 6px;font-size:15.5px}
+.pn ul{margin:0;padding-left:20px}.pn li{margin-bottom:6px}.pn p:last-child{margin:0}
+#gj-bar{position:fixed;z-index:6;inset:auto max(3vw,16px) 24px;max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px 12px 20px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);transform:translateY(200%);visibility:hidden}#gj-bar.on{transform:none;visibility:visible}#gj-bar b{display:block;font-size:21px;font-variant-numeric:tabular-nums}#gj-bar span{font-size:14px;color:var(--soft)}#gj-bar span b{color:var(--ink)}#gj-bar button{background:var(--o);color:#fff;text-decoration:none;font-weight:600;border-radius:14px;min-height:46px;padding:0 18px;display:flex;align-items:center;flex:none}
+padding-bottom:120px;
+.rq{font-style:normal;font-size:13px;font-weight:600;color:var(--go);margin-left:6px}[aria-invalid=true]{border-color:var(--coral)!important}
+.opt{border-bottom:1px solid var(--line)}.opt>summary{padding:8px 0}.opt>summary .hint{margin:0}.opt>div{padding:4px 0 20px}#gj-opts h2,#gj-opts>p{margin-bottom:4px}
+.find{border:1px solid var(--line);border-radius:18px;padding:4px 14px;margin-top:14px}.find>summary .hint{margin:0}.find>div{padding:4px 0 14px}#gj-mlist{display:grid;gap:8px;margin-top:12px}#gj-mlist label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 10px;background:var(--panel);border:1.5px solid transparent;border-radius:14px;padding:11px 13px;font-weight:500;cursor:pointer}#gj-mlist input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--o)}#gj-mlist label:has(:checked){border-color:var(--go);background:var(--tint)}#gj-mlist b{font-variant-numeric:tabular-nums;white-space:nowrap}#gj-mlist .hint{grid-column:2/-1;margin:0}#gj-mout{background:var(--panel);border-radius:14px;padding:14px 16px;margin-top:12px}#gj-mout:empty{display:none}#gj-mout p{margin:0 0 6px;font-size:15px}#gj-mout .v{font-size:19px;font-weight:700}#gj-mput{margin-top:12px;display:grid;gap:10px}#gj-mput .p{min-height:52px;font-size:16px}#gj-mput .p:disabled{opacity:.45;cursor:default}.bdg{grid-column:1/-1;margin:0;font-size:14px;color:var(--chip);background:var(--tint);border-radius:10px;padding:6px 10px;max-width:none}.fold>summary{min-height:64px}.fold>summary h2{margin:0}.fold>summary .hint{margin:2px 0 0}.fold>summary i{font-style:normal;font-size:15px;color:var(--go);margin-left:auto;white-space:nowrap}
+button.go{background:var(--o);color:#fff}#gj-need{margin:0 0 12px;max-width:none}.back{justify-self:start}.fr button{align-self:end}.comb{background:var(--tint);color:var(--chip);border-radius:14px;padding:12px 16px;font-size:15px;font-weight:600;max-width:none}
+&[data-view=input]{#gj-out{display:none}.two{grid-template-columns:minmax(0,760px);justify-content:center}}
+@media(min-width:861px){.back{display:none}}
+@media(max-height:480px){#gj-bar{display:none}}
+@media(max-width:860px){.hero{padding:28px 22px}.two{grid-template-columns:minmax(0,1fr)!important;margin-top:20px;gap:16px}&[data-view=result] #gj-fbox{display:none}#gj-out{display:contents}.back,.q,#gj-alert,.kv,.fall,.side{order:-1}#gj-fbox{box-shadow:none;background:none;padding:12px 4px}.kv{gap:10px}.kv div{padding:12px 14px}.kv dd{font-size:17px;white-space:nowrap}#gj-clist,#gj-law,.redo{grid-template-columns:minmax(0,1fr)}#gj-bar{inset:auto 16px calc(20px + env(safe-area-inset-bottom))}.big{font-size:clamp(30px,9.6vw,42px)}}
+@media(max-width:600px){.filt{grid-template-columns:minmax(0,1fr)}.scroll .name{position:sticky;left:0;background:var(--bg)}.scroll th,.scroll td{padding:9px 8px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td:first-child{font-weight:700}.stack td:not(:first-child)::before{content:attr(data-l);color:var(--soft);font-weight:400}.stack td.e{display:none}}
+}
+</style></head><body>
+<div id="gj" data-view="input">
+<header class="hero" id="gj-top"><div class="in"><p class="tag">내부 검토용 개인 도구</p><h1>근재보험 예판금 산출 (보완판)</h1><p>산재 민사 판결의 계산 순서와 책임비율로 보상할 보험금을 계산합니다.</p><p style="margin-top:8px;font-size:14px">2027년 일반업무지원파트 강태일 제작/배포</p></div></header>
+<div class="wrap"><div class="in two">
+<section class="card" id="gj-fbox"><form id="gj-f" autocomplete="off">
+<div><h2>사고 내용을 넣으십시오</h2><p class="mut" id="gj-exnote" style="margin:0 0 12px"></p><div class="btns"><button type="button" id="gj-new">모두 지우기</button><button type="button" id="gj-ex">예시로 채우기</button></div></div>
+
+<fieldset><legend>사고와 근로자</legend>
+<div class="seg" style="margin-bottom:12px"><label><input type="radio" name="gj-kind" id="gj-k1" value="injury"><span>부상·장해</span></label><label><input type="radio" name="gj-kind" id="gj-k2" value="death"><span>사망</span></label></div>
+<div class="g"><label for="gj-accident">사고일<i class="rq">필수</i><input type="date" id="gj-accident"></label><label for="gj-birth">생년월일<i class="rq">필수</i><input type="date" id="gj-birth"></label>
+<label for="gj-careEnd" class="inj">치료 종결일<i class="rq">필수</i><input type="date" id="gj-careEnd"></label><label for="gj-workAge">가동연한(세)<input id="gj-workAge" inputmode="numeric"></label></div></fieldset>
+
+<fieldset><legend>소득</legend>
+<div class="seg" style="margin-bottom:12px"><label><input type="radio" name="gj-inc" id="gj-i1" value="labor"><span>일용노임</span></label><label><input type="radio" name="gj-inc" id="gj-i2" value="salary"><span>월급여</span></label></div>
+<div class="g"><label for="gj-job" class="lab-only">직종(시중노임단가)<select id="gj-job"></select></label><label for="gj-ownWage" class="lab-only">1일 노임 직접 입력(원)<input id="gj-ownWage" class="m" inputmode="numeric" placeholder="비우면 단가표"></label>
+<label for="gj-salary" class="sal-only">월급여(원)<i class="rq">필수</i><input id="gj-salary" class="m" inputmode="numeric"></label><label for="gj-retireAge" class="sal-only">정년(세)<input id="gj-retireAge" inputmode="numeric"><span class="hint">정년 뒤는 보통인부 노임</span></label>
+<label for="gj-workDays">월 가동일수<input id="gj-workDays" inputmode="decimal"></label><label for="gj-severance">일실퇴직금(원)<input id="gj-severance" class="m" inputmode="numeric" placeholder="0"><span class="hint">사고 당시 현가</span></label></div></fieldset>
+
+<fieldset class="inj"><legend>노동능력상실률</legend><p class="mut">신체감정서나 후유장해진단서의 맥브라이드 상실률을 넣습니다.</p><div class="g">
+<label for="gj-loss" class="one">영구장해(%)<i class="rq">필수</i><input id="gj-loss" inputmode="decimal" placeholder="없으면 0"></label><label for="gj-preexist">기왕증 기여도(%)<input id="gj-preexist" inputmode="decimal" placeholder="0"><span class="hint" id="gj-preh"></span></label>
+<label for="gj-tempLoss" class="one">한시장해(%)<input id="gj-tempLoss" inputmode="decimal" placeholder="0"></label><label for="gj-tempTerm" class="one">한시장해 기간<select id="gj-tempTerm"><option value="36">3년</option><option value="60">5년</option><option value="">직접 입력</option></select><span class="hint">치료 종결 뒤부터</span></label><label for="gj-tempMonths" class="one" id="gj-tmw">한시장해 기간(개월)<input id="gj-tempMonths" inputmode="numeric" placeholder="0"></label></div>
+<p class="lb" style="margin-top:16px">장해진단 내역(부위별)</p><p class="hint" id="gj-parth">부위가 둘 이상이면 나누어 넣으십시오. 복합장해율을 자동으로 계산합니다.</p><div id="gj-parts"></div><p class="comb" id="gj-comb" style="margin:10px 0 0" hidden></p><button type="button" id="gj-addp" style="margin-top:10px">장해 부위 추가</button>
+<details class="find" id="gj-find"><summary><span>산재 장해등급으로 참고값 찾기<span class="hint">감정서나 장해진단서가 없을 때</span></span></summary><div>
+<p class="mut">맥브라이드 장해율의 후보를 보여 줍니다. 감정 전 추정이며, 눌러야 입력됩니다. 감정서나 진단서가 있으면 그 상실률을 먼저 쓰십시오.</p>
+<div class="g"><label for="gj-mg">그 부위의 산재 등급<select id="gj-mg"></select><span class="hint">여러 장해를 합쳐 올린 최종 등급은 쓰지 마십시오</span></label><label for="gj-mp">장해 부위와 상태<select id="gj-mp"></select></label>
+<label for="gj-mj">직종군<select id="gj-mj"></select></label><label for="gj-mc">직업계수<select id="gj-mc"></select></label></div><p class="hint" id="gj-mjh"></p>
+<div id="gj-mlist" role="radiogroup" aria-label="맥브라이드 후보 항목"></div><div id="gj-mout" aria-live="polite"></div>
+<div id="gj-mput"><label for="gj-mt">영구·한시<select id="gj-mt"><option value="">고르십시오</option><option value="p">영구장해</option><option value="36">한시 3년</option><option value="60">한시 5년</option><option value="t">한시, 직접 입력</option></select></label><button type="button" class="p" id="gj-madd">이 값 넣기</button><p class="hint" id="gj-mwhy"></p></div></div></details><p class="mut" id="gj-mdone" role="status" style="margin:8px 0 0"></p></fieldset>
+
+<fieldset><legend>책임비율</legend><label for="gj-ratio">사업주 책임 <span id="gj-rv"></span></label><input type="range" id="gj-ratio" min="0" max="100" step="5"><p class="mut" id="gj-rhint"></p><p class="mut" id="gj-rref" style="margin-top:6px"></p>
+<label for="gj-ctype">사고 유형<select id="gj-ctype"></select></label></fieldset>
+
+<fieldset><legend>위자료</legend><div class="seg" style="margin-bottom:12px"><label><input type="radio" name="gj-sol" id="gj-s1" value="auto"><span>산식으로 계산</span></label><label><input type="radio" name="gj-sol" id="gj-s2" value="fixed"><span>직접 입력</span></label></div>
+<div class="g"><label for="gj-solBase" class="sauto">사망·100% 장해 기준(원)<input id="gj-solBase" class="m" inputmode="numeric"></label><label for="gj-solFixed" class="sfix">위자료 합계(원)<input id="gj-solFixed" class="m" inputmode="numeric" placeholder="0"></label></div>
+<p class="mut sauto" style="margin-top:8px">기준금액 × 상실률 × 책임비율. 판결 9건의 실제 위자료(가족분 포함)는 이 산식의 0.36~1.15배였습니다.</p></fieldset>
+
+<fieldset class="dth"><legend>상속인과 유족급여 수급권자</legend><div class="g">
+<label for="gj-spouse" class="full">배우자<i class="rq">필수</i><select id="gj-spouse"><option value="">고르십시오</option><option value="legal">법률상 배우자 있음</option><option value="fact">사실혼 배우자(상속권 없음)</option><option value="none">없음</option></select></label>
+<label for="gj-kids">자녀 수(명)<input id="gj-kids" inputmode="numeric" placeholder="0"></label><label for="gj-parents" id="gj-parw">부모 수(명)<input id="gj-parents" inputmode="numeric" placeholder="0"><span class="hint">자녀가 없을 때만 상속</span></label>
+<label for="gj-kidsY">그중 25세 미만(명)<input id="gj-kidsY" inputmode="numeric" placeholder="0"><span class="hint">생계를 같이한 자녀</span></label><label for="gj-parY">60세 이상 부모(명)<input id="gj-parY" inputmode="numeric" placeholder="0"><span class="hint">생계를 같이한 부모</span></label>
+<label for="gj-survMode" class="full">유족급여를 받는 방식<select id="gj-survMode"><option value="pen">연금</option><option value="half">절반은 일시금, 절반은 연금</option><option value="lump">일시금(연금 받을 사람이 없을 때)</option><option value="wait">아직 받지 않음</option></select></label>
+<label for="gj-recv">받는 사람<select id="gj-recv"><option value="auto">산재보험법 순위대로</option><option value="spouse">배우자</option><option value="child">자녀</option><option value="parent">부모</option><option value="own">상속분 직접 입력</option></select></label>
+<label for="gj-recvN" id="gj-recvNw">받는 인원(명)<input id="gj-recvN" inputmode="numeric" placeholder="비우면 전원"></label><label for="gj-shareOwn" id="gj-ownw">받는 사람의 상속분(%)<input id="gj-shareOwn" inputmode="decimal" placeholder="0"></label></div>
+<p class="mut" id="gj-heirMsg" style="margin:10px 0 0"></p></fieldset>
+
+<fieldset><legend>산재보험 급여</legend><p class="lb">지급확인원 내역</p><p class="hint">보험급여 지급확인원에 적힌 금액을 종류별로 옮겨 적으십시오. 같은 종류가 여러 건이면 자동으로 더합니다.</p><div id="gj-pays"></div><button type="button" id="gj-addb" style="margin-top:10px">지급 내역 추가</button><div id="gj-paysum" style="margin-top:12px"></div>
+<div class="g" style="margin-top:18px">
+<label for="gj-avgWage">평균임금(1일, 원)<input id="gj-avgWage" class="m" inputmode="numeric"></label>
+<label for="gj-grade" class="inj">산재 장해등급<select id="gj-grade"></select><span class="hint">둘 이상이면 조정된 최종 등급</span></label>
+<label for="gj-disMode" class="inj full">장해급여를 받는 방식<select id="gj-disMode"><option value="lump">일시금</option><option value="pen">연금</option><option value="wait">아직 받지 않음</option></select></label>
+<label for="gj-bRest" class="inj">휴업급여(원)<input id="gj-bRest" class="m" inputmode="numeric"></label><label for="gj-bDis" class="inj">장해급여, 일시금 기준(원)<input id="gj-bDis" class="m" inputmode="numeric"><span class="hint">연금이어도 일시금 상당액</span></label>
+<label for="gj-bNurse" class="inj">받은 간병료·간병급여(원)<input id="gj-bNurse" class="m" inputmode="numeric" placeholder="0"></label>
+<label for="gj-bSurv" class="dth">유족급여, 일시금 기준(원)<input id="gj-bSurv" class="m" inputmode="numeric"><span class="hint">연금이어도 일시금 상당액</span></label><label for="gj-bFun" class="dth">산재 장례비(원)<input id="gj-bFun" class="m" inputmode="numeric"></label>
+</div>
+<p class="mut" style="margin-top:8px">지급확인원 내역도 없고 칸도 비어 있으면 평균임금으로 추정한 금액을 씁니다. 최고·최저 보상기준은 반영하지 않으니 확정액을 알면 넣으십시오.</p>
+<div class="g inj"><label for="gj-bFutMed">앞으로 받을 재요양급여(원)<input id="gj-bFutMed" class="m" inputmode="numeric" placeholder="0"></label><label for="gj-bFutNurse">앞으로 받을 간병급여(원)<input id="gj-bFutNurse" class="m" inputmode="numeric" placeholder="0"></label><p class="hint full" style="margin:0">사고 당시 현가. 회사 배상액에서는 빼지 않고 보험금에서만 뺍니다.</p></div></fieldset>
+
+<fieldset><legend>보험계약</legend><div class="g">
+<label for="gj-limit">1인당 보상한도액(원)<input id="gj-limit" class="m" inputmode="numeric" placeholder="비우면 한도 없음"></label><label for="gj-deduct">자기부담금(원)<input id="gj-deduct" class="m" inputmode="numeric" placeholder="0"></label>
+<label for="gj-dedOrder" class="full">자기부담금 빼는 순서<select id="gj-dedOrder"><option value="before">손해액에서 먼저 뺀 뒤 한도 적용</option><option value="after">한도를 적용한 뒤 뺌</option></select><span class="hint">증권마다 다릅니다. 보상한도액, 자기부담금, 빼는 순서를 증권에서 꼭 확인하십시오.</span></label>
+<label for="gj-prepaid">회사가 이미 준 배상금(원)<input id="gj-prepaid" class="m" inputmode="numeric" placeholder="0"></label><label for="gj-other">다른 근재보험의 산출보험금(원)<input id="gj-other" class="m" inputmode="numeric" placeholder="0"></label></div>
+<label class="ck dth"><input type="checkbox" id="gj-faultCover">피재자과실담보 특별약관 가입</label>
+<details><summary>면책 사유 점검</summary><div id="gj-excl"></div></details></fieldset>
+
+<div id="gj-opts"><h2>선택 입력</h2><p class="mut">해당하는 것만 펼쳐서 넣으십시오.</p>
+<details class="opt"><summary><span>외국인 근로자<span class="hint">귀국 뒤 본국 소득</span></span></summary><div><label class="ck"><input type="checkbox" id="gj-foreign"><span>체류기간이 끝나면 귀국할 외국인<span class="hint">일실수입을 귀국 전은 국내 소득, 귀국 뒤는 본국 소득으로 나눕니다(대법원 98다25825).</span></span></label>
+<div class="g" id="gj-fgbox" style="margin-top:12px"><label for="gj-stayEnd">국내 취업가능기간 종료일<input type="date" id="gj-stayEnd"></label><label for="gj-homeInc">본국 월소득(원)<input id="gj-homeInc" class="m" inputmode="numeric" placeholder="직접 입력"><span class="hint">원화로 바꾼 금액</span></label>
+<p class="mut full" style="margin:0">체류 만료일이 기본이지만, 연장 실적이나 연장 가능성이 있으면 더 길게 볼 수 있습니다. 불법체류자에게도 같은 방식이 적용됩니다.</p></div></div></details>
+<details class="opt"><summary><span>치료비·개호·장례비<span class="hint">비급여, 보조구, 개호, 장례비</span></span></summary><div><div class="g">
+<label for="gj-past">기왕치료비 본인부담(원)<input id="gj-past" class="m" inputmode="numeric" placeholder="0"><span class="hint">산재 요양급여로 처리된 금액은 빼고</span></label>
+<label for="gj-funeral" class="dth">장례비(원)<input id="gj-funeral" class="m" inputmode="numeric"></label>
+<label for="gj-lifeYears" class="inj">사고일부터 남은 여명(년)<input id="gj-lifeYears" inputmode="decimal"><span class="hint">생명표나 감정서 기준</span></label></div>
+<div class="inj"><p class="lb" style="margin-top:14px">향후치료비·보조구</p><div id="gj-futs"></div><button type="button" id="gj-addf" style="margin-top:10px">항목 추가</button>
+<div class="g" style="margin-top:16px"><label for="gj-careN">개호 인원(명)<input id="gj-careN" inputmode="decimal" placeholder="0"><span class="hint">하루 4시간이면 0.5</span></label><label for="gj-careFrom">개호 시작(사고 뒤 개월)<input id="gj-careFrom" inputmode="numeric" placeholder="0"></label>
+<label for="gj-careTo" class="full">개호 끝(사고 뒤 개월)<input id="gj-careTo" inputmode="numeric" placeholder="비우면 여명까지"></label></div></div></div></details>
+<details class="opt"><summary><span>지연손해금과 소송비용<span class="hint">연 5%, 한도 안팎</span></span></summary><div><p class="mut" style="margin:0 0 12px">약관 자료에서 보상 여부와 한도 안팎을 확인하지 못했습니다. 약관과 증권을 보고 직접 고르십시오.</p><div class="g">
+<label for="gj-judge">예상 판결 선고일<input type="date" id="gj-judge"></label><label for="gj-payDay">지급 예정일<input type="date" id="gj-payDay"></label>
+<label for="gj-delayMode" class="full">선고일까지 지연손해금(연 5%)<select id="gj-delayMode"><option value="">미확인, 더하지 않음</option><option value="in">보상한도 안에서 더함</option><option value="out">보상한도와 별도로 더함</option></select></label>
+<label for="gj-cost">소송비용(원)<input id="gj-cost" class="m" inputmode="numeric" placeholder="0"><span class="hint">변호사 보수 등 직접 입력</span></label><label for="gj-costMode">소송비용 처리<select id="gj-costMode"><option value="">미확인, 더하지 않음</option><option value="in">보상한도 안</option><option value="out">보상한도와 별도</option></select></label></div>
+<p class="hint">선고 다음 날부터 지급일까지의 연 12%는 예판금에 넣지 않고 따로 보여 줍니다.</p></div></details>
+<details class="opt"><summary><span>내부 합의 기준(직접 입력)<span class="hint">합의 예상액</span></span></summary><div><label for="gj-solInt">위자료 내부 기준금액(원)<input id="gj-solInt" class="m" inputmode="numeric" placeholder="비우면 계산하지 않음"><span class="hint">사망·100% 장해 기준. 합의 예상액을 예판금과 따로 계산합니다. 지연손해금과 소송비용은 뺍니다.</span></label></div></details>
+<details class="opt"><summary><span>원·하청 구상(참고)<span class="hint">부담비율</span></span></summary><div><label for="gj-inner">우리 피보험자의 내부 부담비율(%)<input id="gj-inner" inputmode="decimal" placeholder="비우면 계산하지 않음"><span class="hint">예판금에서 빼지 않습니다. 근로자에게는 전액을 배상할 책임이 남기 때문입니다.</span></label></div></details>
+<details class="opt"><summary><span>종결 사건과 비교<span class="hint">실제 판결·합의 금액</span></span></summary><div><div class="g"><label for="gj-endType">종결 방식<select id="gj-endType"><option value="suit">소송(판결 인용 원금)</option><option value="deal">합의(실제 지급보험금)</option></select></label><label for="gj-actual">실제 금액(원)<input id="gj-actual" class="m" inputmode="numeric" placeholder="비우면 비교 안 함"></label></div><p class="hint">현행 순서와 종전 순서 두 가지로 견줍니다.</p></div></details></div>
+<div><p class="alert" id="gj-need" role="alert" hidden></p><button type="submit" class="p go" id="gj-go">산출하기</button></div></form></section>
+<section class="card" id="gj-out"><button type="button" class="back" id="gj-back">입력값 고치기</button><div class="q" id="gj-qbox"><p>보상하는 보험금(예판금)</p><div class="big" id="gj-pay"></div><p id="gj-range"></p><p class="est" id="gj-est" hidden></p></div>
+<div class="alert" id="gj-alert" hidden></div>
+<dl class="kv" id="gj-kv"></dl>
+<div class="fall" id="gj-fall" role="img" aria-label="손해액에서 예판금까지의 계산 흐름"></div>
+<div class="side" id="gj-side" hidden></div>
+<div><h2>산출내역</h2><div id="gj-items"></div></div>
+<div id="gj-cmp"></div>
+<div><h2>보고서 저장</h2><label for="gj-rname">보고서에 적을 사건명(선택)<input id="gj-rname" maxlength="60" autocomplete="off" placeholder="예: 비계 추락 사건"><span class="hint">이름, 증권번호 같은 개인정보는 넣지 마십시오. 이 칸은 저장되지 않습니다.</span></label><button type="button" class="p" id="gj-pdf" style="margin-top:12px">PDF 1장으로 저장</button><p id="gj-pdfmsg" role="status" class="mut" style="margin:8px 0 0"></p><img id="gj-pdfimg" hidden alt="예판금 산출 보고서" style="width:100%;margin-top:10px;border:1px solid var(--line)"></div>
+<div><button type="button" class="p" id="gj-copy">산출내역 복사</button><p id="gj-copied" role="status" class="mut" style="margin:8px 0 0"></p><textarea id="gj-copytext" hidden readonly aria-label="산출내역 글" rows="8" style="width:100%;border-radius:14px;padding:12px;background:var(--panel);border:0"></textarea></div>
+<details id="gj-d1" open><summary>일실수입 기간별 계산</summary><div class="scroll" id="gj-rows" tabindex="0"></div><p class="mut" style="margin:10px 0 0">개월수는 사고일 기준이며 월 미만은 버립니다. 호프만계수는 월 5/12% 단리이고 누계 240이 상한입니다.</p></details>
+<div><h2 id="gj-senh"></h2><div class="scroll" id="gj-sens" tabindex="0"></div></div></section></div></div>
+<main><section class="band"><div class="in goal"><h2>같은 손해도 공제 순서에 따라 배상액이 달라집니다</h2><p>옛 산출식은 과실상계를 먼저 하고 산재급여를 뺐습니다. 판결문에 적힌 손해액을 현행 순서로 다시 계산해 비교했습니다. 원금 기준입니다.</p>
+<div class="key"><span><i style="background:var(--cut)"></i>종전 순서</span><span><i style="background:var(--pay)"></i>현행 순서</span></div><div class="redo" id="gj-redo"></div></div></section><section class="band"><div class="in"><details class="fold" id="gj-cfold"><summary><span><h2>책임비율을 뽑은 산재 민사 판결(참고용)</h2><span class="hint" id="gj-cn"></span></span><i id="gj-cfl">열어보기</i></summary><p id="gj-csum"></p>
+<div class="filt"><input id="gj-cq" type="search" aria-label="판결 찾기" placeholder="프레스, 추락, 사건번호"><select id="gj-cf" aria-label="사고 유형으로 거르기"></select><select id="gj-cs" aria-label="자료 구분으로 거르기"><option value="">자료 전체</option><option value="now">기존 판결</option><option value="ref">추가 참고 판례</option></select></div>
+<div id="gj-clist"></div><p style="margin-top:14px"><button type="button" id="gj-more"></button></p></details></div></section><section class="band"><div class="in"><h2>계산 근거</h2><div class="law" id="gj-law"></div>
+<div class="pn" style="margin-bottom:12px"><h3>적용한 약관</h3><p>AI 법률검토 PRO에 들어 있는 근로자재해보장책임보험Ⅲ 약관(2026-01-01)의 사용자배상책임 특별약관 제1조, 보통약관 제8조(의무보험과의 관계)와 제9조(보험금의 분담), 피재자과실담보 특별약관을 따랐습니다. 재해보상책임 특별약관의 보험금은 계산하지 않습니다.</p>
+</div><div class="pn"><h3>확인이 필요한 부분</h3><ul>
+<li>자기부담금과 보상한도의 적용 순서, 지연손해금과 소송비용의 보상 여부와 한도 안팎은 약관 자료에서 본문을 찾지 못해 직접 고르게 했습니다. 증권과 약관 원문을 확인하십시오.</li>
+<li>담보는 사용자배상책임만 다룹니다. 산재 미가입, 해외근로자, 선원의 재해보상책임은 계산하지 않습니다.</li>
+<li>위자료 기준금액 1억 원은 서울중앙지방법원이 2015년 3월부터 쓴 기준입니다. 사건별 재량이 크고, 상실률과 책임비율을 곱하는 방식은 판결문 수치에 맞춰 본 추정식입니다.</li>
+<li>외국인 근로자의 본국 소득은 자료에 없어 직접 넣습니다. 본국 임금통계와 환율은 사건마다 확인해야 합니다. 개호비, 향후치료비, 위자료는 귀국 여부로 바꾸지 않았습니다.</li>
+<li>유족급여를 절반은 일시금, 절반은 연금으로 받을 때도 일시금 전액을 공제했습니다. 산재보험법 제80조 제2항을 따른 해석이며 직접 다룬 판례는 찾지 못했습니다.</li>
+<li>지급확인원의 실제 서식은 찾지 못해, 산재보험법 제36조의 급여 종류를 기준으로 입력 항목을 만들었습니다. 직업재활급여를 공제할지는 확인이 필요해 공제하지 않았습니다.</li>
+<li>산재 장해등급으로 찾는 맥브라이드 참고값은 공개된 장해율표에서 옮겼고 원서와 대조하지 않았습니다. 등급과 항목의 짝은 두 기준의 문구를 비교한 안이라 자문의 검토가 필요합니다.</li><li>PRO의 하급심은 사건번호와 요지, 비율만 있어 판결문 원문과 확정 여부를 대조하지 못했습니다.</li>
+<li>과거 참고 판례는 <a href="https://bosang24.com/kwa-5684649">법무법인 로운의 판례 목록</a>과 <a href="https://www.labortoday.co.kr/news/articleView.html?idxno=237426">매일노동뉴스 기사</a>에서 옮겼고 판결 원문과 대조하지 못했습니다. 1999~2004년 판결이 대부분이라 지금 기준과 다를 수 있어 책임비율 범위와 예판금 구간에서 뺐습니다.</li>
+<li>보통인부가 아닌 직종은 2024년 5월보다 앞선 노임이 없어, 그 전 사고는 노임을 직접 넣어야 정확합니다.</li></ul></div>
+<p class="mut" style="margin:14px 4px 0">노임단가: <a href="https://www.cak.or.kr/download.do?uuid=b7c2d717-6f9a-44aa-918e-a7e8900b8545.pdf">대한건설협회 건설업 임금실태조사(2026년 9월 1일 적용)</a>. 내부 검토용 시뮬레이션이며 실제 판결·합의 결과와 다를 수 있습니다. 최종 판단은 담당자와 법무가 합니다.</p><p id="gj-maker" style="margin:14px 4px 0;font-weight:600">2027년 일반업무지원파트 강태일 제작/배포</p></div></section></main>
+<div id="gj-bar"><span id="gj-barl"></span><button type="button" id="gj-barb"></button></div>
+</div>
+<script src="engine.js"></script><script src="data.js"></script><script src="mcb.js"></script><script src="report.js"></script><script src="app.js"></script>
+</body></html>

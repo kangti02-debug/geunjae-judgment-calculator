@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>근재 예판금 산출 (보완판)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light dark;--bg:var(--lightningcss-light,#fff)var(--lightningcss-dark,#1d1815);--ink:var(--lightningcss-light,#1f1814)var(--lightningcss-dark,#f6f0ec);--soft:var(--lightningcss-light,#5c514b)var(--lightningcss-dark,#cabfb8);--line:var(--lightningcss-light,#e8dfda)var(--lightningcss-dark,#4a3f39);--panel:var(--lightningcss-light,#f6f1ee)var(--lightningcss-dark,#2c2420);--card:var(--lightningcss-light,#fff)var(--lightningcss-dark,#251e1a);--o:#c93c00;--go:var(--lightningcss-light,#c93c00)var(--lightningcss-dark,#ff9866);--tint:var(--lightningcss-light,#fff1ea)var(--lightningcss-dark,#3a2417);--chip:var(--lightningcss-light,#a03000)var(--lightningcss-dark,#ffb48c);--coral:var(--lightningcss-light,#b3261e)var(--lightningcss-dark,#ff9d8f);--rail:var(--lightningcss-light,#fff)var(--lightningcss-dark,#1d1815);--dark:var(--lightningcss-light,#1f1814)var(--lightningcss-dark,#f6f0ec);--shadow:0 8px 28px var(--lightningcss-light,#3c190824)var(--lightningcss-dark,#0008)}@media (prefers-color-scheme:dark){:root{--lightningcss-light: ;--lightningcss-dark:initial}}:root[data-theme=light]{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}:root[data-theme=dark]{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}*{box-sizing:border-box;min-width:0}body{background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;margin:0;font:16px/1.55 IBM Plex Sans KR,Apple SD Gothic Neo,Malgun Gothic,sans-serif;overflow-x:clip}#gj{--loss:var(--lightningcss-light,#7a6a61)var(--lightningcss-dark,#b3a59d);--cut:var(--lightningcss-light,#f3b797)var(--lightningcss-dark,#8a4a2a);--pay:var(--go)}#gj [hidden]{display:none!important}#gj .in{max-width:1180px;margin:auto}#gj .wrap{padding:0 max(3vw,16px)}#gj h1{letter-spacing:-.02em;text-wrap:balance;margin:0;font-size:clamp(32px,4.2vw,46px);font-weight:700;line-height:1.22}#gj h2{letter-spacing:-.01em;margin:0 0 10px;font-size:21px;line-height:1.35}#gj h3{margin:0 0 8px;font-size:19px;line-height:1.35}#gj p{max-width:44em;margin:0 0 12px}#gj a{color:var(--go)}#gj button{font:inherit;color:inherit}#gj select{font:inherit;color:inherit}#gj input{font:inherit;color:inherit}#gj textarea{font:inherit;color:inherit}#gj :focus-visible{outline:3px solid var(--go);outline-offset:2px}#gj .mut{color:var(--soft);font-size:14px}#gj .hero{background:var(--o);color:#fff;border-radius:0 0 32px 32px;padding:36px max(3vw,16px) 84px}#gj .hero p{margin:12px 0 0}#gj .hero .tag{margin:0 0 12px;font-size:14px}#gj .two{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start;gap:24px;margin-top:-48px;display:grid}#gj .card{background:var(--card);box-shadow:var(--shadow);border-radius:24px;padding:24px 22px}#gj #gj-out{gap:22px;display:grid}#gj #gj-out>*{margin:0}#gj .q{background:var(--o);color:#fff;border-radius:24px;padding:20px}#gj .q p{max-width:none;margin:0;font-size:15px}#gj .est{color:#8f3000;background:#fff;border-radius:14px;padding:9px 14px;font-weight:600;margin-top:12px!important}#gj .big{letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:4px 0 10px;font-size:clamp(30px,4vw,46px);font-weight:700;line-height:1.2}#gj .big span{font-size:.6em}#gj .kv{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;display:grid}#gj .kv div{background:var(--panel);border-radius:18px;padding:14px 16px}#gj .kv dt{color:var(--soft);font-size:14px}#gj .kv dd{letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin:2px 0 0;font-size:19px;font-weight:700}#gj .fall{background:var(--panel);border-radius:22px;gap:11px;padding:18px;display:grid}#gj .fall .r{grid-template-columns:1fr auto;gap:3px 10px;font-size:15px;display:grid}#gj .fall b{font-variant-numeric:tabular-nums;font-weight:600}#gj .track{background:var(--rail);border-radius:99px;grid-column:1/-1;height:12px;position:relative;overflow:hidden}#gj .track i{border-radius:99px;min-width:3px;position:absolute;top:0;bottom:0}#gj .side{border:1px solid var(--line);border-radius:22px;padding:18px}#gj .side p{margin:0 0 10px}#gj .side dl{gap:12px;margin:0;display:grid}#gj .side dl>div{grid-template-columns:1fr auto;gap:0 12px;display:grid}#gj .side dt{font-weight:600}#gj .side dd{font-variant-numeric:tabular-nums;margin:0;font-weight:700}#gj .side .hint{grid-column:1/-1;margin:0}#gj .alert{border:1.5px solid var(--coral);border-radius:14px;padding:14px 16px;font-size:15px}#gj .alert ul{margin:0;padding-left:20px}#gj form{gap:26px;display:grid}#gj fieldset{border:0;margin:0;padding:0}#gj legend{float:left;width:100%;margin-bottom:10px;padding:0;font-size:19px;font-weight:700}#gj legend+*{clear:both}#gj .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;display:grid}#gj .full{grid-column:1/-1}#gj label{font-size:15px;font-weight:600;display:block}#gj .lb{font-size:15px;font-weight:600;display:block}#gj .hint{color:var(--soft);margin-top:4px;font-size:14px;font-weight:400;display:block}#gj input:not([type=checkbox]):not([type=radio]):not([type=range]){background:var(--panel);width:100%;min-height:52px;color:var(--ink);font-variant-numeric:tabular-nums;border:1px solid #0000;border-radius:14px;margin-top:6px;padding:12px 16px;font-size:16px;font-weight:400;display:block}#gj select{background:var(--panel);width:100%;min-height:52px;color:var(--ink);font-variant-numeric:tabular-nums;border:1px solid #0000;border-radius:14px;margin-top:6px;padding:12px 16px;font-size:16px;font-weight:400;display:block}#gj ::placeholder{color:var(--soft);opacity:1}#gj input[type=range]{width:100%;height:44px;accent-color:var(--o);margin:0}#gj .ck{align-items:flex-start;gap:10px;min-height:44px;padding:10px 0;font-weight:400;display:flex}#gj .ck input{width:22px;height:22px;accent-color:var(--o);flex:none;margin:1px 0 0}#gj .seg{flex-wrap:wrap;gap:8px;display:flex}#gj .seg label{position:relative}#gj .seg input{opacity:0;cursor:pointer;width:100%;height:100%;margin:0;position:absolute;top:0;bottom:0;left:0;right:0}#gj .seg span{border:1px solid var(--soft);border-radius:99px;align-items:center;min-height:44px;padding:0 16px;font-weight:500;display:flex}#gj .seg input:checked+span{background:var(--tint);color:var(--chip);border-color:#0000}#gj .seg input:checked+span:before{content:"✓";margin-right:6px}#gj .seg input:focus-visible+span{outline:3px solid var(--go);outline-offset:2px}#gj button{background:var(--panel);min-height:46px;color:var(--ink);cursor:pointer;border:0;border-radius:14px;padding:8px 18px;font-weight:600}#gj button.p{background:var(--dark);width:100%;min-height:58px;color:var(--bg);border-radius:18px;font-size:18px;font-weight:700}#gj .btns{flex-wrap:wrap;gap:10px;display:flex}#gj summary{cursor:pointer;justify-content:space-between;align-items:center;gap:12px;min-height:54px;font-weight:600;list-style:none;display:flex}#gj summary::-webkit-details-marker{display:none}#gj summary:after{content:"";border:2px solid;border-width:0 2px 2px 0;flex:none;width:9px;height:9px;margin-right:6px;transform:rotate(-45deg)}#gj details[open]>summary:after{transform:rotate(45deg)}#gj .fr{border:1px solid var(--line);border-radius:18px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px;padding:14px;display:grid}#gj table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:15px}#gj th{border-bottom:1px solid var(--line);text-align:right;vertical-align:top;padding:9px 10px}#gj td{border-bottom:1px solid var(--line);text-align:right;vertical-align:top;padding:9px 10px}#gj th{background:var(--panel);font-weight:600}#gj th:first-child{text-align:left!important}#gj td:first-child{text-align:left!important}#gj .l{text-align:left!important}#gj tr.tot td{font-weight:700}#gj .scroll{overflow-x:auto}#gj .scroll table{white-space:nowrap}#gj .now{background:var(--o);color:#fff;border-radius:8px;font-weight:700}#gj .band{padding:22px max(3vw,16px)}#gj .goal{background:var(--tint);border-radius:26px;padding:24px 22px}#gj .redo{grid-template-columns:1fr 1fr;gap:18px 40px;margin:16px 0 0;display:grid}#gj .redo .r{gap:4px;display:grid}#gj .redo .b{font-variant-numeric:tabular-nums;grid-template-columns:minmax(0,1fr) 78px;align-items:center;gap:10px;font-size:14.5px;display:grid}#gj .redo .b i{border-radius:99px;min-width:3px;height:12px;display:block}#gj .redo .b span{text-align:right}#gj .key{color:var(--soft);flex-wrap:wrap;gap:6px 20px;font-size:14px;display:flex}#gj .key i{border-radius:9px;width:18px;height:10px;margin-right:7px;display:inline-block}#gj .filt{grid-template-columns:minmax(0,1fr) 220px 180px;gap:10px;margin:12px 0;display:grid}#gj #gj-clist{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;display:grid}#gj .case{background:var(--panel);border-radius:22px;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px 10px;padding:16px 18px;display:grid}#gj .case p{grid-column:1/-1;margin:0;font-size:15.5px}#gj .case>b{font-size:17px;font-weight:600}#gj .nc{color:var(--coral);font-weight:600}#gj .case .ct{background:var(--tint);color:var(--chip);border-radius:99px;padding:3px 12px;font-size:15px;font-weight:600}#gj .case .ct.off{box-shadow:inset 0 0 0 1px var(--soft);color:var(--soft);background:0 0}#gj .case button{background:var(--card);justify-self:start}#gj #gj-law{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px;display:grid}#gj #gj-law>div{background:var(--panel);border-radius:22px;padding:20px}#gj .pn{background:var(--panel);border-radius:22px;padding:20px}#gj #gj-law p{margin:0 0 6px;font-size:15.5px}#gj .pn ul{margin:0;padding-left:20px}#gj .pn li{margin-bottom:6px}#gj .pn p:last-child{margin:0}#gj #gj-bar{z-index:6;background:var(--card);border:1px solid var(--line);max-width:760px;box-shadow:var(--shadow);visibility:hidden;border-radius:22px;justify-content:space-between;align-items:center;gap:14px;margin:auto;padding:12px 14px 12px 20px;display:flex;position:fixed;top:auto;bottom:24px;left:max(3vw,16px);right:max(3vw,16px);transform:translateY(200%)}#gj #gj-bar.on{visibility:visible;transform:none}#gj #gj-bar b{font-variant-numeric:tabular-nums;font-size:21px;display:block}#gj #gj-bar span{color:var(--soft);font-size:14px}#gj #gj-bar span b{color:var(--ink)}#gj #gj-bar button{background:var(--o);color:#fff;border-radius:14px;flex:none;align-items:center;min-height:46px;padding:0 18px;font-weight:600;text-decoration:none;display:flex}#gj{padding-bottom:120px}#gj .rq{color:var(--go);margin-left:6px;font-size:13px;font-style:normal;font-weight:600}#gj [aria-invalid=true]{border-color:var(--coral)!important}#gj .opt{border-bottom:1px solid var(--line)}#gj .opt>summary{padding:8px 0}#gj .opt>summary .hint{margin:0}#gj .opt>div{padding:4px 0 20px}#gj #gj-opts h2{margin-bottom:4px}#gj #gj-opts>p{margin-bottom:4px}#gj .find{border:1px solid var(--line);border-radius:18px;margin-top:14px;padding:4px 14px}#gj .find>summary .hint{margin:0}#gj .find>div{padding:4px 0 14px}#gj #gj-mlist{gap:8px;margin-top:12px;display:grid}#gj #gj-mlist label{background:var(--panel);cursor:pointer;border:1.5px solid #0000;border-radius:14px;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 10px;padding:11px 13px;font-weight:500;display:grid}#gj #gj-mlist input{width:20px;height:20px;accent-color:var(--o);margin:2px 0 0}#gj #gj-mlist label:has(:checked){border-color:var(--go);background:var(--tint)}#gj #gj-mlist b{font-variant-numeric:tabular-nums;white-space:nowrap}#gj #gj-mlist .hint{grid-column:2/-1;margin:0}#gj #gj-mout{background:var(--panel);border-radius:14px;margin-top:12px;padding:14px 16px}#gj #gj-mout:empty{display:none}#gj #gj-mout p{margin:0 0 6px;font-size:15px}#gj #gj-mout .v{font-size:19px;font-weight:700}#gj #gj-mput{gap:10px;margin-top:12px;display:grid}#gj #gj-mput .p{min-height:52px;font-size:16px}#gj #gj-mput .p:disabled{opacity:.45;cursor:default}#gj .bdg{color:var(--chip);background:var(--tint);border-radius:10px;grid-column:1/-1;max-width:none;margin:0;padding:6px 10px;font-size:14px}#gj .fold>summary{min-height:64px}#gj .fold>summary h2{margin:0}#gj .fold>summary .hint{margin:2px 0 0}#gj .fold>summary i{color:var(--go);white-space:nowrap;margin-left:auto;font-size:15px;font-style:normal}#gj button.go{background:var(--o);color:#fff}#gj #gj-need{max-width:none;margin:0 0 12px}#gj .back{justify-self:start}#gj .fr button{align-self:end}#gj .comb{background:var(--tint);color:var(--chip);border-radius:14px;max-width:none;padding:12px 16px;font-size:15px;font-weight:600}#gj[data-view=input] #gj-out{display:none}#gj[data-view=input] .two{grid-template-columns:minmax(0,760px);justify-content:center}@media (min-width:861px){#gj .back{display:none}}@media (max-height:480px){#gj #gj-bar{display:none}}@media (max-width:860px){#gj .hero{padding:28px 22px}#gj .two{gap:16px;margin-top:20px;grid-template-columns:minmax(0,1fr)!important}#gj[data-view=result] #gj-fbox{display:none}#gj #gj-out{display:contents}#gj .back{order:-1}#gj .q{order:-1}#gj #gj-alert{order:-1}#gj .kv{order:-1}#gj .fall{order:-1}#gj .side{order:-1}#gj #gj-fbox{box-shadow:none;background:0 0;padding:12px 4px}#gj .kv{gap:10px}#gj .kv div{padding:12px 14px}#gj .kv dd{white-space:nowrap;font-size:17px}#gj #gj-clist{grid-template-columns:minmax(0,1fr)}#gj #gj-law{grid-template-columns:minmax(0,1fr)}#gj .redo{grid-template-columns:minmax(0,1fr)}#gj #gj-bar{top:auto;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));left:16px}#gj .big{font-size:clamp(30px,9.6vw,42px)}}@media (max-width:600px){#gj .filt{grid-template-columns:minmax(0,1fr)}#gj .scroll .name{background:var(--bg);position:sticky;left:0}#gj .scroll th{padding:9px 8px}#gj .scroll td{padding:9px 8px}#gj .stack thead{display:none}#gj .stack tr{border-bottom:1px solid var(--line);padding-block-start:10px;padding-block-end:10px;display:grid}#gj .stack td{border:0;justify-content:space-between;gap:12px;padding:3px 0;display:flex}#gj .stack td:first-child{font-weight:700}#gj .stack td:not(:first-child):before{content:attr(data-l);color:var(--soft);font-weight:400}#gj .stack td.e{display:none}}</style></head><body><noscript><p style="padding:20px">이 파일은 스크립트를 허용해야 계산됩니다. 브라우저의 보안 설정을 확인하십시오.</p></noscript><script>if(document.documentMode)document.write("<p style=\"padding:20px\">Internet Explorer 모드에서는 열리지 않습니다. 엣지나 크롬의 일반 모드로 여십시오.</p>")</script>
+<div id="gj" data-view="input">
+<header class="hero" id="gj-top"><div class="in"><p class="tag">내부 검토용 개인 도구</p><h1>근재보험 예판금 산출 (보완판)</h1><p>산재 민사 판결의 계산 순서와 책임비율로 보상할 보험금을 계산합니다.</p><p style="margin-top:8px;font-size:14px">2027년 일반업무지원파트 강태일 제작/배포</p></div></header>
+<div class="wrap"><div class="in two">
+<section class="card" id="gj-fbox"><form id="gj-f" autocomplete="off">
+<div><h2>사고 내용을 넣으십시오</h2><p class="mut" id="gj-exnote" style="margin:0 0 12px"></p><div class="btns"><button type="button" id="gj-new">모두 지우기</button><button type="button" id="gj-ex">예시로 채우기</button></div></div>
+
+<fieldset><legend>사고와 근로자</legend>
+<div class="seg" style="margin-bottom:12px"><label><input type="radio" name="gj-kind" id="gj-k1" value="injury"><span>부상·장해</span></label><label><input type="radio" name="gj-kind" id="gj-k2" value="death"><span>사망</span></label></div>
+<div class="g"><label for="gj-accident">사고일<i class="rq">필수</i><input type="date" id="gj-accident"></label><label for="gj-birth">생년월일<i class="rq">필수</i><input type="date" id="gj-birth"></label>
+<label for="gj-careEnd" class="inj">치료 종결일<i class="rq">필수</i><input type="date" id="gj-careEnd"></label><label for="gj-workAge">가동연한(세)<input id="gj-workAge" inputmode="numeric"></label></div></fieldset>
+
+<fieldset><legend>소득</legend>
+<div class="seg" style="margin-bottom:12px"><label><input type="radio" name="gj-inc" id="gj-i1" value="labor"><span>일용노임</span></label><label><input type="radio" name="gj-inc" id="gj-i2" value="salary"><span>월급여</span></label></div>
+<div class="g"><label for="gj-job" class="lab-only">직종(시중노임단가)<select id="gj-job"></select></label><label for="gj-ownWage" class="lab-only">1일 노임 직접 입력(원)<input id="gj-ownWage" class="m" inputmode="numeric" placeholder="비우면 단가표"></label>
+<label for="gj-salary" class="sal-only">월급여(원)<i class="rq">필수</i><input id="gj-salary" class="m" inputmode="numeric"></label><label for="gj-retireAge" class="sal-only">정년(세)<input id="gj-retireAge" inputmode="numeric"><span class="hint">정년 뒤는 보통인부 노임</span></label>
+<label for="gj-workDays">월 가동일수<input id="gj-workDays" inputmode="decimal"></label><label for="gj-severance">일실퇴직금(원)<input id="gj-severance" class="m" inputmode="numeric" placeholder="0"><span class="hint">사고 당시 현가</span></label></div></fieldset>
+
+<fieldset class="inj"><legend>노동능력상실률</legend><p class="mut">신체감정서나 후유장해진단서의 맥브라이드 상실률을 넣습니다.</p><div class="g">
+<label for="gj-loss" class="one">영구장해(%)<i class="rq">필수</i><input id="gj-loss" inputmode="decimal" placeholder="없으면 0"></label><label for="gj-preexist">기왕증 기여도(%)<input id="gj-preexist" inputmode="decimal" placeholder="0"><span class="hint" id="gj-preh"></span></label>
+<label for="gj-tempLoss" class="one">한시장해(%)<input id="gj-tempLoss" inputmode="decimal" placeholder="0"></label><label for="gj-tempTerm" class="one">한시장해 기간<select id="gj-tempTerm"><option value="36">3년</option><option value="60">5년</option><option value="">직접 입력</option></select><span class="hint">치료 종결 뒤부터</span></label><label for="gj-tempMonths" class="one" id="gj-tmw">한시장해 기간(개월)<input id="gj-tempMonths" inputmode="numeric" placeholder="0"></label></div>
+<p class="lb" style="margin-top:16px">장해진단 내역(부위별)</p><p class="hint" id="gj-parth">부위가 둘 이상이면 나누어 넣으십시오. 복합장해율을 자동으로 계산합니다.</p><div id="gj-parts"></div><p class="comb" id="gj-comb" style="margin:10px 0 0" hidden></p><button type="button" id="gj-addp" style="margin-top:10px">장해 부위 추가</button>
+<details class="find" id="gj-find"><summary><span>산재 장해등급으로 참고값 찾기<span class="hint">감정서나 장해진단서가 없을 때</span></span></summary><div>
+<p class="mut">맥브라이드 장해율의 후보를 보여 줍니다. 감정 전 추정이며, 눌러야 입력됩니다. 감정서나 진단서가 있으면 그 상실률을 먼저 쓰십시오.</p>
+<div class="g"><label for="gj-mg">그 부위의 산재 등급<select id="gj-mg"></select><span class="hint">여러 장해를 합쳐 올린 최종 등급은 쓰지 마십시오</span></label><label for="gj-mp">장해 부위와 상태<select id="gj-mp"></select></label>
+<label for="gj-mj">직종군<select id="gj-mj"></select></label><label for="gj-mc">직업계수<select id="gj-mc"></select></label></div><p class="hint" id="gj-mjh"></p>
+<div id="gj-mlist" role="radiogroup" aria-label="맥브라이드 후보 항목"></div><div id="gj-mout" aria-live="polite"></div>
+<div id="gj-mput"><label for="gj-mt">영구·한시<select id="gj-mt"><option value="">고르십시오</option><option value="p">영구장해</option><option value="36">한시 3년</option><option value="60">한시 5년</option><option value="t">한시, 직접 입력</option></select></label><button type="button" class="p" id="gj-madd">이 값 넣기</button><p class="hint" id="gj-mwhy"></p></div></div></details><p class="mut" id="gj-mdone" role="status" style="margin:8px 0 0"></p></fieldset>
+
+<fieldset><legend>책임비율</legend><label for="gj-ratio">사업주 책임 <span id="gj-rv"></span></label><input type="range" id="gj-ratio" min="0" max="100" step="5"><p class="mut" id="gj-rhint"></p><p class="mut" id="gj-rref" style="margin-top:6px"></p>
+<label for="gj-ctype">사고 유형<select id="gj-ctype"></select></label></fieldset>
+
+<fieldset><legend>위자료</legend><div class="seg" style="margin-bottom:12px"><label><input type="radio" name="gj-sol" id="gj-s1" value="auto"><span>산식으로 계산</span></label><label><input type="radio" name="gj-sol" id="gj-s2" value="fixed"><span>직접 입력</span></label></div>
+<div class="g"><label for="gj-solBase" class="sauto">사망·100% 장해 기준(원)<input id="gj-solBase" class="m" inputmode="numeric"></label><label for="gj-solFixed" class="sfix">위자료 합계(원)<input id="gj-solFixed" class="m" inputmode="numeric" placeholder="0"></label></div>
+<p class="mut sauto" style="margin-top:8px">기준금액 × 상실률 × 책임비율. 판결 9건의 실제 위자료(가족분 포함)는 이 산식의 0.36~1.15배였습니다.</p></fieldset>
+
+<fieldset class="dth"><legend>상속인과 유족급여 수급권자</legend><div class="g">
+<label for="gj-spouse" class="full">배우자<i class="rq">필수</i><select id="gj-spouse"><option value="">고르십시오</option><option value="legal">법률상 배우자 있음</option><option value="fact">사실혼 배우자(상속권 없음)</option><option value="none">없음</option></select></label>
+<label for="gj-kids">자녀 수(명)<input id="gj-kids" inputmode="numeric" placeholder="0"></label><label for="gj-parents" id="gj-parw">부모 수(명)<input id="gj-parents" inputmode="numeric" placeholder="0"><span class="hint">자녀가 없을 때만 상속</span></label>
+<label for="gj-kidsY">그중 25세 미만(명)<input id="gj-kidsY" inputmode="numeric" placeholder="0"><span class="hint">생계를 같이한 자녀</span></label><label for="gj-parY">60세 이상 부모(명)<input id="gj-parY" inputmode="numeric" placeholder="0"><span class="hint">생계를 같이한 부모</span></label>
+<label for="gj-survMode" class="full">유족급여를 받는 방식<select id="gj-survMode"><option value="pen">연금</option><option value="half">절반은 일시금, 절반은 연금</option><option value="lump">일시금(연금 받을 사람이 없을 때)</option><option value="wait">아직 받지 않음</option></select></label>
+<label for="gj-recv">받는 사람<select id="gj-recv"><option value="auto">산재보험법 순위대로</option><option value="spouse">배우자</option><option value="child">자녀</option><option value="parent">부모</option><option value="own">상속분 직접 입력</option></select></label>
+<label for="gj-recvN" id="gj-recvNw">받는 인원(명)<input id="gj-recvN" inputmode="numeric" placeholder="비우면 전원"></label><label for="gj-shareOwn" id="gj-ownw">받는 사람의 상속분(%)<input id="gj-shareOwn" inputmode="decimal" placeholder="0"></label></div>
+<p class="mut" id="gj-heirMsg" style="margin:10px 0 0"></p></fieldset>
+
+<fieldset><legend>산재보험 급여</legend><p class="lb">지급확인원 내역</p><p class="hint">보험급여 지급확인원에 적힌 금액을 종류별로 옮겨 적으십시오. 같은 종류가 여러 건이면 자동으로 더합니다.</p><div id="gj-pays"></div><button type="button" id="gj-addb" style="margin-top:10px">지급 내역 추가</button><div id="gj-paysum" style="margin-top:12px"></div>
+<div class="g" style="margin-top:18px">
+<label for="gj-avgWage">평균임금(1일, 원)<input id="gj-avgWage" class="m" inputmode="numeric"></label>
+<label for="gj-grade" class="inj">산재 장해등급<select id="gj-grade"></select><span class="hint">둘 이상이면 조정된 최종 등급</span></label>
+<label for="gj-disMode" class="inj full">장해급여를 받는 방식<select id="gj-disMode"><option value="lump">일시금</option><option value="pen">연금</option><option value="wait">아직 받지 않음</option></select></label>
+<label for="gj-bRest" class="inj">휴업급여(원)<input id="gj-bRest" class="m" inputmode="numeric"></label><label for="gj-bDis" class="inj">장해급여, 일시금 기준(원)<input id="gj-bDis" class="m" inputmode="numeric"><span class="hint">연금이어도 일시금 상당액</span></label>
+<label for="gj-bNurse" class="inj">받은 간병료·간병급여(원)<input id="gj-bNurse" class="m" inputmode="numeric" placeholder="0"></label>
+<label for="gj-bSurv" class="dth">유족급여, 일시금 기준(원)<input id="gj-bSurv" class="m" inputmode="numeric"><span class="hint">연금이어도 일시금 상당액</span></label><label for="gj-bFun" class="dth">산재 장례비(원)<input id="gj-bFun" class="m" inputmode="numeric"></label>
+</div>
+<p class="mut" style="margin-top:8px">지급확인원 내역도 없고 칸도 비어 있으면 평균임금으로 추정한 금액을 씁니다. 최고·최저 보상기준은 반영하지 않으니 확정액을 알면 넣으십시오.</p>
+<div class="g inj"><label for="gj-bFutMed">앞으로 받을 재요양급여(원)<input id="gj-bFutMed" class="m" inputmode="numeric" placeholder="0"></label><label for="gj-bFutNurse">앞으로 받을 간병급여(원)<input id="gj-bFutNurse" class="m" inputmode="numeric" placeholder="0"></label><p class="hint full" style="margin:0">사고 당시 현가. 회사 배상액에서는 빼지 않고 보험금에서만 뺍니다.</p></div></fieldset>
+
+<fieldset><legend>보험계약</legend><div class="g">
+<label for="gj-limit">1인당 보상한도액(원)<input id="gj-limit" class="m" inputmode="numeric" placeholder="비우면 한도 없음"></label><label for="gj-deduct">자기부담금(원)<input id="gj-deduct" class="m" inputmode="numeric" placeholder="0"></label>
+<label for="gj-dedOrder" class="full">자기부담금 빼는 순서<select id="gj-dedOrder"><option value="before">손해액에서 먼저 뺀 뒤 한도 적용</option><option value="after">한도를 적용한 뒤 뺌</option></select><span class="hint">증권마다 다릅니다. 보상한도액, 자기부담금, 빼는 순서를 증권에서 꼭 확인하십시오.</span></label>
+<label for="gj-prepaid">회사가 이미 준 배상금(원)<input id="gj-prepaid" class="m" inputmode="numeric" placeholder="0"></label><label for="gj-other">다른 근재보험의 산출보험금(원)<input id="gj-other" class="m" inputmode="numeric" placeholder="0"></label></div>
+<label class="ck dth"><input type="checkbox" id="gj-faultCover">피재자과실담보 특별약관 가입</label>
+<details><summary>면책 사유 점검</summary><div id="gj-excl"></div></details></fieldset>
+
+<div id="gj-opts"><h2>선택 입력</h2><p class="mut">해당하는 것만 펼쳐서 넣으십시오.</p>
+<details class="opt"><summary><span>외국인 근로자<span class="hint">귀국 뒤 본국 소득</span></span></summary><div><label class="ck"><input type="checkbox" id="gj-foreign"><span>체류기간이 끝나면 귀국할 외국인<span class="hint">일실수입을 귀국 전은 국내 소득, 귀국 뒤는 본국 소득으로 나눕니다(대법원 98다25825).</span></span></label>
+<div class="g" id="gj-fgbox" style="margin-top:12px"><label for="gj-stayEnd">국내 취업가능기간 종료일<input type="date" id="gj-stayEnd"></label><label for="gj-homeInc">본국 월소득(원)<input id="gj-homeInc" class="m" inputmode="numeric" placeholder="직접 입력"><span class="hint">원화로 바꾼 금액</span></label>
+<p class="mut full" style="margin:0">체류 만료일이 기본이지만, 연장 실적이나 연장 가능성이 있으면 더 길게 볼 수 있습니다. 불법체류자에게도 같은 방식이 적용됩니다.</p></div></div></details>
+<details class="opt"><summary><span>치료비·개호·장례비<span class="hint">비급여, 보조구, 개호, 장례비</span></span></summary><div><div class="g">
+<label for="gj-past">기왕치료비 본인부담(원)<input id="gj-past" class="m" inputmode="numeric" placeholder="0"><span class="hint">산재 요양급여로 처리된 금액은 빼고</span></label>
+<label for="gj-funeral" class="dth">장례비(원)<input id="gj-funeral" class="m" inputmode="numeric"></label>
+<label for="gj-lifeYears" class="inj">사고일부터 남은 여명(년)<input id="gj-lifeYears" inputmode="decimal"><span class="hint">생명표나 감정서 기준</span></label></div>
+<div class="inj"><p class="lb" style="margin-top:14px">향후치료비·보조구</p><div id="gj-futs"></div><button type="button" id="gj-addf" style="margin-top:10px">항목 추가</button>
+<div class="g" style="margin-top:16px"><label for="gj-careN">개호 인원(명)<input id="gj-careN" inputmode="decimal" placeholder="0"><span class="hint">하루 4시간이면 0.5</span></label><label for="gj-careFrom">개호 시작(사고 뒤 개월)<input id="gj-careFrom" inputmode="numeric" placeholder="0"></label>
+<label for="gj-careTo" class="full">개호 끝(사고 뒤 개월)<input id="gj-careTo" inputmode="numeric" placeholder="비우면 여명까지"></label></div></div></div></details>
+<details class="opt"><summary><span>지연손해금과 소송비용<span class="hint">연 5%, 한도 안팎</span></span></summary><div><p class="mut" style="margin:0 0 12px">약관 자료에서 보상 여부와 한도 안팎을 확인하지 못했습니다. 약관과 증권을 보고 직접 고르십시오.</p><div class="g">
+<label for="gj-judge">예상 판결 선고일<input type="date" id="gj-judge"></label><label for="gj-payDay">지급 예정일<input type="date" id="gj-payDay"></label>
+<label for="gj-delayMode" class="full">선고일까지 지연손해금(연 5%)<select id="gj-delayMode"><option value="">미확인, 더하지 않음</option><option value="in">보상한도 안에서 더함</option><option value="out">보상한도와 별도로 더함</option></select></label>
+<label for="gj-cost">소송비용(원)<input id="gj-cost" class="m" inputmode="numeric" placeholder="0"><span class="hint">변호사 보수 등 직접 입력</span></label><label for="gj-costMode">소송비용 처리<select id="gj-costMode"><option value="">미확인, 더하지 않음</option><option value="in">보상한도 안</option><option value="out">보상한도와 별도</option></select></label></div>
+<p class="hint">선고 다음 날부터 지급일까지의 연 12%는 예판금에 넣지 않고 따로 보여 줍니다.</p></div></details>
+<details class="opt"><summary><span>내부 합의 기준(직접 입력)<span class="hint">합의 예상액</span></span></summary><div><label for="gj-solInt">위자료 내부 기준금액(원)<input id="gj-solInt" class="m" inputmode="numeric" placeholder="비우면 계산하지 않음"><span class="hint">사망·100% 장해 기준. 합의 예상액을 예판금과 따로 계산합니다. 지연손해금과 소송비용은 뺍니다.</span></label></div></details>
+<details class="opt"><summary><span>원·하청 구상(참고)<span class="hint">부담비율</span></span></summary><div><label for="gj-inner">우리 피보험자의 내부 부담비율(%)<input id="gj-inner" inputmode="decimal" placeholder="비우면 계산하지 않음"><span class="hint">예판금에서 빼지 않습니다. 근로자에게는 전액을 배상할 책임이 남기 때문입니다.</span></label></div></details>
+<details class="opt"><summary><span>종결 사건과 비교<span class="hint">실제 판결·합의 금액</span></span></summary><div><div class="g"><label for="gj-endType">종결 방식<select id="gj-endType"><option value="suit">소송(판결 인용 원금)</option><option value="deal">합의(실제 지급보험금)</option></select></label><label for="gj-actual">실제 금액(원)<input id="gj-actual" class="m" inputmode="numeric" placeholder="비우면 비교 안 함"></label></div><p class="hint">현행 순서와 종전 순서 두 가지로 견줍니다.</p></div></details></div>
+<div><p class="alert" id="gj-need" role="alert" hidden></p><button type="submit" class="p go" id="gj-go">산출하기</button></div></form></section>
+<section class="card" id="gj-out"><button type="button" class="back" id="gj-back">입력값 고치기</button><div class="q" id="gj-qbox"><p>보상하는 보험금(예판금)</p><div class="big" id="gj-pay"></div><p id="gj-range"></p><p class="est" id="gj-est" hidden></p></div>
+<div class="alert" id="gj-alert" hidden></div>
+<dl class="kv" id="gj-kv"></dl>
+<div class="fall" id="gj-fall" role="img" aria-label="손해액에서 예판금까지의 계산 흐름"></div>
+<div class="side" id="gj-side" hidden></div>
+<div><h2>산출내역</h2><div id="gj-items"></div></div>
+<div id="gj-cmp"></div>
+<div><h2>보고서 저장</h2><label for="gj-rname">보고서에 적을 사건명(선택)<input id="gj-rname" maxlength="60" autocomplete="off" placeholder="예: 비계 추락 사건"><span class="hint">이름, 증권번호 같은 개인정보는 넣지 마십시오. 이 칸은 저장되지 않습니다.</span></label><button type="button" class="p" id="gj-pdf" style="margin-top:12px">PDF 1장으로 저장</button><p id="gj-pdfmsg" role="status" class="mut" style="margin:8px 0 0"></p><img id="gj-pdfimg" hidden alt="예판금 산출 보고서" style="width:100%;margin-top:10px;border:1px solid var(--line)"></div>
+<div><button type="button" class="p" id="gj-copy">산출내역 복사</button><p id="gj-copied" role="status" class="mut" style="margin:8px 0 0"></p><textarea id="gj-copytext" hidden readonly aria-label="산출내역 글" rows="8" style="width:100%;border-radius:14px;padding:12px;background:var(--panel);border:0"></textarea></div>
+<details id="gj-d1" open><summary>일실수입 기간별 계산</summary><div class="scroll" id="gj-rows" tabindex="0"></div><p class="mut" style="margin:10px 0 0">개월수는 사고일 기준이며 월 미만은 버립니다. 호프만계수는 월 5/12% 단리이고 누계 240이 상한입니다.</p></details>
+<div><h2 id="gj-senh"></h2><div class="scroll" id="gj-sens" tabindex="0"></div></div></section></div></div>
+<main><section class="band"><div class="in goal"><h2>같은 손해도 공제 순서에 따라 배상액이 달라집니다</h2><p>옛 산출식은 과실상계를 먼저 하고 산재급여를 뺐습니다. 판결문에 적힌 손해액을 현행 순서로 다시 계산해 비교했습니다. 원금 기준입니다.</p>
+<div class="key"><span><i style="background:var(--cut)"></i>종전 순서</span><span><i style="background:var(--pay)"></i>현행 순서</span></div><div class="redo" id="gj-redo"></div></div></section><section class="band"><div class="in"><details class="fold" id="gj-cfold"><summary><span><h2>책임비율을 뽑은 산재 민사 판결(참고용)</h2><span class="hint" id="gj-cn"></span></span><i id="gj-cfl">열어보기</i></summary><p id="gj-csum"></p>
+<div class="filt"><input id="gj-cq" type="search" aria-label="판결 찾기" placeholder="프레스, 추락, 사건번호"><select id="gj-cf" aria-label="사고 유형으로 거르기"></select><select id="gj-cs" aria-label="자료 구분으로 거르기"><option value="">자료 전체</option><option value="now">기존 판결</option><option value="ref">추가 참고 판례</option></select></div>
+<div id="gj-clist"></div><p style="margin-top:14px"><button type="button" id="gj-more"></button></p></details></div></section><section class="band"><div class="in"><h2>계산 근거</h2><div class="law" id="gj-law"></div>
+<div class="pn" style="margin-bottom:12px"><h3>적용한 약관</h3><p>AI 법률검토 PRO에 들어 있는 근로자재해보장책임보험Ⅲ 약관(2026-01-01)의 사용자배상책임 특별약관 제1조, 보통약관 제8조(의무보험과의 관계)와 제9조(보험금의 분담), 피재자과실담보 특별약관을 따랐습니다. 재해보상책임 특별약관의 보험금은 계산하지 않습니다.</p>
+</div><div class="pn"><h3>확인이 필요한 부분</h3><ul>
+<li>자기부담금과 보상한도의 적용 순서, 지연손해금과 소송비용의 보상 여부와 한도 안팎은 약관 자료에서 본문을 찾지 못해 직접 고르게 했습니다. 증권과 약관 원문을 확인하십시오.</li>
+<li>담보는 사용자배상책임만 다룹니다. 산재 미가입, 해외근로자, 선원의 재해보상책임은 계산하지 않습니다.</li>
+<li>위자료 기준금액 1억 원은 서울중앙지방법원이 2015년 3월부터 쓴 기준입니다. 사건별 재량이 크고, 상실률과 책임비율을 곱하는 방식은 판결문 수치에 맞춰 본 추정식입니다.</li>
+<li>외국인 근로자의 본국 소득은 자료에 없어 직접 넣습니다. 본국 임금통계와 환율은 사건마다 확인해야 합니다. 개호비, 향후치료비, 위자료는 귀국 여부로 바꾸지 않았습니다.</li>
+<li>유족급여를 절반은 일시금, 절반은 연금으로 받을 때도 일시금 전액을 공제했습니다. 산재보험법 제80조 제2항을 따른 해석이며 직접 다룬 판례는 찾지 못했습니다.</li>
+<li>지급확인원의 실제 서식은 찾지 못해, 산재보험법 제36조의 급여 종류를 기준으로 입력 항목을 만들었습니다. 직업재활급여를 공제할지는 확인이 필요해 공제하지 않았습니다.</li>
+<li>산재 장해등급으로 찾는 맥브라이드 참고값은 공개된 장해율표에서 옮겼고 원서와 대조하지 않았습니다. 등급과 항목의 짝은 두 기준의 문구를 비교한 안이라 자문의 검토가 필요합니다.</li><li>PRO의 하급심은 사건번호와 요지, 비율만 있어 판결문 원문과 확정 여부를 대조하지 못했습니다.</li>
+<li>과거 참고 판례는 법무법인 로운의 판례 목록과 매일노동뉴스 기사에서 옮겼고 판결 원문과 대조하지 못했습니다. 1999~2004년 판결이 대부분이라 지금 기준과 다를 수 있어 책임비율 범위와 예판금 구간에서 뺐습니다.</li>
+<li>보통인부가 아닌 직종은 2024년 5월보다 앞선 노임이 없어, 그 전 사고는 노임을 직접 넣어야 정확합니다.</li></ul></div>
+<p class="mut" style="margin:14px 4px 0">노임단가: 대한건설협회 건설업 임금실태조사(2026년 9월 1일 적용). 내부 검토용 시뮬레이션이며 실제 판결·합의 결과와 다를 수 있습니다. 최종 판단은 담당자와 법무가 합니다.</p><p id="gj-maker" style="margin:14px 4px 0;font-weight:600">2027년 일반업무지원파트 강태일 제작/배포</p></div></section></main>
+<div id="gj-bar"><span id="gj-barl"></span><button type="button" id="gj-barb"></button></div>
+</div>
+<script>(function() {
+  var _a;
+  (function(root) {
+    const D = (s) => {
+      const [y, m, d] = String(s).split("-").map(Number);
+      return { y, m, d };
+    };
+    const iso = (o) => `${o.y}-${String(o.m).padStart(2, "0")}-${String(o.d).padStart(2, "0")}`;
+    const cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+    function months(a, b, up) {
+      if (!a || !b || cmp(a, b) >= 0) return 0;
+      const A = D(a), B = D(b);
+      let n = (B.y - A.y) * 12 + B.m - A.m;
+      if (B.d < A.d) n--;
+      if (up && B.d !== A.d) n++;
+      return Math.max(0, n);
+    }
+    const addYears = (s, n) => {
+      const o = D(s);
+      const y = o.y + n;
+      const d = o.m === 2 && o.d === 29 && (y % 4 || y % 100 === 0 && y % 400) ? 28 : o.d;
+      return iso({ y, m: o.m, d });
+    };
+    const days = (a, b) => Math.max(0, Math.round((Date.parse(b) - Date.parse(a)) / 864e5));
+    const HT = [0];
+    function H(n) {
+      n = Math.max(0, Math.floor(n));
+      for (let k = HT.length; k <= n; k++) HT[k] = HT[k - 1] + 1 / (1 + k * 5 / 1200);
+      return Math.min(240, HT[n]);
+    }
+    const pv = (m) => 1 / (1 + m * 5 / 1200);
+    const DIS = { 1: 1474, 2: 1309, 3: 1155, 4: 1012, 5: 869, 6: 737, 7: 616, 8: 495, 9: 385, 10: 297, 11: 220, 12: 154, 13: 99, 14: 55 };
+    const PEN = { 1: 329, 2: 291, 3: 257, 4: 224, 5: 193, 6: 164, 7: 138 };
+    function wageRows(accident, m0, m1, table) {
+      const cuts = table.map(([from, w]) => [months(accident, from, true), w]);
+      const out = [];
+      for (let i = 0; i < cuts.length; i++) {
+        const s = i === 0 ? 0 : cuts[i][0], e = i + 1 < cuts.length ? cuts[i + 1][0] : Infinity;
+        const a = Math.max(s, m0), b = Math.min(e, m1);
+        if (b > a) out.push([a, b, cuts[i][1]]);
+      }
+      return out;
+    }
+    function heirs(o) {
+      const int = (v) => Math.max(0, Math.floor(v || 0));
+      const kids = int(o.kids), par = kids ? 0 : Math.min(2, int(o.parents)), sp = o.spouse === "legal", anySp = o.spouse !== "none", den = (sp ? 3 : 0) + 2 * (kids + par);
+      const ky = Math.min(kids, int(o.kidsY)), py = Math.min(2, int(o.parY)), able = anySp || ky > 0 || py > 0;
+      const pension = o.mode !== "lump" && able;
+      const list = [];
+      if (sp) list.push({ who: "spouse", name: "배우자", num: 3 });
+      for (let i = 0; i < kids; i++) list.push({ who: "child", name: kids > 1 ? `자녀${i + 1}` : "자녀", num: 2 });
+      for (let i = 0; i < par; i++) list.push({ who: "parent", name: par > 1 ? `부모${i + 1}` : "부모", num: 2 });
+      let recv, want;
+      if (o.recv && o.recv !== "auto") {
+        recv = o.recv;
+        want = int(o.recvN) || 99;
+      } else if (anySp) {
+        recv = "spouse";
+        want = 1;
+      } else if (pension) {
+        recv = ky ? "child" : "parent";
+        want = ky || py;
+      } else {
+        recv = kids ? "child" : "parent";
+        want = 99;
+      }
+      const same = list.filter((h) => h.who === recv), n = Math.min(same.length, want);
+      same.slice(0, n).forEach((h) => h.recv = true);
+      list.forEach((h) => {
+        h.share = h.num / den;
+      });
+      const heads = (anySp ? 1 : 0) + ky + py, penRate = 0.47 + Math.min(0.2, 0.05 * heads);
+      return { list, den, recv, n, able, pension, penRate, share: den ? same.slice(0, n).reduce((a, h) => a + h.share, 0) : 0 };
+    }
+    function combine(parts, m, noPre) {
+      let k = 1;
+      for (const p of parts) if (!p.temp || m !== void 0 && m < p.months) k *= 1 - Math.min(100, p.rate) / 100 * (noPre ? 1 : 1 - (p.pre || 0) / 100);
+      return (1 - k) * 100;
+    }
+    const net = (loss, benefit, r) => Math.max(0, loss - benefit) * r;
+    function calc(x) {
+      const r = x.ratio / 100, death = x.kind === "death", warn = [];
+      const work = addYears(x.birth, x.workAge);
+      const mWork = months(x.accident, work);
+      const mCare = death ? 0 : Math.min(months(x.accident, x.careEnd), mWork);
+      const perm = Math.min(100, Math.max(0, x.loss)), temp = Math.min(100, Math.max(0, x.tempLoss || 0));
+      const mTemp = temp ? Math.min(mWork, mCare + (x.tempMonths || 0)) : mCare;
+      const keep = 1 - (x.preexist || 0) / 100;
+      const living = death ? 2 / 3 : 1;
+      if (!mWork) warn.push("가동연한이 이미 지나 일실수입이 0원입니다. 가동연한을 더 길게 볼 사정이 있으면 직접 넣으십시오.");
+      const fg = x.foreign && x.foreign.stayEnd && x.foreign.home !== null && x.foreign.home !== void 0 ? x.foreign : null;
+      const mStay = fg ? Math.min(mWork, months(x.accident, fg.stayEnd)) : mWork;
+      function domestic(m0, m1) {
+        const lab = (a, b2, t) => wageRows(x.accident, a, b2, t).map(([s, e, w]) => ({ s, e, monthly: w * x.workDays, note: `${w.toLocaleString("ko-KR")}원 × ${x.workDays}일` }));
+        if (x.incomeType !== "salary") return lab(m0, m1, x.wages);
+        const mRet = Math.min(mWork, months(x.accident, addYears(x.birth, x.retireAge)));
+        const out = [];
+        if (Math.min(m1, mRet) > m0) out.push({ s: m0, e: Math.min(m1, mRet), monthly: x.salary, note: "월급여" });
+        if (m1 > Math.max(m0, mRet)) out.push(...lab(Math.max(m0, mRet), m1, x.commonWages));
+        return out;
+      }
+      function income(m0, m1) {
+        const out = Math.min(m1, mStay) > m0 ? domestic(m0, Math.min(m1, mStay)) : [];
+        if (fg && m1 > Math.max(m0, mStay)) out.push({ s: Math.max(m0, mStay), e: m1, monthly: fg.home, note: "귀국 뒤 본국 소득" });
+        return out;
+      }
+      const rows = [];
+      function lossOver(m0, m1, rate, part) {
+        if (m1 <= m0 || !rate) return 0;
+        let t = 0;
+        for (const g of income(m0, m1)) {
+          const h = H(g.e) - H(g.s), amt = Math.floor(g.monthly * living * rate * h);
+          rows.push({ part, s: g.s, e: g.e, monthly: g.monthly, note: g.note, rate, h, amt });
+          t += amt;
+        }
+        return t;
+      }
+      const A1 = death ? 0 : lossOver(0, mCare, 1, "휴업기간");
+      let A2;
+      if (death) A2 = lossOver(0, mWork, 1, "사망");
+      else if (x.parts && x.parts.length) {
+        const ends = [...new Set(x.parts.filter((p) => p.temp && p.months > 0).map((p) => Math.min(mWork, mCare + p.months)))].sort((a, b2) => a - b2);
+        let at = mCare;
+        A2 = 0;
+        for (const e of [...ends, mWork]) if (e > at) {
+          A2 += lossOver(at, e, Math.min(1, Math.max(0, (combine(x.parts, at - mCare) + (x.shift || 0)) / 100)), e < mWork || ends.includes(e) ? "치료 종결 뒤(한시장해 포함)" : "치료 종결 뒤");
+          at = e;
+        }
+      } else {
+        const both = 1 - (1 - perm / 100) * (1 - temp / 100);
+        A2 = lossOver(mCare, mTemp, both * keep, temp ? "치료 종결 뒤(한시장해 포함)" : "치료 종결 뒤");
+        A2 += lossOver(mTemp, mWork, perm / 100 * keep, "치료 종결 뒤");
+      }
+      const sev = x.severance || 0;
+      const lifeM = Math.round((x.lifeYears || 0) * 12);
+      const fut = (x.future || []).filter((f) => f.amount > 0).map((f) => {
+        let t = 0, n = 0;
+        if (!f.every) {
+          t = f.amount * pv(f.first || 0);
+          n = 1;
+        } else for (let m = f.first || 0; m <= lifeM && n < 600; m += Math.max(1, Math.round(f.every * 12))) {
+          t += f.amount * pv(m);
+          n++;
+        }
+        return { ...f, count: n, pv: Math.floor(t * keep) };
+      });
+      const futSum = death ? 0 : fut.reduce((a, f) => a + f.pv, 0);
+      let care = 0;
+      const careRows = [];
+      if (!death && x.careN > 0) {
+        const s = x.careFrom || 0, e = Math.max(s, x.careToLife ? lifeM : x.careTo || 0);
+        for (const [a, b2, w] of wageRows(x.accident, s, e, x.commonWages)) {
+          const h = H(b2) - H(a), amt = Math.floor(w * x.careN * 365 / 12 * h * keep);
+          careRows.push({ s: a, e: b2, w, h, amt });
+          care += amt;
+        }
+      }
+      const past = death ? x.past || 0 : Math.floor((x.past || 0) * keep), funeral = death ? x.funeral || 0 : 0;
+      const aw = x.avgWage || 0;
+      const restDays = death ? 0 : x.restDays ?? days(x.accident, x.careEnd);
+      const est = {
+        rest: restDays >= 4 ? Math.floor(aw * 0.7 * restDays) : 0,
+        dis: x.grade ? Math.floor(aw * DIS[x.grade]) : 0,
+        surv: Math.floor(aw * 1300),
+        fun: Math.floor(aw * 120)
+      };
+      const pick = (v, e) => v === null || v === void 0 || v === "" ? e : v;
+      const b = {
+        rest: death ? 0 : pick(x.bRest, est.rest),
+        dis: death ? 0 : pick(x.bDis, est.dis),
+        surv: death ? pick(x.bSurv, est.surv) : 0,
+        fun: death ? pick(x.bFun, est.fun) : 0,
+        nurse: death ? 0 : x.bNurse || 0,
+        fMed: death ? 0 : x.bFutMed || 0,
+        fNurse: death ? 0 : x.bFutNurse || 0
+      };
+      if (x.noIns) warn.push("산재 급부가 이루어지지 않은 상태입니다. 사용자배상책임 특별약관 제1조 제2항은 급부가 이루어진 경우에 한하여 보상한다고 정합니다.");
+      const hr = death && x.family ? heirs({ ...x.family, mode: x.survMode }) : null, sh = x.share ?? (hr ? hr.share : 0);
+      const items = [];
+      const add = (key, name, loss2, ben, ben2) => {
+        if (loss2 <= 0) return;
+        const u = Math.min(loss2, ben), u2 = Math.min(loss2, ben + (ben2 || 0));
+        items.push({ key, name, loss: loss2, used: u, usedIns: u2, given: ben + (ben2 || 0), law: net(loss2, ben, r), ins: net(loss2, ben + (ben2 || 0), r), oldLaw: Math.max(0, loss2 * r - ben), oldIns: Math.max(0, loss2 * r - ben - (ben2 || 0)) });
+      };
+      if (death) {
+        const T = A2 + sev, cap = Math.floor(T * sh), used = Math.min(b.surv, cap), wait = x.survMode === "wait";
+        if (b.surv > cap && sh > 0) warn.push("유족급여가 수급권자의 상속분을 넘습니다. 넘는 부분은 다른 상속인의 몫에서 빼지 않았습니다.");
+        add("lost", "일실수입·일실퇴직금", T, wait ? 0 : used, wait ? used : 0);
+        if (items[0]) {
+          const old = (v) => Math.max(0, T * sh * r - v) + T * (1 - sh) * r;
+          items[0].given = b.surv;
+          items[0].oldLaw = old(wait ? 0 : b.surv);
+          items[0].oldIns = old(b.surv);
+        }
+        add("past", "사망 전 치료비(본인 부담)", past, 0);
+        add("fun", "장례비", funeral, b.fun);
+      } else {
+        add("rest", "휴업기간 일실수입", A1, b.rest);
+        add("lost", "이후 일실수입·일실퇴직금", A2 + sev, x.disMode === "wait" ? 0 : b.dis, x.disMode === "wait" ? b.dis : 0);
+        add("past", "기왕치료비(본인 부담)", past, 0);
+        add("fut", "향후치료비·보조구", futSum, 0, b.fMed);
+        add("care", "개호비", care, b.nurse, b.fNurse);
+      }
+      const sum = (k) => items.reduce((a, i) => a + i[k], 0);
+      const gross = sum("loss");
+      const lossRate = death ? 1 : perm / 100;
+      const soloAuto = Math.round(x.solBase * lossRate * r / 1e4) * 1e4;
+      const sol = x.solMode === "auto" ? soloAuto : x.solFixed || 0;
+      const prepaid = x.prepaid || 0;
+      const lawPrin = Math.max(0, sum("law") + sol - prepaid);
+      let insPrin = Math.max(0, sum("ins") + sol - prepaid);
+      let faultCover = 0;
+      if (death && x.faultCover && r > 0) faultCover = items.reduce((a, i) => a + Math.max(0, i.loss - i.usedIns) * (1 - r), 0);
+      const delayDays = x.judge ? days(x.accident, x.judge) : 0, cost = x.cost || 0;
+      const limit = x.limit > 0 ? x.limit : Infinity, ded = x.deduct || 0;
+      function pays(prin, fc) {
+        const delay2 = x.delayMode === "in" || x.delayMode === "out" ? Math.floor(prin * 0.05 * delayDays / 365) : 0;
+        const loss2 = prin + fc + (x.delayMode === "in" ? delay2 : 0) + (x.costMode === "in" ? cost : 0);
+        const outside2 = (x.delayMode === "out" ? delay2 : 0) + (x.costMode === "out" ? cost : 0);
+        let pay2 = x.dedOrder === "after" ? Math.max(0, Math.min(loss2, limit) - ded) : Math.min(limit, Math.max(0, loss2 - ded));
+        const solo2 = pay2;
+        if (x.other > 0 && pay2 + x.other > loss2) pay2 = loss2 * pay2 / (pay2 + x.other);
+        return { delay: delay2, loss: loss2, outside: outside2, solo: solo2, inner: Math.floor(pay2), pay: Math.floor(pay2 + outside2) };
+      }
+      const { delay, loss, outside, solo, inner, pay } = pays(insPrin, faultCover);
+      const oldLaw = Math.max(0, sum("oldLaw") + sol - prepaid), oldPay = pays(Math.max(0, sum("oldIns") + sol - prepaid), faultCover).pay;
+      const afterDays = x.judge && x.payDay ? days(x.judge, x.payDay) : 0, after = Math.floor(insPrin * 0.12 * afterDays / 365);
+      const own = x.inner === null || x.inner === void 0 ? null : Math.floor(lawPrin * Math.min(100, x.inner) / 100);
+      const recourse = own === null ? 0 : Math.max(0, Math.min(inner, lawPrin) - own);
+      const pension = Math.floor(death ? hr ? aw * 365 * hr.penRate * (x.survMode === "half" ? 0.5 : 1) : 0 : aw * (PEN[x.grade] || 0));
+      if (outside > 0 && x.other > 0) warn.push("한도와 별도로 더한 지연손해금·소송비용은 다른 보험과 나누지 않았습니다.");
+      if (loss > limit) warn.push("손해액이 1인당 보상한도액을 넘어 한도까지만 반영했습니다.");
+      return {
+        pay,
+        heirs: hr,
+        share: sh,
+        mStay: fg ? mStay : null,
+        pension,
+        inner,
+        outside,
+        cost,
+        oldLaw: Math.floor(oldLaw),
+        oldPay,
+        after,
+        afterDays,
+        own,
+        recourse,
+        solo: Math.floor(solo),
+        loss: Math.floor(loss),
+        lawPrin: Math.floor(lawPrin),
+        insPrin: Math.floor(insPrin),
+        items,
+        rows,
+        careRows,
+        fut,
+        gross,
+        sol,
+        soloAuto,
+        faultCover: Math.floor(faultCover),
+        delay,
+        delayDays,
+        prepaid,
+        est,
+        b,
+        restDays,
+        mWork,
+        mCare,
+        mTemp,
+        lifeM,
+        work,
+        warn,
+        A1,
+        A2,
+        care,
+        futSum,
+        sev,
+        dedLaw: items.reduce((a, i) => a + i.used, 0),
+        dedIns: items.reduce((a, i) => a + i.usedIns, 0),
+        propIns: Math.floor(sum("ins")),
+        propLaw: Math.floor(sum("law"))
+      };
+    }
+    root.GJ = { calc, heirs, combine, H, pv, months, addYears, days, wageRows, net, DIS, PEN };
+  })(typeof globalThis !== "undefined" ? globalThis : this);
+  ;
+  const WAGE_FROM = ["2024-09-01", "2025-05-01", "2025-09-01", "2026-05-01"];
+  const WAGE = {
+    "보통인부": [169804, 171037, 172068, 172698],
+    "작업반장": [213033, 214661, 215907, 218316],
+    "특별인부": [221506, 224490, 226122, 228717],
+    "조력공": [180331, 179958, 179028, 181496],
+    "비계공": [279433, 279613, 281939, 284440],
+    "형틀목공": [272831, 273074, 275790, 275379],
+    "철근공": [264104, 265818, 268187, 268932],
+    "철골공": [250239, 251511, 252641, 255172],
+    "용접공": [278326, 280178, 282536, 286330],
+    "콘크리트공": [266361, 271064, 273540, 276285],
+    "방수공": [220722, 226204, 228286, 233163],
+    "미장공": [272354, 278998, 277276, 279102],
+    "타일공": [284337, 286589, 290939, 294379],
+    "도장공": [253409, 258362, 263017, 268225],
+    "배관공": [238145, 239439, 247897, 249073],
+    "내선전공": [268915, 273539, 273676, 276108]
+  };
+  const COMMON_PAST = [["2019-05-01", 130264], ["2019-09-01", 138290], ["2020-05-01", 138989], ["2020-09-01", 141096], ["2021-05-01", 144481], ["2021-09-01", 148510], ["2022-05-01", 153671], ["2022-09-01", 157068], ["2023-05-01", 161858], ["2023-09-01", 165545], ["2024-05-01", 167081]];
+  const TYPES = { fall: "추락", machine: "기계·끼임", drop: "낙하·붕괴", etc: "감전·화상·부딪힘 등", ill: "업무상 질병" };
+  const CASES = [
+    { c: "서울중앙지법 2023가단5145205", d: "2026-11-10", t: "etc", r: 80, src: "pro", g: "발전소 건설현장 비계 발판 사고. 근재보험금을 직접 청구한 사건", star: 1 },
+    { c: "서울중앙지법 2025가단101330", d: "2026-11-27", t: "etc", r: 60, src: "pro", g: "지수제 주입 작업 중 눈 부상. 시공사·하수급인 공동책임" },
+    { c: "서울중앙지법 2025가단79079", d: "2026-11-27", t: "fall", r: 70, src: "pro", g: "주차장치 설치공사 중 지하로 추락" },
+    { c: "서울중앙지법 2022가단5276478", d: "2026-11-19", t: "fall", r: 40, src: "pro", g: "사다리 전정작업 추락. 산재급여 공제 뒤 위자료만 인용" },
+    { c: "대구지법 김천지원 2025가단30728", d: "2026-10-15", t: "etc", r: 70, src: "pro", g: "주방 청소 중 튀김기 기름 화상" },
+    { c: "인천지법 2024가단310187", d: "2026-09-01", t: "machine", r: 65, src: "pro", g: "프레스에 손목 절단. 방호장치 사각지대와 교육 미비" },
+    { c: "전주지법 2025가단13227", d: "2026-07-21", t: "etc", r: 60, src: "pro", g: "주방 바닥 육수통에 걸려 화상" },
+    { c: "전주지법 2024가단14826", d: "2026-06-02", t: "drop", r: null, src: "pro", g: "지하 배관 보수 중 토사 붕괴. 근로자 과실을 인정하지 않음", x: "비율 표시 없음" },
+    { c: "수원지법 2023가단12865", d: "2026-05-14", t: "machine", r: 70, src: "pro", g: "금속절단 중 손가락 골절. 사업주에게도 공제 후 과실상계 적용" },
+    { c: "부산지법 2024가단319525", d: "2026-04-09", t: "fall", r: 80, src: "pro", g: "고소작업차 전도 추락", x: "공단 구상" },
+    { c: "서울중앙지법 2025가단48419", d: "2026-02-06", t: "etc", r: 80, src: "pro", g: "월 가동일수 20일과 가동연한이 쟁점", x: "공단 구상" },
+    { c: "전주지법 2023가단25768", d: "2026-01-27", t: "etc", r: 50, src: "pro", g: "축사에서 소에 밟힘. 안전교육 미실시" },
+    { c: "전주지법 2024가단23295", d: "2026-01-13", t: "fall", r: 80, src: "pro", g: "굴착기 버킷이 덤프트럭을 쳐 운전기사 추락" },
+    { c: "전주지법 2024가단27464", d: "2025-12-23", t: "drop", r: 80, src: "pro", g: "굴착기 버킷 낙하로 사망. 원고가 과실 20%를 스스로 인정" },
+    { c: "서울중앙지법 2020가단5140247", d: "2025-07-18", t: "machine", r: 70, src: "pro", g: "항타기 도르래에 손 끼임", x: "확인 전" },
+    { c: "창원지법 진주지원 2024가단37946", d: "2025-06-27", t: "machine", r: 70, src: "pro", g: "칼날에 손가락 부상. 공시송달로 원고 주장 비율 그대로", x: "확인 전" },
+    { c: "인천지법 2024나53966", d: "2025-05-21", t: "fall", r: 70, src: "pro", g: "웨딩홀 리프트 통로 추락. 1심 2021가단249864도 70%" },
+    { c: "인천지법 2022가단200200", d: "2024-03-05", t: "fall", r: 70, src: "pro", g: "판넬 부착 작업 중 추락" },
+    { c: "서울중앙지법 2022가단5247333", d: "2023-08-17", t: "drop", r: 90, src: "pro", g: "벌목 중 토석 낙하. 면책약정으로 청구는 기각", x: "구상 사건" },
+    { c: "부산지법 2021가단343206", d: "2023-02-23", t: "machine", r: 90, src: "pro", g: "파견근로자 프레스 사고" },
+    { c: "서울중앙지법 2020가합514796", d: "2022-11-11", t: "fall", r: 70, src: "pro", g: "굴삭기끼리 부딪혀 근로자 추락", x: "공단 구상" },
+    { c: "대법원 2021다241618 전원합의체", d: "2022-03-24", t: "drop", r: 85, src: "pro", g: "전신주 지주가 쓰러져 사망. 공제 후 과실상계로 바꾼 판결", x: "공단 구상", id: 222621 },
+    { c: "인천지법 부천지원 2019가단17609", d: "2021-06-17", t: "fall", r: 65, src: "pro", g: "식당 화물용 승강기에서 추락" },
+    { c: "대전지법 2019나116724", d: "2020-11-24", t: "fall", r: 80, src: "pro", g: "통신케이블 작업 추락. 1심 2017가단225333도 80%" },
+    { c: "인천지법 2019나66487", d: "2020-10-15", t: "machine", r: 30, src: "pro", g: "작업 중 휴대전화를 쓰다 손가락 부상", x: "확인 전" },
+    { c: "대법원 2020다216240", d: "2020-06-25", t: "drop", r: 60, src: "pro", g: "거푸집 철선 파단으로 머리 부상. 원심(수원지법 2019나60103) 비율이며, 공제 방식과 중복감정 문제로 파기", s: 41e6, l: 74.43, id: 211751 },
+    { c: "울산지법 2015나1802", d: "2016-01-27", t: "drop", r: 80, src: "pro", g: "조선소 블록 작업 중 자재에 맞음. 1심 2013가단21795도 80%" },
+    { c: "대법원 2011다60247", d: "2013-11-28", t: "machine", r: 70, src: "pro", g: "파견근로자 사출기 사고. 원심 대구고법 2010나9475의 70%를 유지", s: 1e7, l: 23.96, id: 171816 },
+    { c: "대법원 91다10381", d: "1991-05-28", t: "fall", r: 50, src: "pro", g: "선원 추락 사망", x: "1990년대 판결" },
+    { c: "서울중앙지법 2023나20869", d: "2023-10-20", t: "machine", r: 70, src: "law", g: "그라인더에 손목 부상. 공제 순서 문제로 대법원 2023다297141이 일실수입 부분을 파기", s: 8e6, l: 32.2, id: 607553 },
+    { c: "서울중앙지법 2022나11684", d: "2023-05-12", t: "ill", r: 50, src: "law", g: "과로로 사망. 이미 공제 후 과실상계로 계산", s: 52e6, l: 100, id: 237171 },
+    { c: "의정부지법 고양지원 2018가합75743", d: "2019-11-08", t: "machine", r: 80, src: "law", g: "리프트에 끼여 사망", s: 8e7, l: 100, id: 600339 },
+    { c: "수원지법 2015나46116", d: "2016-08-25", t: "machine", r: 70, src: "law", g: "이송캐리어에 끼여 뇌손상. 대법원 2016다41869가 비율은 유지하고 재산상 손해를 파기", s: 4e7, l: 100, id: 205496 },
+    { c: "서울고법 2015나2067268", d: "2016-08-18", t: "ill", r: 50, src: "law", g: "벤젠 노출 뒤 백혈병으로 사망. 상고심 대법원 2016다248998의 손해액 판단은 확인 필요", s: 25e6, l: 100, id: 224389 },
+    { c: "청주지법 2012가합4524", d: "2013-01-09", t: "ill", r: 60, src: "law", g: "유해물질 노출 뒤 백혈병으로 사망", s: 4e7, l: 100, id: 167374 },
+    { c: "의정부지법 2011나17107", d: "2012-06-15", t: "etc", r: 80, src: "law", g: "튕긴 전선에 맞아 실명. 대법원 2012다60602가 비율은 유지하고 월 22일 가동을 파기", s: 1e7, l: 24, id: 172253 },
+    { c: "대전지법 2010가단24708", d: "2012-08-29", t: "etc", r: 25, src: "law", g: "경운기 전복", s: 7e6, l: 93.13, id: 172145, x: "근로자 아님(자활참여자)" },
+    { c: "수원지법 2008나6950", d: "2008-07-11", t: "machine", r: 70, src: "law", g: "파견근로자 엄지 절단. 위자료는 일부만 청구", l: 20, id: 65017 },
+    { c: "대전지법 2007가단24975", d: "2007-11-20", t: "etc", r: 80, src: "law", g: "포크레인에 부딪힘. 근재보험사가 공동피고, 1인당 한도 2억 원", s: 7e6, l: 9.75, id: 126026, star: 1 },
+    { c: "대전지법 천안지원 2003가단6534", d: "2004-07-09", t: "etc", r: 65, src: "law", g: "감전으로 다리 절단. 근재보험사에 직접 청구, 1인당 한도 1억 원", s: 15e6, l: 43, id: 69820, star: 1 },
+    { c: "대전지법 2023나209517", d: "2025-02-18", t: "fall", r: 70, src: "law", g: "고소작업차 추락", l: 15, id: 608341, x: "공단 구상" }
+  ];
+  const REFS = [
+    { c: "대전고법 2002나7983", d: "2004-01-29", t: "fall", r: 50, src: "ref", g: "용접공. 발 디딤에 부주의하고 안전모 등으로 안전을 확보하지 않음", x: "과거 참고 판례" },
+    { c: "서울고법 2003나35054", d: "2003-12-09", t: "fall", r: 70, src: "ref", g: "착암공 조공. 필요한 조공을 요구하지 않고 착암기 조작에 부주의", x: "과거 참고 판례" },
+    { c: "대전고법 2003나811", d: "2003-11-14", t: "fall", r: 60, src: "ref", g: "화물차 기사. 튼튼한 밧줄을 준비하지 않고 고무밧줄 상태를 점검하지 않음", x: "과거 참고 판례" },
+    { c: "대구고법 2003나3687", d: "2003-10-10", t: "fall", r: 50, src: "ref", g: "형틀목공. 앙카볼트가 제거된 것을 보고도 추락방지 조치를 요구하지 않음", x: "과거 참고 판례" },
+    { c: "대구고법 2002나1162", d: "2003-06-27", t: "fall", r: 90, src: "ref", g: "형틀목공. 크레인과 거푸집의 연결 상태를 살피지 않음", x: "과거 참고 판례" },
+    { c: "서울고법 2002나29130", d: "2003-06-26", t: "fall", r: 25, src: "ref", g: "방제작업자. 경사지에서 균형 유지에 부주의. 기왕증이 상당 부분 기여", x: "과거 참고 판례", na: "기왕증이 포함된 비율이라 바로 적용하지 않음" },
+    { c: "서울고법 2001나31419", d: "2003-06-25", t: "fall", r: 70, src: "ref", g: "배관공. 안전벨트 미착용, 안전모 턱끈 미결속, 비계 고정 미확인", x: "과거 참고 판례" },
+    { c: "서울고법 2002나52222", d: "2003-06-12", t: "fall", r: 80, src: "ref", g: "용접공. 안전조치를 하지 않고 안전시설·비계를 요구하지 않음", x: "과거 참고 판례" },
+    { c: "서울고법 2001나50663", d: "2003-04-24", t: "fall", r: 60, src: "ref", g: "내장목공. 사다리를 안전하게 설치하지 않고 보조자를 두지 않음", x: "과거 참고 판례" },
+    { c: "대구고법 2002나7276", d: "2003-01-28", t: "fall", r: 60, src: "ref", g: "종자채취작업자. 나뭇가지의 강도를 살피지 않음", x: "과거 참고 판례" },
+    { c: "대전고법 2002나3349", d: "2002-09-27", t: "fall", r: 60, src: "ref", g: "철근공. 고정되지 않은 사다리임을 알고도 보조를 요청하지 않음. 법률구조공단 자료에는 대전지법으로 적혀 있음", x: "과거 참고 판례" },
+    { c: "광주고법 2001나6960", d: "2002-09-06", t: "fall", r: 60, src: "ref", g: "전기작업자. 고정되지 않은 강판 위를 확인 없이 건넘", x: "과거 참고 판례" },
+    { c: "대구고법 2001나5648", d: "2002-05-24", t: "fall", r: 60, src: "ref", g: "비계공. 기울어진 비계에 안전모·안전대 없이 오름", x: "과거 참고 판례" },
+    { c: "서울고법 99나45453", d: "2000-05-18", t: "fall", r: 60, src: "ref", g: "기계정비공. 화기에 약한 로프 사용, 안전모 미착용", x: "과거 참고 판례" },
+    { c: "서울고법 99나33597", d: "2000-02-10", t: "fall", r: 50, src: "ref", g: "화물차 기사. 밧줄이 끊어질 가능성을 살피지 않고 위험한 위치에서 당김", x: "과거 참고 판례" },
+    { c: "서울고법 99나26001", d: "2000-02-02", t: "fall", r: 30, src: "ref", g: "커튼 소매업자. 불안정한 사다리에서 작업을 멈추거나 도움을 요청하지 않음", x: "과거 참고 판례" },
+    { c: "대구고법 2002나6631", d: "2003-04-02", t: "machine", r: 50, src: "ref", g: "프레스공. 풋스위치가 연결됐을 가능성을 살피지 않음", x: "과거 참고 판례" },
+    { c: "서울고법 2002나21877", d: "2002-11-08", t: "machine", r: 50, src: "ref", g: "현장실습생. 지시를 따르지 않고 정해진 작업 위치를 벗어남", x: "과거 참고 판례" },
+    { c: "대구고법 2002나3595", d: "2002-10-04", t: "machine", r: 50, src: "ref", g: "프레스공. 편의를 위해 안전장치를 스스로 끔", x: "과거 참고 판례" },
+    { c: "대구고법 2001나5549", d: "2002-04-26", t: "machine", r: 40, src: "ref", g: "생산부 차장. 안전장치를 수리한 뒤 작업하라는 지시를 무시", x: "과거 참고 판례" },
+    { c: "대구고법 2001나7064", d: "2002-04-19", t: "machine", r: 65, src: "ref", g: "포장작업자. 안전장치가 작동하는지 살피지 않음", x: "과거 참고 판례" },
+    { c: "서울고법 2001나39901", d: "2001-10-25", t: "machine", r: 70, src: "ref", g: "프레스공. 안전장치의 높이를 확인하지 않음", x: "과거 참고 판례" },
+    { c: "서울고법 98나67319", d: "1999-12-24", t: "machine", r: 20, src: "ref", g: "프레스공. 전원을 끄지 않고 감지되지 않는 방향으로 손을 넣음", x: "과거 참고 판례" },
+    { c: "서울고법 2003나9140", d: "2004-01-28", t: "machine", r: 70, src: "ref", g: "용접공. 가스관의 이동 상태를 살피지 않음", x: "과거 참고 판례" },
+    { c: "부산고법 2003나2130", d: "2003-11-27", t: "machine", r: 70, src: "ref", g: "기계공. 불필요하게 손을 넣고 작동 상황에 부주의", x: "과거 참고 판례" },
+    { c: "서울고법 2002나64607", d: "2003-11-11", t: "machine", r: 70, src: "ref", g: "형틀목공. 톱날 덮개를 제치고 장갑을 낀 채 무리하게 작업", x: "과거 참고 판례" },
+    { c: "광주고법 2002나6332", d: "2003-01-10", t: "machine", r: 85, src: "ref", g: "목재가공작업자. 안전한 도구 없이 컨베이어 밑으로 들어감", x: "과거 참고 판례" },
+    { c: "서울고법 2001나50670", d: "2002-09-27", t: "machine", r: 70, src: "ref", g: "목재가공작업자. 회전하는 톱날에 손이 닿지 않게 주의하지 않음", x: "과거 참고 판례" },
+    { c: "대전고법 2001나4123", d: "2002-09-04", t: "machine", r: 60, src: "ref", g: "목공. 불량한 톱날·안전커버를 그대로 두고 튀어 오른 합판에 손을 댐", x: "과거 참고 판례" },
+    { c: "서울고법 2001나50861", d: "2002-03-14", t: "machine", r: 70, src: "ref", g: "선반공. 안전대책을 세우기 전에 위험한 작업을 강행", x: "과거 참고 판례" },
+    { c: "대전고법 2003나9955", d: "2004-10-22", t: "etc", r: 85, src: "ref", g: "감전. 배전활선전공. 활선작업 종료를 확인하지 않고 절연장갑을 끼지 않음", x: "과거 참고 판례" },
+    { c: "서울고법 2003나55495", d: "2003-12-17", t: "etc", r: 60, src: "ref", g: "감전. 석재공. 물이 고인 곳에서 낡은 그라인더를 사용", x: "과거 참고 판례" },
+    { c: "서울고법 2001나58513", d: "2002-10-31", t: "etc", r: 50, src: "ref", g: "감전. 비계공. 고압선 주의 교육을 받고도 안전조치를 요구하지 않음", x: "과거 참고 판례" },
+    { c: "대구고법 99나6099", d: "2000-11-30", t: "etc", r: 60, src: "ref", g: "감전. 비파괴검사회사 직원. 안전장갑·안전벨트 미착용", x: "과거 참고 판례" },
+    { c: "광주고법 99나273", d: "1999-04-16", t: "etc", r: 70, src: "ref", g: "감전. 배전전공. 전류 차단을 확인하지 않고 활선장갑을 벗은 채 전선을 만짐", x: "과거 참고 판례" },
+    { c: "부산고법 2003나9032", d: "2004-06-25", t: "drop", r: 75, src: "ref", g: "브라스팅공. 지게차 위 H빔의 낙하에 대비해 떨어져서 유도하지 않음", x: "과거 참고 판례" },
+    { c: "대전고법 2002나5420", d: "2003-09-04", t: "drop", r: 75, src: "ref", g: "구조물해체 작업자. 비치된 안전모 미착용", x: "과거 참고 판례" },
+    { c: "광주고법 2002나23", d: "2002-10-25", t: "drop", r: 80, src: "ref", g: "항만근로자. 붐대 바로 아래에서 기중기 쪽을 살피지 않음", x: "과거 참고 판례" },
+    { c: "대전고법 2001나6815", d: "2002-04-12", t: "drop", r: 80, src: "ref", g: "형틀목공. 형틀 제거의 위험을 알면서 바닥 상황을 살피지 않음", x: "과거 참고 판례" },
+    { c: "서울북부지법 민사9단독(디에이치알건설)", d: "2026-09-09", t: "fall", r: 80, src: "press", g: "공장 화재복구 현장 지붕에서 추락해 사망. 징벌적 손해배상 1억 원은 별도", x: "언론 보도, 사건번호 없음" },
+    { c: "법원 미확인(다움종합건설)", d: "2025-06", t: "fall", r: 75, src: "press", g: "창고 신축 현장에서 재하청 일용직 추락 사망. 1심, 위자료만 인정", x: "언론 보도, 사건번호 없음" },
+    { c: "대구지법 2014가단27071", d: "", t: "fall", r: null, src: "rep", g: "추락. 보고서의 과실 30%를 확인하지 못함. 사건은 검색됨", x: "비율 미확인" },
+    { c: "창원지법 2021가단2915", d: "", t: "", r: null, src: "rep", g: "사고 유형 미확인. 보고서의 과실 35%를 확인하지 못함. 사건은 검색됨", x: "비율 미확인" },
+    { c: "서울중앙지법 2021가단5326512", d: "", t: "fall", r: null, src: "rep", g: "추락. 보고서의 과실 30%와 사건번호를 확인하지 못함", x: "비율 미확인" },
+    { c: "부산지법 서부지원 2019가단104462", d: "", t: "etc", r: null, src: "rep", g: "감전. 보고서의 과실 25%와 사건번호를 확인하지 못함", x: "비율 미확인" },
+    { c: "서울남부지법 2020가단247392", d: "", t: "drop", r: null, src: "rep", g: "중량물 낙하. 보고서의 과실 20%와 사건번호를 확인하지 못함", x: "비율 미확인" },
+    { c: "서울중앙지법 2021나61569", d: "", t: "", r: null, src: "rep", g: "사고 유형 미확인. 보고서의 과실 40%와 사건번호를 확인하지 못함", x: "비율 미확인" }
+  ];
+  CASES.push(...REFS);
+  const SRC = { ref: "2차 자료(법무법인 목록), 원문 미대조", press: "언론 보도, 원문 미대조", rep: "비율 미확인" };
+  const REDO = [
+    { n: "감전 하지절단 (2004)", loss: 280964335, rest: 5187914, ben: 126399995, r: 0.65, s: 15e6 },
+    { n: "리프트 사망 (2019)", loss: 432242407, rest: 0, ben: 163601776, r: 0.8, s: 8e7 },
+    { n: "그라인더 손목 (2023)", loss: 67295086, rest: 0, ben: 54202500, r: 0.7, s: 8e6 },
+    { n: "사출기 압착 (2011)", loss: 84694430, rest: 31334544, ben: 18069200, r: 0.7, s: 1e7 },
+    { n: "포크레인 (2007)", loss: 25181594, rest: 15225938, ben: 1606e4, r: 0.8, s: 7e6 }
+  ];
+  const BASIS = [
+    ["공제 후 과실상계", "같은 성질의 손해에서 산재급여를 먼저 빼고, 남은 금액에 책임비율을 곱합니다. 2025년 판결로 사업주를 상대로 한 청구에도 적용됩니다.", [["대법원 2023다297141", 607205], ["대법원 2021다241618 전합", 222621]]],
+    ["기간과 성질이 같은 것끼리만 공제", "휴업급여는 휴업기간 일실수입에서, 장해급여는 그 뒤의 일실수입에서만 뺍니다. 남는 급여를 다른 항목으로 넘기지 않고, 위자료에서도 빼지 않습니다.", [["대법원 2020다216240", 211751]]],
+    ["장래 받을 산재급여도 근재에서는 제외", "아직 받지 않은 재요양·간병급여는 회사의 배상액에서는 빼지 못하지만, 근재보험의 담보범위에는 들어가지 않습니다. 그래서 두 금액이 다를 수 있습니다.", [["대법원 2009다8581", 164574], ["대법원 2012다1870", 175520], ["대법원 2008다60933", 124902]]],
+    ["연금을 받아도 일시금만큼 공제", "산재보험법 제80조 제2항은 연금을 받는 사람도 일시금을 받은 것으로 봅니다. 이미 받은 연금액과 기간은 따지지 않고, 처음 결정 때의 등급과 평균임금으로 계산한 일시금 상당액을 뺍니다.", [["대법원 2016다41869", 203976], ["대법원 2024다210783", 240909]]],
+    ["유족급여는 받는 사람의 상속분에서만 공제", "상속인마다 일실수입을 나눈 뒤, 유족급여를 받는 사람의 몫에서만 뺍니다. 유족연금은 배우자가 있으면 배우자만 받으므로 자녀의 몫에서는 빼지 않습니다.", [["대법원 2023다247405", 239511], ["대법원 2008다13104 전합", 134341]]],
+    ["외국인은 귀국 전후의 소득을 나눔", "국내에 일시 체류하는 외국인의 일실수입은 국내 취업가능기간까지는 국내 소득, 그 뒤는 돌아갈 나라의 소득으로 계산합니다. 불법체류자도 원칙은 같습니다.", [["대법원 98다25825", 195342]]],
+    ["장해가 여러 부위면 복합장해율", "상실률을 단순히 더하지 않고 1 − (1 − 가) × (1 − 나)로 합칩니다. 같은 부위를 여러 과에서 감정했으면 중복감정인지 살펴야 합니다.", [["대법원 2020다216240", 211751], ["창원지법 진주지원 2006가단23233", 148175]]],
+    ["월 가동일수 20일, 가동연한 65세", "도시 일용근로자는 20일을 넘게 인정하기 어렵고, 육체노동의 가동연한은 65세로 봅니다.", [["대법원 2020다271650", 240743], ["대법원 2018다248909 전합", 205791]]]
+  ];
+  const PAYS = {
+    rest: ["휴업급여", "rest"],
+    ill: ["상병보상연금", "rest"],
+    disL: ["장해급여(일시금)", "disL"],
+    disP: ["장해급여(연금)", "disP"],
+    nurseM: ["간병료(요양급여 중)", "nurse"],
+    nurse: ["간병급여", "nurse"],
+    med: ["요양급여(치료비)", "med"],
+    survL: ["유족급여(일시금)", "survL"],
+    survP: ["유족급여(연금)", "survP"],
+    fun: ["장례비", "fun"],
+    job: ["직업재활급여", "job"],
+    spec: ["장해·유족특별급여", "spec"]
+  };
+  ;
+  const J1 = ["대구지법 2009가단1723", 172804], J2 = ["창원지법 진주지원 2006가단23233", 148175], J3 = ["서울중앙지법 2008가합107783", 138189];
+  const MCB = {
+    brain: ["두부·뇌·척수", [["Ⅸ-B-4", "극도, 관해 없음", "100,100,100,100,100,100,100,100,100", [100, 0, "수원지법 2015나46116", 205496]]]],
+    armUp: ["상지 절단", [["Ⅰ-1", "어깨관절에서", "50,53,55,57,59,60,61,63,65"], ["Ⅰ-2", "어깨와 팔꿈치 사이", "50,53,55,57,59,60,61,63,65", [59, 0, ...J3]]]],
+    armLo: ["상지 절단", [["", "팔꿈치와 손 사이", "40,43,45,47,49,50,51,53,55"]]],
+    legUp: ["하지 절단", [["Ⅲ-1", "고관절에서", "35,37,39,42,45,48,51,55,59", [48, 6, "서울중앙지법 2019가단5180201", 601895]], ["Ⅲ-2", "고관절과 무릎 사이", "35,37,39,42,45,48,51,55,59", [48, 0, ...J2]]]],
+    legLo: ["하지 절단", [["", "무릎 아래", "30,32,34,37,40,43,46,50,54"]]],
+    shC: ["견관절 완전강직", [["Ⅰ-A-1", "견갑골도 굳음, 팔을 몸에 붙인 상태", "40,43,47,51,55,60,64,68,73"], ["Ⅰ-A-2", "견갑골도 굳음, 외전 60도·굴곡 10도", "25,28,31,34,37,41,44,47,51"], ["Ⅰ-A-3", "견갑골도 굳음, 외전 80~90도", "43,46,50,55,59,63,67,71,76"], ["Ⅰ-B-1", "견갑골 정상, 팔을 몸에 붙인 상태", "29,32,35,38,41,45,48,51,55"], ["Ⅰ-B-2", "견갑골 정상, 외전 60도·굴곡 10도", "16,18,21,24,27,31,34,37,41"], ["Ⅰ-B-3", "견갑골 정상, 외전 80~90도", "25,28,31,34,37,41,45,48,52"]]],
+    shP: ["견관절 부분강직", [["Ⅱ-A-1", "견갑골 정상, 외전·회전 불능, 굴곡·신전 25도", "22,24,27,30,33,37,40,43,47"], ["Ⅱ-A-2", "견갑골 정상, 외전·회전 25도, 굴곡·신전 50도", "17,19,22,25,28,32,35,38,42"], ["Ⅱ-A-3", "견갑골 정상, 외전·회전 50도, 굴곡·신전 75도", "13,15,17,20,23,27,30,33,37"], ["Ⅱ-A-4", "견갑골 정상, 외전·회전 90도, 굴곡·신전 정상", "8,10,12,15,18,21,24,27,31", [18, 0, ...J3]], ["Ⅱ-B-1", "견갑골도 굳음, 외전·회전 불능, 굴곡·신전 25도", "28,31,34,37,40,44,47,51,55"], ["Ⅱ-B-2", "견갑골도 굳음, 외전·회전 25도, 굴곡·신전 50도", "21,24,27,30,34,37,40,43,47"], ["Ⅱ-B-3", "견갑골도 굳음, 외전·회전 50도, 굴곡·신전 75도", "16,18,21,24,27,31,34,37,41"], ["Ⅱ-B-4", "견갑골도 굳음, 외전·회전 90도", "10,12,15,18,21,25,28,31,35", [18, 0, ...J2]]]],
+    elC: ["주관절 완전강직", [["Ⅰ-A", "완전히 편 상태", "28,31,34,37,41,44,47,51,55"], ["Ⅰ-B", "135도로 굳음", "23,25,28,31,34,38,41,44,48"], ["Ⅰ-C", "90도로 굳음", "17,20,23,25,28,31,34,37,41"], ["Ⅰ-D", "75도로 굳음", "22,24,27,30,33,36,39,42,46"]]],
+    elP: ["주관절 부분강직", [["Ⅱ-A", "180도에서 135도까지 굽힘", "21,23,25,28,31,34,37,40,44"], ["Ⅱ-B", "180도에서 110도까지 굽힘", "15,17,19,22,25,28,31,34,38"], ["Ⅱ-C", "180도에서 90도까지 굽힘", "8,10,12,15,18,21,24,27,31"], ["Ⅱ-D", "180도에서 75도까지 굽힘", "4,5,7,10,13,16,18,21,25"], ["Ⅱ-E", "160도에서 110도까지 굽힘", "18,20,22,25,28,31,34,37,41"], ["Ⅱ-F", "160도에서 90도까지 굽힘", "11,13,15,18,21,24,27,30,34"], ["Ⅱ-G", "135도에서 90도까지 굽힘", "12,14,16,19,22,25,28,32,36"], ["Ⅱ-H", "135도에서 75도까지 굽힘", "8,10,12,15,18,22,25,28,31"], ["Ⅱ-I", "110도에서 90도까지 굽힘", "14,16,18,21,24,27,30,33,37"], ["Ⅱ-J", "110도에서 75도까지 굽힘", "13,15,17,20,23,26,29,32,36"], ["Ⅱ-K", "90도에서 75도까지 굽힘", "15,17,19,22,25,28,31,34,38"], ["Ⅱ-L", "90도에서 45도까지 굽힘", "14,16,18,21,24,27,30,33,37"]]],
+    wrC: ["완관절 완전강직", [["Ⅰ-A", "손등 쪽 70도로 굳음", "11,13,15,18,21,25,28,31,35"], ["Ⅰ-B", "손등 쪽 30도로 굳음", "7,8,10,13,16,20,23,26,30"], ["Ⅰ-C", "곧게 편 상태로 굳음", "9,10,12,15,18,22,25,28,32"], ["Ⅰ-D", "손바닥 쪽 15도로 굳음", "14,16,18,21,24,27,30,33,37"]]],
+    wrP: ["완관절 부분강직", [["Ⅲ-A-1", "손등 쪽 45도에서 곧게 편 데까지", "7,8,10,13,16,20,23,26,30"], ["Ⅲ-A-2", "손등 쪽 45도에서 손바닥 쪽 15도까지", "4,5,7,10,13,17,20,23,27", [13, 5, ...J1]], ["Ⅲ-B-1", "손등 쪽 70도에서 곧게 편 데까지", "5,6,8,11,14,18,21,24,28"], ["Ⅲ-B-2", "손등 쪽 70도에서 손바닥 쪽 15도까지", "2,3,4,5,7,9,11,13,17"], ["Ⅲ-C-1", "곧게 편 데서 손바닥 쪽 15도까지", "7,8,10,13,16,20,23,26,30"], ["Ⅲ-C-2", "곧게 편 데서 손바닥 쪽 30도까지", "6,7,11,14,17,21,23,26,30"]]],
+    hipC: ["고관절 완전강직", [["Ⅰ-1", "굴곡 25도", "13,15,18,21,24,27,31,35,39"], ["Ⅰ-2", "굴곡 70도", "28,31,35,39,43,47,51,55,59"], ["Ⅰ-3", "완전히 편 상태", "17,20,23,27,31,35,39,43,47"], ["Ⅰ-4", "외전 25도, 편 상태", "15,17,20,23,27,31,35,39,43"], ["Ⅰ-5", "내전 25도, 편 상태", "18,21,24,28,32,36,40,44,48"], ["Ⅰ-6", "외전 25도·굴곡 25도", "11,13,15,18,22,26,30,34,38"], ["Ⅰ-7", "외전 25도·굴곡 70도", "29,32,36,40,44,48,52,56,60"], ["Ⅰ-8", "내전 25도·굴곡 25도", "13,15,18,21,24,27,31,35,39"], ["Ⅰ-9", "내전 25도·굴곡 70도", "31,34,37,41,45,49,53,57,61"]]],
+    hipA: ["고관절 인공관절", [["Ⅱ-D", "통증 없는 인공관절 치환술", "12,12,13,13,14,15,16,17,19"]]],
+    hipP: ["고관절 부분강직", [["Ⅱ-A-1", "굴곡·신전 90도 움직임", "3,4,5,7,9,12,15,18,22"], ["Ⅱ-A-2", "굴곡·신전 45도 움직임", "6,7,8,10,12,15,18,21,25"], ["Ⅱ-A-3", "굴곡·신전 25도 움직임", "10,12,14,17,21,25,29,33,37"]]],
+    knC: ["슬관절 완전강직", [["Ⅰ-1", "완전히 편 상태", "16,19,22,26,30,34,38,42,46"], ["Ⅰ-2", "160도로 굳음", "16,19,22,26,30,34,38,42,46"], ["Ⅰ-3", "90도로 굳음", "32,35,38,42,46,50,54,58,62"]]],
+    knP: ["슬관절 부분강직", [["Ⅱ-1", "180도에서 45도까지 움직임", "11,12,14,17,21,25,29,33,37"], ["Ⅱ-2", "180도에서 90도까지 움직임", "6,7,8,10,12,15,18,21,25"], ["Ⅱ-3", "180도에서 110도까지 움직임", "2,3,4,5,7,10,13,15,19"], ["Ⅱ-4", "160도에서 90도까지 움직임", "13,15,18,21,24,27,31,35,39"], ["Ⅱ-5", "160도에서 45도까지 움직임", "11,13,15,18,22,26,30,34,38"]]],
+    anC: ["족관절 완전강직", [["Ⅰ-1", "90도로 굳음", "12,14,17,19,23,26,30,34,38"], ["Ⅰ-2", "125도로 굳음", "18,21,24,28,32,36,40,44,48"]]],
+    anP: ["족관절 부분강직", [["Ⅱ-1-a", "90도에서 105도까지 움직임", "9,11,13,15,19,23,27,31,35"], ["Ⅱ-1-b", "90도에서 125도까지 움직임", "5,5,6,8,10,14,17,20,24"], ["Ⅱ-2-a", "105도에서 125도까지 움직임", "9,11,13,15,19,23,27,31,35"], ["Ⅱ-3-a", "115도에서 135도까지 움직임", "18,21,24,28,32,36,40,44,48"]]],
+    f1: ["엄지 절단", [["", "손바닥 쪽 관절에서", "12,13,17,19,22,25,27,31,34"], ["Ⅱ-1-b", "끝마디 관절에서", "6,8,10,12,15,17,20,23,26", [20, 7, "수원지법 2008나6950", 65017]]]],
+    f2: ["둘째손가락 절단", [["", "손바닥 쪽 관절에서", "7,9,11,13,16,18,21,24,27"]]],
+    f3: ["가운데손가락 절단", [["", "손바닥 쪽 관절에서", "6,8,10,12,15,17,20,23,26"]]],
+    f4: ["넷째손가락 절단", [["", "손바닥 쪽 관절에서", "4,5,6,8,10,12,15,17,19"]]],
+    f5: ["새끼손가락 절단", [["", "손바닥 쪽 관절에서", "3,4,5,7,9,11,14,16,18"]]]
+  };
+  for (const k in MCB) MCB[k] = { n: MCB[k][0], it: MCB[k][1].map(([c, s, v, j]) => ({ c, s, v: v.split(",").map(Number), j })) };
+  const JOINT = "인공관절이나 인공골두를 넣은 관절이면 이 값을 쓰지 말고 감정서를 확인하십시오.", ROM = "산재는 운동범위가 줄어든 비율로, 맥브라이드는 굳은 각도로 나눕니다. 진단서의 관절 각도에 맞는 상태를 고르십시오.", FING = "중간 관절에서 잘렸을 때의 값은 확인하지 못했습니다.";
+  const MAP = [
+    [1, 3, "신경·정신", "신경·정신, 항상 간병", "brain", ""],
+    [4, 4, "한쪽 팔", "한쪽 팔, 팔꿈치 이상 상실", "armUp", ""],
+    [4, 5, "한쪽 다리", "한쪽 다리, 무릎 이상 상실", "legUp", ""],
+    [5, 2, "한쪽 팔", "한쪽 팔, 손목 이상 상실", "armLo", ""],
+    [5, 3, "한쪽 다리", "한쪽 다리, 발목 이상 상실", "legLo", ""],
+    ...[["어깨", "sh", 6, JOINT], ["팔꿈치", "el", 6, JOINT], ["손목", "wr", 6, JOINT], ["고관절", "hip", 7, ""], ["무릎", "kn", 7, JOINT], ["발목", "an", 7, JOINT]].map(([n, k, h, c]) => [8, h, n, `${n}, 제대로 못 씀(완전강직)`, k + "C", c]),
+    [8, 7, "고관절", "인공고관절", "hipA", ""],
+    [9, 10, "엄지손가락", "엄지손가락 상실", "f1", ""],
+    [10, 9, "둘째손가락", "둘째손가락 상실", "f2", FING],
+    [11, 8, "가운데손가락", "가운데손가락 상실", "f3", FING],
+    [11, 8, "넷째손가락", "넷째손가락 상실", "f4", FING],
+    [13, 5, "새끼손가락", "새끼손가락 상실", "f5", FING],
+    ...[10, 12].flatMap((g) => [["어깨", "sh", 0], ["팔꿈치", "el", 0], ["손목", "wr", 0], ["고관절", "hip", 1], ["무릎", "kn", 1], ["발목", "an", 1]].map(([n, k, leg]) => [g, g === 10 ? 13 + leg : 9 + leg, n, `${n}, ${g === 10 ? "뚜렷한 운동 제한(1/2 이상)" : "운동 제한(1/4 이상)"}`, k + "P", ROM + (["wr", "hip", "an"].includes(k) ? " 굽힘과 폄 항목만 모았습니다." : "")]))
+  ];
+  const NOMAP = [
+    ["척추", [6, 7, 8, 9, 10, 11, 12, 13, 14], "산재는 압박률과 고정 정도로, 맥브라이드는 골절 부위와 회복 정도로 나누어 짝을 정하지 못했습니다."],
+    ["신경·정신", [2, 3, 5, 7, 9, 12, 14], "판결마다 고른 맥브라이드 항목이 다르고, 등급과 이어진 근거를 찾지 못했습니다."],
+    ["손가락 기능장해, 여러 손가락", [3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14], "맥브라이드 세부 항목과의 짝을 확인하지 못했습니다."],
+    ["발, 발가락", [4, 5, 7, 8, 9, 10, 11, 12, 13, 14], "맥브라이드 세부 항목과의 짝을 확인하지 못했습니다."],
+    ["두 팔·두 다리, 팔다리 전체, 관절 2개", [1, 2, 5, 6], "부위를 하나씩 나누어 진단서의 상실률을 넣으십시오."],
+    ["다리 단축, 뼈 변형, 가관절", [7, 8, 10, 12, 13], "짝이 되는 맥브라이드 항목을 확인하지 못했습니다."],
+    ["눈", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "맥브라이드 값과 짝을 확인하지 못했습니다."],
+    ["귀", [4, 6, 7, 9, 10, 11, 12, 13, 14], "두 기준의 청력 검사 방법이 달라 짝을 정하지 못했습니다."],
+    ["코, 입, 치아", [1, 3, 4, 6, 9, 10, 11, 12, 13, 14], "짝이 되는 맥브라이드 항목을 확인하지 못했습니다. 별도 기준을 확인하십시오."],
+    ["흉복부 장기, 진폐, 생식기", [1, 2, 3, 5, 7, 8, 9, 11, 13], "짝이 되는 맥브라이드 항목을 확인하지 못했습니다. 별도 기준을 확인하십시오."],
+    ["흉터", [7, 9, 11, 12, 13, 14], "외모의 흉터는 맥브라이드표로 상실률을 인정하지 않는다고 본 판결이 있습니다(서울중앙지법 2008가합107783). 흉터의 상실률은 법원이 사정을 보아 따로 정했습니다."]
+  ];
+  const NAT = { 1: 100, 2: 100, 3: 100, 4: 90, 5: 80, 6: 70, 7: 60, 8: 50, 9: 40, 10: 30, 11: 20, 12: 15, 13: 10, 14: 5 };
+  const JOBG = {
+    office: ["사무·옥내", "확인한 판결이 없습니다. 감정서나 원표로 직업계수를 정하십시오."],
+    labor: ["일반 노무", "도시일용노임으로 계산한 판결은 손목·엄지 강직에 5(2009가단1723), 머리에 6(2019나60103), 엄지 절단에 7(2008나6950)을 썼습니다."],
+    skill: ["건설·기능", "시멘트 혼합공의 둘째손가락 절단에 6을 쓴 판결이 있습니다(2004나9096)."]
+  };
+  ;
+  (function(root) {
+    const W = 1240, H = 1754, M = 84, F = '"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR",sans-serif';
+    const INK = "#1f1814", SOFT = "#5c514b", LINE = "#ddd2cb", OR = "#c93c00", PANEL = "#f6f1ee";
+    function paint2(g, m, s, cap, dry) {
+      const X = M, R = W - M, CW = R - X;
+      let y = 76;
+      const font = (z, b) => {
+        g.font = `${b || 400} ${z}px ${F}`;
+      };
+      const put = (t, x, yy, z, b, c, al) => {
+        font(z, b);
+        if (dry) return;
+        g.fillStyle = c || INK;
+        g.textAlign = al || "left";
+        g.fillText(t, x, yy);
+      };
+      const wrap = (t, w, z, b) => {
+        font(z, b);
+        const out = [];
+        let L = "";
+        for (const k of String(t).split(/(?<= )/)) {
+          if (g.measureText((L + k).trimEnd()).width <= w) {
+            L += k;
+            continue;
+          }
+          if (L) out.push(L.trimEnd());
+          L = "";
+          for (const ch of k) {
+            if (g.measureText(L + ch).width > w) {
+              out.push(L);
+              L = "";
+            }
+            L += ch;
+          }
+        }
+        if (L.trim()) out.push(L.trimEnd());
+        return out;
+      };
+      const para = (t, x, w, z, c, b) => {
+        for (const l of wrap(t, w, z, b)) {
+          y += z * 1.42;
+          put(l, x, y - z * 0.3, z, b, c);
+        }
+      };
+      const rule = (yy, c, h) => {
+        if (!dry) {
+          g.fillStyle = c || LINE;
+          g.fillRect(X, yy, CW, h || 1.5);
+        }
+      };
+      const head = (t) => {
+        y += 24 * s;
+        put(t, X, y + 22 * s, 23 * s, 700);
+        y += 34 * s;
+      };
+      const table = (cols, hd, rows) => {
+        const z = 18 * s, tot = cols.reduce((a, c) => a + c[0], 0);
+        let at = X;
+        const P = cols.map(([w, al]) => {
+          const o = { x: at, w: w / tot * CW, al };
+          at += o.w;
+          return o;
+        });
+        const line = (r, b, c) => {
+          const cells = r.map((t, i) => wrap(t, P[i].w - 20, z, b)), n = Math.max(1, ...cells.map((e) => e.length)), h = n * z * 1.36 + 11 * s;
+          cells.forEach((ls, i) => ls.forEach((l, j) => P[i].al === "r" ? put(l, P[i].x + P[i].w - 10, y + 5 * s + z * (1.02 + j * 1.36), z, b, c, "right") : put(l, P[i].x + 10, y + 5 * s + z * (1.02 + j * 1.36), z, b, c)));
+          y += h;
+          return h;
+        };
+        if (!dry) {
+          g.fillStyle = PANEL;
+          g.fillRect(X, y, CW, z * 1.36 + 11 * s);
+        }
+        line(hd, 600, SOFT);
+        for (const r of rows) {
+          line(r.t || r, r.b ? 700 : 400);
+          rule(y, r.b ? INK : LINE);
+        }
+      };
+      if (!dry) {
+        g.fillStyle = "#fff";
+        g.fillRect(0, 0, W, H);
+        g.fillStyle = OR;
+        g.fillRect(0, 0, W, 16);
+      }
+      put("근재보험 예판금 산출 보고서", X, y + 30, 38, 700);
+      put("작성일 " + m.date, R, y + 6, 18, 400, SOFT, "right");
+      put("내부 검토용", R, y + 32, 18, 600, OR, "right");
+      y += 48;
+      if (m.name) para("사건명: " + m.name, X, CW, 20, INK, 600);
+      if (m.sample) para("가상의 예시 값으로 계산한 보고서입니다. 실제 사건의 결과가 아닙니다.", X, CW, 20, OR, 700);
+      y += 12;
+      rule(y, INK, 2.5);
+      y += 18 * s;
+      put("예판금", X, y + 26 * s, 22 * s, 600, SOFT);
+      put(m.pay, X, y + 82 * s, 56 * s, 700, OR);
+      y += 96 * s;
+      para(m.range, X, CW, 18 * s, SOFT);
+      head("1. 사건과 산출 조건");
+      {
+        const z = 18 * s, cw = CW / 2, k = 168 * s;
+        for (let i = 0; i < m.facts.length; i += 2) {
+          const y0 = y;
+          let mx = y;
+          m.facts.slice(i, i + 2).forEach(([a, b], j) => {
+            const x = X + j * cw;
+            put(a, x + 10, y0 + 5 * s + z * 1.02, z, 400, SOFT);
+            y = y0 + 5 * s - z * 0.1;
+            para(b, x + 10 + k, cw - k - 24, z, INK, 600);
+            mx = Math.max(mx, y);
+          });
+          y = mx + 6 * s;
+          rule(y);
+        }
+      }
+      head("2. 산출내역 (원)");
+      table([[34], [22, "r"], [22, "r"], [22, "r"]], ["항목", "손해액", "산재급여 공제", "책임비율 적용 뒤"], m.items);
+      y += 6 * s;
+      para(m.formula, X, CW, 16.5 * s, SOFT);
+      if (m.rows.length) {
+        head("3. 일실수입 기간별 계산");
+        const c = m.rows.slice(0, cap);
+        table([[34], [28], [12, "r"], [13, "r"], [19, "r"]], ["기간(사고 뒤 개월)", "월소득", "상실률", "호프만계수", "현가(원)"], c);
+        if (c.length < m.rows.length) {
+          y += 4 * s;
+          para(`외 ${m.rows.length - c.length}개 구간은 대시보드에서 확인하십시오. 위 합계에는 모두 들어 있습니다.`, X, CW, 16.5 * s, SOFT);
+        }
+      }
+      let no = m.rows.length ? 4 : 3;
+      if (m.heirs) {
+        head(`${no++}. 상속인별 일실수입 (원)`);
+        const c = m.heirs.slice(0, cap);
+        table([[34], [22, "r"], [22, "r"], [22, "r"]], ["상속인", "상속액", "유족급여 공제", "책임비율 적용 뒤"], c);
+        if (c.length < m.heirs.length) {
+          y += 4 * s;
+          para(`외 상속인 ${m.heirs.length - c.length}명은 대시보드에서 확인하십시오.`, X, CW, 16.5 * s, SOFT);
+        }
+      }
+      head(`${no++}. 책임비율에 따른 예판금 (만 원)`);
+      table(m.sens[0].map(() => [1, "r"]), m.sens[0], [m.sens[1]]);
+      head(`${no}. 확인할 점`);
+      const ws = m.warn.slice(0, cap);
+      for (const t of ws) {
+        const z = 17 * s;
+        put("·", X + 6, y + z * 1.12, z, 700);
+        para(t, X + 24, CW - 24, z, INK);
+        y += 3 * s;
+      }
+      if (ws.length < m.warn.length) para(`외 ${m.warn.length - ws.length}가지는 대시보드에서 확인하십시오.`, X + 24, CW - 24, 17 * s, OR, 600);
+      const end = y;
+      y = H - 120;
+      rule(y);
+      y += 8;
+      for (const t of m.foot) para(t, X, CW, 15.5, SOFT);
+      return end;
+    }
+    function draw2(m) {
+      const k = 1.6, c = document.createElement("canvas");
+      c.width = W * k;
+      c.height = H * k;
+      const g = c.getContext("2d");
+      g.scale(k, k);
+      g.textBaseline = "alphabetic";
+      const max = H - 134;
+      let s = 1, cap = 99;
+      const fits = () => paint2(g, m, s, cap, true) <= max;
+      while (!fits()) {
+        if (s > 0.74) s -= 0.02;
+        else if (cap > 12) cap = 12;
+        else if (cap > 2) cap--;
+        else break;
+      }
+      paint2(g, m, s, cap, false);
+      return { canvas: c, scale: s, cap };
+    }
+    function pdf(c, title) {
+      const bin = atob(c.toDataURL("image/jpeg", 0.92).split(",")[1]), img = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) img[i] = bin.charCodeAt(i);
+      const hex = "<FEFF" + [...title].map((ch) => ch.charCodeAt(0).toString(16).padStart(4, "0").toUpperCase()).join("") + ">";
+      const parts = [], off = [];
+      let n = 0;
+      const enc = new TextEncoder(), add = (v) => {
+        const b = typeof v === "string" ? enc.encode(v) : v;
+        parts.push(b);
+        n += b.length;
+      }, obj = (v) => {
+        off.push(n);
+        add(`${off.length} 0 obj
+${v}`);
+      };
+      const w = 595.28, h = 841.89, body = `q ${w} 0 0 ${h} 0 0 cm /I Do Q`;
+      add("%PDF-1.4\n");
+      add(new Uint8Array([37, 226, 227, 207, 211, 10]));
+      obj("<</Type/Catalog/Pages 2 0 R/Lang(ko-KR)>>\nendobj\n");
+      obj("<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n");
+      obj(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</I 5 0 R>>>>/Contents 4 0 R>>
+endobj
+`);
+      obj(`<</Length ${body.length}>>
+stream
+${body}
+endstream
+endobj
+`);
+      obj(`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>
+stream
+`);
+      add(img);
+      add("\nendstream\nendobj\n");
+      obj(`<</Title${hex}>>
+endobj
+`);
+      const x = n;
+      add(`xref
+0 ${off.length + 1}
+0000000000 65535 f 
+${off.map((o) => String(o).padStart(10, "0") + " 00000 n \n").join("")}trailer
+<</Size ${off.length + 1}/Root 1 0 R/Info 6 0 R>>
+startxref
+${x}
+%%EOF
+`);
+      return new Blob(parts, { type: "application/pdf" });
+    }
+    root.GJPDF = { draw: draw2, pdf, FONT: F };
+  })(typeof globalThis !== "undefined" ? globalThis : this);
+  ;
+  {
+    let drawFut2 = function() {
+      $("futs").innerHTML = futs.map((f, i) => `<div class="fr"><label class="full" for="gj-fn${i}">항목<input id="gj-fn${i}" data-i="${i}" data-k="name" value="${esc(f.name || "")}"></label><label for="gj-fa${i}">1회 금액(원)<input id="gj-fa${i}" class="m" inputmode="numeric" data-i="${i}" data-k="amount" value="${esc(f.amount || "")}"></label><label for="gj-fs${i}">첫 지출(사고 뒤 개월)<input id="gj-fs${i}" inputmode="numeric" data-i="${i}" data-k="first" value="${esc(f.first || "")}"></label><label for="gj-fe${i}">반복 주기(년)<input id="gj-fe${i}" inputmode="decimal" placeholder="비우면 1회" data-i="${i}" data-k="every" value="${esc(f.every || "")}"></label><button type="button" data-del="${i}" style="align-self:end">삭제</button></div>`).join("");
+    }, drawParts2 = function() {
+      $("parts").innerHTML = parts.map((p, i) => rowBox("p", i, "장해 부위", cell("p", i, "name", p.name, "부위·진단명", 'placeholder="예: 우측 손목"', "full") + cell("p", i, "rate", p.rate, "상실률(%)", 'inputmode="decimal"') + cell("p", i, "pre", p.pre, "기왕증 기여도(%)", 'inputmode="decimal" placeholder="0"') + `<label for="gj-ptype${i}">종류<select id="gj-ptype${i}" data-r="${i}" data-f="type">${TERM.map(([v, n]) => `<option value="${v}"${(p.type || "") === v ? " selected" : ""}>${n}</option>`).join("")}</select></label>` + (p.type === "t" ? cell("p", i, "months", p.months, "기간(개월)", 'inputmode="numeric" placeholder="치료 종결 뒤부터"') : "") + (p.ref ? `<p class="bdg" id="gj-pb${i}">${badge(p)}</p>` : ""))).join("");
+    }, drawPays2 = function() {
+      $("pays").innerHTML = pays.map((p, i) => rowBox("b", i, "지급 내역", `<label for="gj-btype${i}" class="full">급여 종류<select id="gj-btype${i}" data-r="${i}" data-f="type">${Object.entries(PAYS).map(([k, v]) => `<option value="${k}"${p.type === k ? " selected" : ""}>${v[0]}</option>`).join("")}</select></label>` + cell("b", i, "amt", p.amt, "지급액(원)", 'class="m" inputmode="numeric"', "full") + cell("b", i, "from", p.from, "기간 시작", 'type="date"') + cell("b", i, "to", p.to, "기간 끝", 'type="date"'))).join("");
+    }, load2 = function(s) {
+      var _a2, _b, _c, _d, _e;
+      const old = (_a2 = s.v) == null ? void 0 : _a2.share;
+      if (old && !s.v.spouse) s = { ...s, v: { ...s.v, ...{ "1/1": { spouse: "legal", kids: "" }, "3/5": { kids: "1" }, "3/7": { kids: "2" }, "3/9": { kids: "3" }, "1/2": { spouse: "none", kids: "2", recv: "child", recvN: "1" } }[old] || {} } };
+      if (num((_b = s.v) == null ? void 0 : _b.tempMonths) && !("tempTerm" in s.v)) s = { ...s, v: { ...s.v, tempTerm: "" } };
+      if (((_c = s.c) == null ? void 0 : _c.delayOn) && s.v && !("delayMode" in s.v)) s = { ...s, v: { ...s.v, delayMode: "in" } };
+      for (const i of IDS) $(i).value = ((_d = s.v) == null ? void 0 : _d[i]) ?? FREE[i] ?? "";
+      for (const i of CK) $(i).checked = !!((_e = s.c) == null ? void 0 : _e[i]);
+      for (const [n, k] of [["kind", s.kind], ["inc", s.inc], ["sol", s.sol]]) {
+        const e = document.querySelector(`input[name=gj-${n}][value=${/^\w+$/.test(k) ? k : "x"}]`) || document.querySelector(`input[name=gj-${n}]`);
+        e.checked = true;
+      }
+      futs = Array.isArray(s.fut) ? s.fut.map((f) => ({ ...f })) : [];
+      parts = Array.isArray(s.parts) ? s.parts.map((p) => ({ ...p })) : [];
+      pays = Array.isArray(s.pays) ? s.pays.map((p) => ({ ...p })) : [];
+      isEx = !!s.ex;
+      $("mdone").textContent = "";
+      resetFind2();
+      drawFut2();
+      drawParts2();
+      drawPays2();
+      draw2();
+    }, input2 = function(over, list = parts) {
+      var _a2;
+      const g = (i) => $(i).value, own = num(g("ownWage")), job = g("job");
+      const ownShare = g("recv") === "own", fam = { spouse: g("spouse"), kids: num(g("kids")), parents: num(g("parents")), kidsY: num(g("kidsY")), parY: num(g("parY")), recv: ownShare ? "auto" : g("recv"), recvN: num(g("recvN")) };
+      const gr = +g("grade"), dm = g("disMode"), fg = $("foreign").checked, disMode = dm === "wait" ? dm : gr && gr <= 3 && !fg ? "pen" : gr > 7 ? "lump" : dm || "lump";
+      const P = {};
+      for (const p of pays) if (num(p.amt)) {
+        const k = (_a2 = PAYS[p.type]) == null ? void 0 : _a2[1];
+        P[k] = (P[k] || 0) + num(p.amt);
+      }
+      const has = (k) => P[k] > 0, dead = radio("kind") === "death", pt = list.filter((p) => num(p.rate)).map((p) => ({ ref: isRef(p), name: (p.name || "").trim(), rate: Math.min(100, num(p.rate)), pre: Math.min(100, num(p.pre)), temp: !!p.type, months: p.type === "t" ? Math.round(num(p.months)) : num(p.type) }));
+      const dMode = has("disP") ? "pen" : has("disL") ? "lump" : disMode, sm = g("survMode") || "pen", sMode = has("survP") ? has("survL") || sm === "half" ? "half" : "pen" : has("survL") ? sm === "half" ? "half" : "lump" : sm;
+      const paid = { bRest: has("rest") ? P.rest : blank(g("bRest")), bDis: has("disL") && !has("disP") ? P.disL : blank(g("bDis")), bNurse: has("nurse") ? P.nurse : num(g("bNurse")), bSurv: has("survL") && sMode === "lump" ? P.survL : blank(g("bSurv")), bFun: has("fun") ? P.fun : blank(g("bFun")) };
+      return {
+        P,
+        parts: pt,
+        foreign: fg ? { stayEnd: g("stayEnd"), home: blank(g("homeInc")) } : null,
+        kind: radio("kind"),
+        accident: g("accident"),
+        birth: g("birth"),
+        careEnd: g("careEnd") || g("accident"),
+        workAge: Math.round(num(g("workAge"))) || 65,
+        incomeType: radio("inc"),
+        workDays: num(g("workDays")) || 20,
+        salary: num(g("salary")),
+        retireAge: Math.round(num(g("retireAge"))) || 60,
+        severance: num(g("severance")),
+        wages: own ? [["1900-01-01", own]] : job === "보통인부" ? commonW : WAGE_FROM.map((d, i) => [d, WAGE[job][i]]),
+        commonWages: commonW,
+        loss: pt.length ? +GJ.combine(pt, void 0, true).toFixed(2) : num(g("loss")),
+        preexist: Math.min(100, num(g("preexist"))),
+        tempLoss: num(g("tempLoss")),
+        tempMonths: Math.round(num(g("tempTerm") || g("tempMonths"))),
+        ratio: num(g("ratio")),
+        solMode: radio("sol"),
+        solBase: num(g("solBase")),
+        solFixed: num(g("solFixed")),
+        past: num(g("past")),
+        funeral: num(g("funeral")),
+        lifeYears: num(g("lifeYears")),
+        future: futs.map((f) => ({ name: f.name, amount: num(f.amount), every: num(f.every), first: Math.round(num(f.first)) })),
+        careN: num(g("careN")),
+        careFrom: Math.round(num(g("careFrom"))),
+        careTo: Math.round(num(g("careTo"))),
+        careToLife: blank(g("careTo")) === null,
+        avgWage: num(g("avgWage")),
+        grade: g("grade"),
+        ...paid,
+        family: fam,
+        ownShare,
+        share: ownShare ? Math.min(100, num(g("shareOwn"))) / 100 : void 0,
+        survMode: sMode,
+        disMode: dMode,
+        bFutMed: num(g("bFutMed")),
+        bFutNurse: num(g("bFutNurse")),
+        limit: num(g("limit")),
+        deduct: num(g("deduct")),
+        dedOrder: g("dedOrder"),
+        prepaid: num(g("prepaid")),
+        other: num(g("other")),
+        faultCover: $("faultCover").checked,
+        delayMode: g("delayMode"),
+        judge: g("judge"),
+        payDay: g("payDay"),
+        cost: num(g("cost")),
+        costMode: g("costMode"),
+        inner: blank(g("inner")),
+        noIns: $("noIns").checked,
+        ...over
+      };
+    }, compare2 = function(x, r) {
+      const death = x.kind === "death", k = death ? "survMode" : "disMode", g = +x.grade;
+      if (!death && !g && x.bDis === null) return "";
+      const ms = death ? ["pen", "lump", "wait"] : g && g <= 3 && !x.foreign ? ["pen", "wait"] : g > 7 ? ["lump", "wait"] : ["pen", "lump", "wait"], cur = x[k] === "half" ? "pen" : x[k];
+      const row = (m) => {
+        const c = GJ.calc({ ...x, [k]: m }), it = c.items.find((i) => i.key === "lost") || { used: 0, usedIns: 0 };
+        return `<tr${m === cur ? ' class="tot"' : ""}><td>${MODES[m]}${m === cur ? " (선택)" : ""}</td><td data-l="배상액에서 공제">${won(it.used)}</td><td data-l="회사 배상액">${won(c.lawPrin)}</td><td data-l="예판금">${won(c.pay)}</td></tr>`;
+      };
+      const lumpV = death ? r.b.surv : r.b.dis, yrs = r.pension ? (lumpV / (r.pension * (death && x.survMode === "half" ? 2 : 1))).toFixed(1) : 0;
+      const pen = r.pension && (death ? r.heirs.able : g && g <= 7) ? `연금은 한 해 약 ${won(r.pension)}원${death && x.survMode === "half" ? "(절반 감액)" : ""}으로 추정하며, 전액 연금이면 약 ${yrs}년 만에 일시금 상당액을 넘습니다. 실제 받은 연금이 더 많거나 적어도 공제액은 일시금 상당액 그대로입니다. ` : "";
+      const tail = death ? "연금과 일시금은 받는 사람의 순위가 달라 공제할 상속분이 달라질 수 있습니다. " : "";
+      return `<h2>${death ? "유족급여" : "장해급여"}를 받는 방식에 따른 차이</h2><table class="stack"><thead><tr><th>받는 방식</th><th>배상액에서 공제</th><th>회사 배상액</th><th>예판금</th></tr></thead><tbody>${ms.map(row).join("")}</tbody></table><p class="mut" style="margin:10px 0 0">${pen}${tail}아직 받지 않은 급여는 회사 배상액에서 빼지 못하지만 근재보험의 담보범위 밖이라 예판금에서는 뺍니다.</p>`;
+    }, side2 = function(x, r) {
+      const S = [], base = num($("solInt").value), act = num($("actual").value), rate = (v) => (v >= act ? "+" : "−") + (Math.abs(v - act) / act * 100).toFixed(1) + "%";
+      if (r.mStay !== null) {
+        const d = GJ.calc({ ...x, foreign: null });
+        S.push(["국내 소득으로만 계산한 예판금", won(d.pay) + "원", `가동연한까지 국내 소득을 얻는다고 본 비교값입니다. 지금 예판금은 사고 뒤 ${r.mStay}개월까지 국내 소득, 그 뒤 ${r.mWork}개월까지 본국 월소득 ${won(x.foreign.home)}원으로 계산했습니다.`]);
+      }
+      if (base) {
+        const d = GJ.calc({ ...x, solMode: "auto", solBase: base, delayMode: "", costMode: "" });
+        S.push(["합의 예상액(내부 기준)", won(d.pay) + "원", `위자료 ${won(d.sol)}원. 직접 넣은 기준금액 ${won(base)}원으로 계산했습니다.`]);
+      }
+      if (r.after) S.push(["선고 뒤 지연손해금(연 12%)", won(r.after) + "원", `선고 다음 날부터 ${won(r.afterDays)}일. 원금 ${won(r.insPrin)}원 기준입니다.`]);
+      if (r.own !== null) S.push(["구상 예상액", won(r.recourse) + "원", `전체 배상액 가운데 내부 부담분 ${won(r.own)}원을 넘겨 지급하는 금액입니다. 구상 뒤 최종 부담은 ${won(r.inner - r.recourse)}원이며, 실제 회수 여부는 반영하지 않았습니다.`]);
+      if (act) {
+        const suit = $("endType").value === "suit", n = suit ? r.lawPrin : r.pay, o = suit ? r.oldLaw : r.oldPay;
+        S.push([suit ? "판결 인용 원금과 비교" : "합의 지급보험금과 비교", won(act) + "원", `현행 순서 ${won(n)}원(${rate(n)}), 종전 순서 ${won(o)}원(${rate(o)}). 2025년 6월 26일 전에 끝난 사건은 종전 순서였을 수 있습니다.`]);
+      }
+      return S;
+    }, drawPaid2 = function(x, death) {
+      const P = x.P, on = x.parts.length > 0, hide = (i, v) => {
+        const l = $(i).closest("label");
+        if (v) l.hidden = true;
+      };
+      document.querySelectorAll("#gj .one").forEach((e) => e.hidden = on);
+      $("tmw").hidden = on || !!$("tempTerm").value;
+      $("preh").textContent = on ? "치료비와 개호비에만 적용" : "";
+      if (on) {
+        const names = x.parts.map((p) => p.name).filter(Boolean), dup = names.find((n, i) => names.indexOf(n) !== i);
+        const cuts = [...new Set(x.parts.filter((p) => p.temp && p.months).map((p) => p.months))].sort((a, b) => a - b), term = (m) => m % 12 ? m + "개월" : m / 12 + "년";
+        const seg = [0, ...cuts].map((m, i) => `${!cuts.length ? "전체 기간" : i === cuts.length ? term(m) + " 뒤" : i ? `${term(m)}~${term(cuts[i])}` : "처음 " + term(cuts[0])} ${GJ.combine(x.parts, m).toFixed(2)}%`).join(", ");
+        $("comb").textContent = `복합장해율: ${seg}${x.parts.some((p) => p.pre) ? "(기왕증 반영)" : ""}. 기간은 치료 종결일부터 셉니다. 상실률을 단순히 더하지 않습니다.` + (x.parts.some((p) => p.temp && !p.months) ? " 한시장해 기간을 넣어야 반영됩니다." : "") + (dup ? ` '${dup}'이 두 번 들어 있습니다. 같은 장해를 두 번 감정한 것이면 하나만 넣으십시오.` : "");
+      }
+      $("comb").hidden = !on;
+      hide("bRest", P.rest);
+      hide("bNurse", P.nurse);
+      hide("bFun", P.fun);
+      hide("bDis", P.disL && !P.disP);
+      hide("bSurv", P.survL && x.survMode === "lump");
+      if ($("survMode").value !== x.survMode) $("survMode").value = x.survMode;
+      const lump = (v) => v === null ? "평균임금으로 추정한 일시금 상당액" : "아래에 넣은 일시금 상당액", not = "이 사고 종류에서는 반영하지 않음";
+      const T = {
+        rest: death ? "공제하지 않음. 사망 전 휴업기간은 따로 계산하지 않으니 직접 검토하십시오" : "휴업기간 일실수입에서 공제",
+        disL: death ? not : P.disP ? "연금과 함께 있어 일시금 상당액으로 공제" : "치료 종결 뒤 일실수입에서 공제",
+        disP: death ? not : `받은 연금액이 아니라 ${lump(x.bDis)}을 공제`,
+        nurse: death ? not : "개호비에서만 공제",
+        med: "공제하지 않음. 같은 치료비와 서로 상쇄되므로 본인부담 치료비만 따로 넣습니다",
+        survL: !death ? not : x.survMode === "lump" ? "받는 사람의 상속분에서 공제" : "절반만 일시금으로 받은 것으로 보아 일시금 전액 상당액을 공제",
+        survP: !death ? not : `받은 연금액이 아니라 ${lump(x.bSurv)}을 공제`,
+        fun: death ? "장례비에서만 공제" : not,
+        job: "공제하지 않음. 일실수입과 같은 성질인지 확인 필요",
+        spec: "계산하지 않음. 이 급여를 받으면 같은 사유로 회사에 손해배상을 청구할 수 없습니다(산재보험법 제78조·제79조)"
+      };
+      const N = { rest: "휴업급여·상병보상연금", nurse: "간병료·간병급여" }, name = (k) => N[k] || Object.values(PAYS).find((v) => v[1] === k)[0];
+      $("paysum").innerHTML = Object.keys(P).length ? `<table class="stack"><thead><tr><th>지급확인원 합계</th><th>금액</th><th class="l">예판금 반영</th></tr></thead><tbody>${Object.keys(P).map((k) => `<tr><td>${name(k)}</td><td data-l="금액">${won(P[k])}</td><td class="l" data-l="반영">${T[k]}</td></tr>`).join("")}</tbody></table>` : "";
+    }, stat2 = function(it, c) {
+      const j = it.j;
+      if (!j) return ["공개 표 값, 원서 대조 전"];
+      if (j[1] === c) return ["판결문과 일치", j[2], j[3]];
+      if (!j[1] && j[0] === it.v[c - 1]) return ["판결문에 같은 비율 있음(직업계수는 안 적힘)", j[2], j[3]];
+      return ["공개 표 값, 원서 대조 전"];
+    }, drawMp2 = function() {
+      const g = +$("mg").value;
+      pick = -1;
+      const A = MAP.map((m, i) => [i, m]).filter(([, m]) => m[0] === g).map(([i, m]) => ["m" + i, m[3]]), B = NOMAP.map((m, i) => [i, m]).filter(([, m]) => m[1].includes(g)).map(([i, m]) => ["n" + i, m[0]]);
+      $("mp").innerHTML = !g ? '<option value="">등급을 먼저 고르십시오</option>' : '<option value="">고르십시오</option>' + (A.length ? `<optgroup label="참고값 있음">${opts(A)}</optgroup>` : "") + (B.length ? `<optgroup label="참고값 없음">${opts(B)}</optgroup>` : "");
+      $("mp").disabled = !g;
+      drawMl2();
+    }, drawMl2 = function() {
+      const m = MAP[+$("mp").value.slice(1)], on = $("mp").value[0] === "m", C = coefs();
+      found = on ? { m, set: MCB[m[4]] } : null;
+      if (found && found.set.it.length === 1) pick = 0;
+      $("mlist").innerHTML = !on ? "" : found.set.it.map((it, i) => {
+        const S = C.map((c) => stat2(it, c)), s = S.find((e) => e[1]) || S[0];
+        return `<label for="gj-mi${i}"><input type="radio" name="gj-mi" id="gj-mi${i}" value="${i}"${i === pick ? " checked" : ""}><span>${it.s}</span><b>${fmt(it.v[C[0] - 1], it.v[C[C.length - 1] - 1])}</b><span class="hint">${it.c ? it.c + ". " : ""}${s[1] && C.length > 1 ? `계수 ${C[S.indexOf(s)]}은 ` : ""}${s[0]}${s[1] ? `: ${s[1]}` : ""}</span></label>`;
+      }).join("");
+    }, withPart2 = function(p) {
+      const L = parts.filter((q) => num(q.rate) || (q.name || "").trim()), old = [];
+      if (!L.some((q) => num(q.rate))) {
+        const pre = $("preexist").value, tt = $("tempTerm").value;
+        if (num($("loss").value)) old.push({ name: "앞서 넣은 영구장해", rate: $("loss").value, pre, type: "" });
+        if (num($("tempLoss").value)) old.push({ name: "앞서 넣은 한시장해", rate: $("tempLoss").value, pre, type: tt || "t", months: tt ? "" : $("tempMonths").value });
+      }
+      return { list: [...old, ...L, p], moved: old.length };
+    }, range22 = function() {
+      const C = coefs(), I = pick < 0 ? found.set.it : [found.set.it[pick]], V = I.flatMap((it) => C.map((c) => it.v[c - 1])), all = found.set.it.flatMap((it) => C.map((c) => it.v[c - 1]));
+      return { lo: Math.min(...V), hi: Math.max(...V), alo: Math.min(...all), ahi: Math.max(...all) };
+    }, drawFind2 = function() {
+      if (!$("find").open) return;
+      const v = $("mp").value, g = +$("mg").value, nat = g ? `<p>국가배상법 시행령 별표 2의 ${g}급: <b>${NAT[g]}%</b> <span class="hint">비교용입니다. 맥브라이드보다 높게 정해져 있다고 본 판결이 있습니다.</span></p>` : "";
+      $("mjh").textContent = $("mj").value ? JOBG[$("mj").value][1] + " 직업계수는 부위마다 달라 자동으로 정하지 않습니다." : "";
+      $("mput").hidden = !found;
+      if (!found) {
+        $("mout").innerHTML = v ? `<p class="v">확인된 참고값 없음</p><p>${NOMAP[+v.slice(1)][2]}</p><p>감정서나 장해진단서의 상실률을 직접 넣으십시오.</p>${nat}` : "";
+        return;
+      }
+      const R2 = range22(), one = pick >= 0 && coefs().length === 1, t = $("mt").value, rest = MISS.filter((e) => e[0] !== "loss");
+      let pay = "";
+      if (rest.length || radio("kind") === "death") pay = `<p class="hint">${rest.map((e) => e[1]).join(", ")}을 넣으면 예판금 구간도 보여 줍니다.</p>`;
+      else {
+        const at = (r) => {
+          const q = withPart2({ name: found.m[2], rate: String(r), type: t === "p" ? "" : t, months: "" }), x = input2({}, q.list);
+          if (q.moved) x.preexist = 0;
+          return GJ.calc(x).pay;
+        }, a = at(R2.lo), b = at(R2.hi);
+        pay = t === "t" ? '<p class="hint">한시 기간은 넣은 뒤 부위 칸에 적습니다. 그 전에는 예판금을 미리 계산하지 않습니다.</p>' : `<p>지금 입력에 더하면 예판금 <b>${a === b ? won(a / 1e4) + "만" : `${won(Math.min(a, b) / 1e4)}만~${won(Math.max(a, b) / 1e4)}만`} 원</b><span class="hint">${t ? "" : "영구장해로 본 금액입니다. "}다른 입력값은 그대로 두었습니다. ${$("grade").value || blank($("bDis").value) !== null ? "" : "장해급여를 넣지 않아 공제하지 않은 금액입니다."}</span></p>`;
+      }
+      $("mout").innerHTML = `<p>${found.set.n}, 산재 ${g}급 ${found.m[1]}호</p><p class="v">맥브라이드 참고값 ${fmt(R2.lo, R2.hi)}</p>${pay}${nat}${found.m[5] ? `<p class="hint">${found.m[5]}</p>` : ""}<p class="hint">장해율 출처: 공개 장해율표</p>`;
+      const why = [pick < 0 && "세부 상태", coefs().length > 1 && "직업계수", !t && "영구·한시"].filter(Boolean);
+      $("madd").disabled = !!why.length;
+      $("madd").textContent = one ? `${R2.lo}% 넣기` : "이 값 넣기";
+      $("mwhy").textContent = why.length ? `${why.join(", ")}를 골라야 넣을 수 있습니다. 중간값이나 평균은 쓰지 않습니다.` : "넣은 값은 일실수입과 산식 위자료에 함께 반영됩니다.";
+    }, addRef2 = function() {
+      const c = coefs()[0], it = found.set.it[pick], v = it.v[c - 1], R2 = range22(), s = stat2(it, c), t = $("mt").value;
+      const q = withPart2({ name: found.m[2], rate: String(v), pre: "", type: t === "p" ? "" : t, months: "", ref: { v, lo: R2.alo, hi: R2.ahi, g: found.m[0], n: found.set.n + (it.c ? " " + it.c : ""), c, s: s[0] + (s[1] ? ": " + s[1] : "") } });
+      parts = q.list;
+      if (q.moved) {
+        $("loss").value = "";
+        $("tempLoss").value = "";
+        $("preexist").value = "";
+      }
+      isEx = false;
+      drawParts2();
+      $("mdone").textContent = `${found.m[2]} ${v}%를 장해 부위에 넣었습니다. ${q.moved ? "앞서 넣은 상실률도 부위로 옮겨 합쳤습니다. 같은 장해이면 하나를 삭제하십시오." : "비율과 기간은 언제든 고칠 수 있습니다."}`;
+      resetFind2();
+      $("find").open = false;
+      draw2();
+      save();
+      const row = $("pname" + (parts.length - 1));
+      row.focus({ preventScroll: true });
+      row.scrollIntoView({ block: "center" });
+    }, resetFind2 = function() {
+      $("mg").value = "";
+      $("mc").value = "56";
+      $("mj").value = "";
+      $("mt").value = "";
+      drawMp2();
+    }, draw2 = function() {
+      paint2();
+      bar2();
+      drawFind2();
+    }, paint2 = function() {
+      var _a2;
+      const x = input2(), death = x.kind === "death";
+      show("inj", !death);
+      show("dth", death);
+      show("lab-only", x.incomeType === "labor");
+      show("sal-only", x.incomeType === "salary");
+      show("sauto", x.solMode === "auto");
+      show("sfix", x.solMode !== "auto");
+      $("rv").textContent = x.ratio + "%";
+      const q = range($("ctype").value), tn = TYPES[$("ctype").value];
+      $("rhint").textContent = `${tn} 판결 ${q.n}건: ${q.lo}%~${q.hi}% (참고용, 하급심은 확정 여부 미확인)`;
+      const ps = refStat($("ctype").value);
+      $("rref").hidden = !ps;
+      if (ps) $("rref").textContent = `과거 참고 판례(1999~2004년${$("ctype").value === "etc" ? ", 감전만" : ""}) ${ps.n}건: ${ps.lo}%~${ps.hi}%, 중앙값 ${ps.md}%. 원문을 대조하지 못해 위 범위와 예판금 구간에는 넣지 않았습니다.`;
+      $("est").hidden = true;
+      const need = [];
+      if (!x.accident) need.push(["accident", "사고일"]);
+      if (!x.birth) need.push(["birth", "생년월일"]);
+      else if (x.accident && x.birth >= x.accident) need.push(["birth", "사고일보다 앞선 생년월일"]);
+      if (!death && !$("careEnd").value) need.push(["careEnd", "치료 종결일"]);
+      else if (!death && x.accident && x.careEnd < x.accident) need.push(["careEnd", "사고일 뒤의 치료 종결일"]);
+      if (x.incomeType === "salary" && !x.salary) need.push(["salary", "월급여"]);
+      if (!death && !x.parts.length && blank($("loss").value) === null) need.push(["loss", "영구장해(%)"]);
+      if (death && !$("spouse").value) need.push(["spouse", "배우자 유무"]);
+      drawPaid2(x, death);
+      MISS = need;
+      const miss = need.map((e) => e[1]);
+      $("fgbox").hidden = !x.foreign;
+      for (const k of ["accident", "birth", "careEnd", "salary", "loss", "spouse"]) if (!need.some((e) => e[0] === k)) $(k).removeAttribute("aria-invalid");
+      if (!miss.length) $("need").hidden = true;
+      $("exnote").textContent = (isEx ? "지금 채워진 값은 가상의 예시입니다. " : "") + "필수 칸만 채워도 산출됩니다. 이름, 증권번호 같은 개인정보는 넣지 마십시오.";
+      if (miss.length) {
+        R = null;
+        $("pay").innerHTML = "<span>입력을 기다립니다</span>";
+        $("range").textContent = miss.join(", ") + " 입력이 필요합니다.";
+        for (const i of ["kv", "fall", "items", "rows", "sens", "senh", "cmp"]) $(i).innerHTML = "";
+        $("side").hidden = true;
+        $("alert").hidden = true;
+        return;
+      }
+      const r = R = GJ.calc(x);
+      $("pay").innerHTML = `${won(r.pay)}<span>원</span>`;
+      const lo = GJ.calc({ ...x, ratio: q.lo }).pay, hi = GJ.calc({ ...x, ratio: q.hi }).pay;
+      $("range").textContent = `${tn} 판결의 책임비율 ${q.lo}~${q.hi}%를 ` + (lo === hi ? "대입해도 같은 금액입니다." : `대입하면 ${won(lo / 1e4)}만~${won(hi / 1e4)}만 원입니다.`);
+      $("kv").innerHTML = [["회사의 법률상 손해배상액", won(r.lawPrin) + "원"], ["책임비율", x.ratio + "%"], ["위자료", won(r.sol) + "원"], ["1인당 보상한도액", x.limit ? won(x.limit) + "원" : "없음"]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+      const H = r.heirs, who = H && { spouse: "배우자", child: "자녀", parent: "부모" }[H.recv], pc = (v) => +(v * 100).toFixed(2) + "%";
+      $("parw").hidden = num($("kids").value) > 0;
+      $("ownw").hidden = !x.ownShare;
+      $("recvNw").hidden = !["child", "parent"].includes($("recv").value);
+      if ($("disMode").value !== x.disMode) $("disMode").value = x.disMode;
+      for (const o of $("disMode").options) o.disabled = o.value === "pen" && +x.grade > 7 || o.value === "lump" && !!x.grade && +x.grade <= 3 && !x.foreign;
+      $("heirMsg").textContent = !death ? "" : (H.list.length ? "상속분: " + H.list.map((h) => `${h.name}(${h.num}/${H.den})`).join(", ") + ". " : "상속인이 없습니다. 배우자, 자녀, 부모 가운데 있는 사람을 넣으십시오. ") + (x.ownShare ? `유족급여는 넣은 상속분 ${pc(r.share)} 안에서만 공제합니다.` : H.n ? `유족급여는 받는 ${who}${H.n > 1 ? " " + H.n + "명" : ""}의 몫 ${pc(r.share)} 안에서만 공제합니다.` : `유족급여를 받는 ${who}에게 상속분이 없어 공제하지 않습니다.`) + (H.able && x.survMode === "lump" ? " 연금을 받을 자격이 있는 유족이 있으면 일시금은 지급되지 않는 것이 원칙입니다." : "") + (!H.able && ["pen", "half"].includes(x.survMode) ? " 연금을 받을 자격이 있는 유족이 없어 일시금 순위로 계산했습니다." : "") + (x.foreign ? " 외국인의 상속은 본국법을 따르므로(국제사법 제77조) 상속분이 다르면 직접 넣으십시오. 외국에 살던 외국인 유족은 유족연금을 받을 수 없으니(산재보험법 제63조) 일시금을 고르십시오." : "");
+      const S = side2(x, r);
+      $("side").hidden = !S.length;
+      $("side").innerHTML = "<h2>예판금에 넣지 않은 금액</h2><dl>" + S.map(([n, v, t]) => `<div><dt>${n}</dt><dd>${v}</dd><span class="hint">${t}</span></div>`).join("") + "</dl>";
+      const used = (death ? [["bSurv", r.est.surv, "유족급여", r.share > 0], ["bFun", r.est.fun, "산재 장례비", x.funeral > 0]] : [["bRest", r.est.rest, "휴업급여", true], ["bDis", r.est.dis, "장해급여", true]]).filter((e) => x[e[0]] === null && e[1] > 0 && e[3]).map((e) => e[2]);
+      $("est").hidden = !used.length;
+      $("est").textContent = used.length ? `추정치 적용 중: ${used.join(", ")}. 최고·최저 보상기준을 반영하지 않았으니 확정액을 넣으십시오.` : "";
+      const names = { bRest: r.est.rest, bDis: r.est.dis, bSurv: r.est.surv, bFun: r.est.fun };
+      for (const k in names) $(k).placeholder = "추정 " + won(names[k]);
+      const cut = r.gross - r.dedIns - r.propIns, top = Math.max(r.gross, r.gross - r.dedIns + r.sol, r.pay, 1);
+      const st = [["재산상 손해", 0, r.gross, "loss", ""]];
+      let at = r.gross;
+      const step = (n, d, c) => {
+        if (Math.abs(d) < 1) return;
+        const e = Math.max(0, at + d);
+        st.push([n, Math.min(at, e), Math.abs(d), c, d < 0 ? "−" : "+"]);
+        at = e;
+      };
+      step("산재급여 공제", -r.dedIns, "cut");
+      step(`근로자 과실 ${100 - x.ratio}%`, -cut, "cut");
+      step("위자료", r.sol, "loss");
+      step("이미 준 배상금", -Math.min(r.prepaid, at), "cut");
+      step("피재자과실담보", r.faultCover, "loss");
+      if (x.delayMode === "in") step("지연손해금", r.delay, "loss");
+      if (x.costMode === "in") step("소송비용", r.cost, "loss");
+      if (at - r.inner > 1) step("한도·자기부담금·분담", r.inner - at, "cut");
+      if (x.delayMode === "out") step("지연손해금(한도 별도)", r.delay, "loss");
+      if (x.costMode === "out") step("소송비용(한도 별도)", r.cost, "loss");
+      st.push(["예판금", 0, r.pay, "pay", ""]);
+      $("fall").innerHTML = st.map(([n, a, v, c, s]) => `<div class="r"><span>${n}</span><b>${s}${won(v)}원</b><div class="track"><i style="left:${Math.min(100, a / top * 100)}%;width:${Math.min(100, v / top * 100)}%;background:var(--${c})"></i></div></div>`).join("");
+      const w = [...r.warn], hit = EXCL.filter((e) => e[0] !== "noIns" && $(e[0]).checked);
+      if (hit.length) w.unshift("보상하지 않는 손해에 해당할 수 있습니다: " + hit.map((e) => e[1]).join(", ") + ". 위 금액은 면책을 반영하지 않은 값입니다.");
+      if (x.incomeType === "labor" && !num($("ownWage").value) && x.accident < ($("job").value === "보통인부" ? "2019-05-01" : "2024-09-01")) w.push(`사고 당시의 ${$("job").value} 노임이 자료에 없어 가장 이른 단가를 썼습니다. 1일 노임을 직접 넣으십시오.`);
+      if (x.foreign && r.mStay === null) w.push("국내 취업가능기간 종료일과 본국 월소득을 모두 넣어야 외국인 산식이 적용됩니다. 지금은 국내 소득으로만 계산했습니다.");
+      if (x.P.spec) w.unshift("장해·유족특별급여를 받았으면 같은 사유로 회사에 손해배상을 청구할 수 없습니다(산재보험법 제78조·제79조). 위 금액은 이를 반영하지 않은 값입니다.");
+      if (!death && pays.some((p) => {
+        var _a3;
+        return ((_a3 = PAYS[p.type]) == null ? void 0 : _a3[1]) === "rest" && num(p.amt) && p.to && p.to > x.careEnd;
+      })) w.push("휴업급여 기간이 치료 종결일보다 깁니다. 같은 기간의 일실수입에서만 공제할 수 있으니 치료 종결일을 확인하십시오.");
+      if (!death && x.P.disP && !r.b.dis) w.push("장해연금을 받는 중이면 산재 장해등급과 평균임금, 또는 일시금 상당액을 넣어야 공제됩니다.");
+      if (death && (x.P.survP || x.survMode === "half") && !r.b.surv) w.push("유족연금은 평균임금이나 일시금 상당액을 넣어야 공제됩니다.");
+      if (!death && x.parts.some((p) => p.ref)) w.push(`상실률에 산재 등급으로 찾은 참고값(감정 전 추정)이 들어 있습니다: ${x.parts.filter((p) => p.ref).map((p) => `${p.name} ${p.rate}%`).join(", ")}. 일실수입${x.solMode === "auto" ? "과 산식 위자료" : ""}가 이 값에 따라 달라지니 감정서로 확인하십시오.`);
+      if (!death && !x.loss && x.solMode === "auto") w.push("영구장해가 0%라서 산식으로 계산한 위자료가 0원입니다. 한시장해나 치료 기간을 고려한 위자료는 직접 넣으십시오.");
+      if (x.delayMode && !x.judge) w.push("예상 판결 선고일을 넣어야 지연손해금이 더해집니다.");
+      if (x.cost && !x.costMode) w.push("소송비용은 처리 방식을 고르지 않아 더하지 않았습니다.");
+      if (x.payDay && x.judge && x.payDay < x.judge) w.push("지급 예정일이 선고일보다 빠릅니다.");
+      if (!death && !x.lifeYears && (futs.some((f) => num(f.every)) || x.careN && x.careToLife)) w.push("남은 여명을 넣어야 반복 치료비와 개호비가 계산됩니다.");
+      if (death && !x.avgWage && x.bSurv === null) w.push("평균임금이나 유족급여를 넣지 않아 공제가 0원입니다.");
+      if (!death && !x.avgWage && x.bDis === null) w.push("평균임금이나 산재급여를 넣지 않아 공제가 0원입니다.");
+      if (!death && x.loss && !x.grade && x.bDis === null) w.push("장해등급이 없어 장해급여를 공제하지 않았습니다.");
+      $("alert").hidden = !w.length;
+      $("alert").innerHTML = "<ul>" + w.map((t) => `<li>${esc(t)}</li>`).join("") + "</ul>";
+      const diff = r.propLaw !== r.propIns;
+      $("items").innerHTML = `<table class="stack"><thead><tr><th>항목</th><th>손해액</th><th>산재급여 공제</th><th>책임비율 적용 뒤</th></tr></thead><tbody>${r.items.map((i) => `<tr><td>${i.name}</td><td data-l="손해액">${won(i.loss)}</td><td data-l="산재급여 공제">${i.usedIns ? "−" + won(i.usedIns) : "0"}${i.given > i.usedIns ? `<span class="hint">받은 ${won(i.given)} 중</span>` : ""}</td><td data-l="책임비율 적용 뒤">${won(i.ins)}</td></tr>`).join("")}<tr><td>위자료</td><td class="e"></td><td data-l="산재급여 공제">해당 없음</td><td data-l="더한 금액">${won(r.sol)}</td></tr>${r.prepaid ? `<tr><td>이미 준 배상금</td><td class="e"></td><td class="e"></td><td data-l="뺀 금액">−${won(r.prepaid)}</td></tr>` : ""}${r.faultCover ? `<tr><td>피재자과실담보</td><td class="e"></td><td class="e"></td><td data-l="더한 금액">${won(r.faultCover)}</td></tr>` : ""}${x.delayMode === "in" && r.delay ? `<tr><td>지연손해금 ${won(r.delayDays)}일</td><td class="e"></td><td class="e"></td><td data-l="더한 금액">${won(r.delay)}</td></tr>` : ""}${x.costMode === "in" && r.cost ? `<tr><td>소송비용</td><td class="e"></td><td class="e"></td><td data-l="더한 금액">${won(r.cost)}</td></tr>` : ""}<tr class="tot"><td>보험 손해액</td><td data-l="재산상 손해">${won(r.gross)}</td><td data-l="산재급여 공제">−${won(r.dedIns)}</td><td data-l="합계">${won(r.loss)}</td></tr></tbody></table>${r.loss !== r.pay ? `<p style="margin-top:8px">한도, 자기부담금, 분담${r.outside ? "과 한도와 별도로 더한 금액" : ""}을 적용한 예판금은 <b>${won(r.pay)}원</b>입니다.</p>` : ""}${diff ? `<p class="mut">앞으로 받을 산재급여 때문에 회사 배상액(${won(r.lawPrin)}원)이 보험 손해액보다 큽니다. 그 차이는 근재보험의 담보범위 밖입니다.</p>` : ""}`;
+      if (death && !x.ownShare && H.list.length) {
+        const T = ((_a2 = r.items[0]) == null ? void 0 : _a2.key) === "lost" ? r.items[0] : null;
+        if (T) $("items").insertAdjacentHTML("beforeend", `<h3 style="margin:20px 0 6px">상속인별 일실수입(예판금 기준)</h3><table class="stack"><thead><tr><th>상속인</th><th>상속액</th><th>유족급여 공제</th><th>책임비율 적용 뒤</th></tr></thead><tbody>${H.list.map((h) => {
+          const l = T.loss * h.share, u = h.recv ? Math.min(l, T.usedIns / H.n) : 0;
+          return `<tr><td>${h.name}(${h.num}/${H.den})${h.recv ? " (수급)" : ""}</td><td data-l="상속액">${won(l)}</td><td data-l="유족급여 공제">${u ? "−" + won(u) : "0"}</td><td data-l="책임비율 적용 뒤">${won(Math.max(0, l - u) * x.ratio / 100)}</td></tr>`;
+        }).join("")}</tbody></table><p class="mut" style="margin:8px 0 0">위자료와 장례비를 넣기 전 금액입니다.</p>`);
+      }
+      $("cmp").innerHTML = compare2(x, r);
+      $("rows").innerHTML = `<table><thead><tr><th class="name">기간(사고 뒤 개월)</th><th class="l">월소득</th><th>상실률</th><th>호프만계수</th><th>현가(원)</th></tr></thead><tbody>${r.rows.map((g) => `<tr><td class="name">${g.s}~${g.e}<span class="hint">${g.part}</span></td><td class="l">${won(g.monthly)}<span class="hint">${g.note}${death ? ", 생계비 1/3 공제" : ""}</span></td><td>${+(g.rate * 100).toFixed(2)}%</td><td>${g.h.toFixed(4)}</td><td>${won(g.amt)}</td></tr>`).join("")}</tbody></table>`;
+      const rs = [...new Set([-20, -10, 0, 10, 20].map((d) => Math.min(100, Math.max(0, x.ratio + d))))];
+      const alt = (k) => {
+        const L = parts.map((p) => isRef(p) ? { ...p, rate: String(p.ref[k]) } : p), y = input2({}, L);
+        return { parts: y.parts, loss: y.loss };
+      }, refs = !death && x.parts.some((p) => p.ref);
+      const cols = refs ? [["하한", alt("lo"), 0], ["지금", {}, 1], ["상한", alt("hi"), 0]].map(([n, o, now]) => [`${n} ${+GJ.combine(o.parts || x.parts, 0).toFixed(2)}%`, o, !!now]).filter((c) => {
+        const k = c[0].split(" ")[1];
+        return c[2] || k !== `${+GJ.combine(x.parts, 0).toFixed(2)}%`;
+      }) : death ? [8e7, 1e8, 12e7].map((b) => [`${won(b / 1e4)}만`, x.solMode === "auto" ? { solBase: b } : { solMode: "auto", solBase: b }, x.solMode === "auto" && b === x.solBase]) : [-10, -5, 0, 5, 10].map((d) => x.loss + d).filter((v) => v >= 0 && v <= 100).map((v) => [+v.toFixed(2) + "%", { loss: v, shift: v - x.loss }, v === x.loss]);
+      $("senh").textContent = death ? "책임비율과 위자료 기준에 따른 예판금(만 원)" : "책임비율과 상실률에 따른 예판금(만 원)";
+      $("sens").innerHTML = `<table><thead><tr><th class="name">책임비율</th>${cols.map((c) => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${rs.map((v) => `<tr><td class="name">${v}%</td>${cols.map((c) => `<td${v === x.ratio && c[2] ? ' class="now"' : ""}>${won(GJ.calc({ ...x, ...c[1], ratio: v }).pay / 1e4)}</td>`).join("")}</tr>`).join("")}</tbody></table>${death ? "" : '<p class="mut" style="margin-top:6px">장해급여는 지금 넣은 등급 그대로 둔 값입니다.' + (refs ? " 하한과 상한은 고른 직업계수에서 같은 부위 후보의 가장 낮은 값과 높은 값이고, 치료 종결 직후의 복합장해율로 적었습니다." : "") + "</p>"}`;
+    }, drawCases2 = function() {
+      const t = $("cf").value, s = $("cs").value, q = $("cq").value.trim().toLowerCase();
+      const L = CASES.filter((c) => (!t || c.t === t) && (!s || s === "ref" === c.src in SRC) && (!q || q.split(/\s+/).every((k) => (c.c + c.g + (TYPES[c.t] || "") + (c.x || "")).toLowerCase().includes(k)))).sort((a2, b) => b.d.localeCompare(a2.d)), a = range(t);
+      $("cn").textContent = `기존 판결 ${CASES.length - REFS.length}건, 추가 참고 판례 ${REFS.length}건`;
+      $("csum").textContent = `${CASES.length}건 가운데 AI 법률검토 PRO가 ${CASES.filter((c) => c.src === "pro").length}건, 법제처 원문으로 보탠 것이 ${CASES.filter((c) => c.src === "law").length}건, 과실율 보고서에서 더한 참고 판례가 ${REFS.length}건입니다. ${t ? TYPES[t] : "전체"}에서 비교에 쓴 ${a.n}건의 범위는 ${a.lo}%~${a.hi}%입니다. 하급심 ${CASES.filter(unsure).length}건은 확정 여부를 확인하지 못했습니다. 참고 판례는 모두 범위에서 뺐습니다.`;
+      const cut = open || q ? L : L.slice(0, 8);
+      $("clist").innerHTML = cut.map((c) => `<div class="case"><b>${c.id ? `${esc(c.c)}` : esc(c.c)}</b><span class="ct ${c.x ? "off" : ""}">${c.r == null ? "비율 없음" : c.r + "%"}</span><p>${esc(c.g)}</p><p class="mut">${c.d ? c.d.replace(/-/g, ". ") : "선고일 미확인"}. ${TYPES[c.t] || "유형 미확인"}${c.star ? ", 근재보험사 상대" : ""}${c.l ? ", 상실률 " + c.l + "%" : ""}${c.s ? ", 위자료 " + won(c.s / 1e4) + "만 원" : ""}${c.x ? ". 범위에서 뺌: " + esc(c.x) : ""}${c.src in SRC ? `. <span class="nc">${SRC[c.src]}</span>` : ""}${c.na ? ". " + esc(c.na) : ""}${unsure(c) ? '. <span class="nc">확정 여부 미확인</span>' : lower(c) ? ". 상고심에서 일부 파기" : ""}</p>${c.r != null && !c.na ? `<button type="button" data-r="${c.r}">이 비율 적용</button>` : ""}</div>`).join("") || "<p>맞는 판결이 없습니다. 다른 낱말로 찾아보십시오.</p>";
+      $("more").hidden = !!q || L.length <= 8;
+      $("more").textContent = open ? "접기" : `${L.length}건 모두 보기`;
+    }, text2 = function() {
+      const x = input2(), r = R;
+      if (!r) return "";
+      const L = [`[근재보험 예판금 산출내역] ${today}`, `사고일 ${x.accident} / ${x.kind === "death" ? "사망" : `부상, 치료 종결 ${x.careEnd}, 상실률 ${x.loss}%`} / 책임비율 ${x.ratio}%`, "", "1. 손해액 (손해액 − 산재급여) × 책임비율"];
+      r.items.forEach((i) => L.push(`- ${i.name}: (${won(i.loss)} − ${won(i.usedIns)}) × ${x.ratio}% = ${won(i.ins)}원`));
+      L.push(x.kind === "death" ? `- 유족급여 수령 방식: ${MODES[x.survMode]} (일시금 상당액 ${won(r.b.surv)}원)` : `- 장해급여 수령 방식: ${MODES[x.disMode]} (일시금 상당액 ${won(r.b.dis)}원)`);
+      if (x.kind !== "death" && x.parts.length) L.push(`- 장해진단: ${x.parts.map((p) => `${p.name || "부위 미기재"} ${p.rate}%${p.temp ? `(한시 ${p.months % 12 ? p.months + "개월" : p.months / 12 + "년"})` : ""}${p.pre ? `(기왕증 ${p.pre}%)` : ""}${p.ref ? "(산재 등급으로 찾은 참고값, 감정 전 추정)" : ""}`).join(", ")}`);
+      if (Object.keys(x.P).length) L.push("- 지급확인원 입력: " + pays.filter((p) => num(p.amt)).map((p) => `${PAYS[p.type][0]} ${won(num(p.amt))}원${p.from || p.to ? `(${p.from || ""}~${p.to || ""})` : ""}`).join(", "));
+      L.push(`- 위자료: ${won(r.sol)}원`);
+      if (r.prepaid) L.push(`- 이미 준 배상금: −${won(r.prepaid)}원`);
+      if (r.faultCover) L.push(`- 피재자과실담보: ${won(r.faultCover)}원`);
+      if (r.delay) L.push(`- 지연손해금 ${r.delayDays}일(${x.delayMode === "in" ? "한도 안" : "한도 별도"}): ${won(r.delay)}원`);
+      if (r.cost && x.costMode) L.push(`- 소송비용(${x.costMode === "in" ? "한도 안" : "한도 별도"}): ${won(r.cost)}원`);
+      L.push(`- 보험 손해액: ${won(r.loss)}원`, "", "2. 일실수입 기간별 계산");
+      r.rows.forEach((g) => L.push(`- ${g.s}~${g.e}개월(${g.part}): 월 ${won(g.monthly)}원${x.kind === "death" ? " × 2/3" : ""} × ${+(g.rate * 100).toFixed(2)}% × ${g.h.toFixed(4)} = ${won(g.amt)}원`));
+      if (x.kind === "death") {
+        L.push("", $("heirMsg").textContent);
+        const T = r.items.find((i) => i.key === "lost");
+        if (T && !x.ownShare) r.heirs.list.forEach((h) => {
+          const l = T.loss * h.share, u = h.recv ? Math.min(l, T.usedIns / r.heirs.n) : 0;
+          L.push(`- ${h.name}: (${won(l)} − ${won(u)}) × ${x.ratio}% = ${won(Math.max(0, l - u) * x.ratio / 100)}원`);
+        });
+      }
+      L.push("", `3. 예판금: ${won(r.pay)}원 (1인당 한도 ${x.limit ? won(x.limit) + "원" : "없음"}, 자기부담금 ${won(x.deduct)}원)`, `   회사의 법률상 손해배상액: ${won(r.lawPrin)}원`);
+      if (!$("est").hidden) L.push("   ※ " + $("est").textContent);
+      L.push("   ※ 보상한도액, 자기부담금과 빼는 순서는 증권에서 확인");
+      if (!$("alert").hidden) L.push("", "확인할 점", ...[...$("alert").querySelectorAll("li")].map((e) => "- " + e.textContent));
+      const S = side2(x, r);
+      if (S.length) L.push("", "예판금에 넣지 않은 금액", ...S.map((s) => `- ${s[0]}: ${s[1]} (${s[2]})`));
+      L.push("", "근거: 대법원 2023다297141, 2021다241618(공제 후 과실상계), 2020다216240, 2009다8581", "책임비율 범위는 확정 여부를 확인하지 못한 하급심을 포함한 참고용입니다.", "내부 검토용 시뮬레이션이며 실제 판결·합의 결과와 다를 수 있음");
+      return L.join("\n");
+    }, report2 = function() {
+      const x = input2(), r = R;
+      if (!r) return null;
+      const death = x.kind === "death", w1 = (v) => won(v) + "원", neg = (v) => v ? "−" + won(v) : "0";
+      const yr = (s, e) => {
+        const [a, b, c] = s.split("-").map(Number), [d, f, g] = e.split("-").map(Number);
+        return d - a - (f < b || f === b && g < c ? 1 : 0);
+      };
+      const items = r.items.map((i) => [i.name, won(i.loss), neg(i.usedIns), won(i.ins)]), one = (n, v) => items.push([n, "", "", v]);
+      one("위자료", won(r.sol));
+      if (r.prepaid) one("이미 준 배상금", "−" + won(r.prepaid));
+      if (r.faultCover) one("피재자과실담보", won(r.faultCover));
+      if (x.delayMode === "in" && r.delay) one(`지연손해금 ${won(r.delayDays)}일`, won(r.delay));
+      if (x.costMode === "in" && r.cost) one("소송비용", won(r.cost));
+      items.push({ b: 1, t: ["보험 손해액", won(r.gross), neg(r.dedIns), won(r.loss)] });
+      if (r.inner !== r.loss) one("한도·자기부담금·분담 적용 뒤", won(r.inner));
+      if (x.delayMode === "out" && r.delay) one("지연손해금(한도 별도)", won(r.delay));
+      if (x.costMode === "out" && r.cost) one("소송비용(한도 별도)", won(r.cost));
+      items.push({ b: 1, t: ["예판금", "", "", won(r.pay)] });
+      const T = r.items.find((i) => i.key === "lost"), H = r.heirs, tm = (p) => p.temp ? ` 한시 ${p.months % 12 ? p.months + "개월" : p.months / 12 + "년"}` : "";
+      const facts = [
+        ["사고일", x.accident],
+        ["구분", (death ? "사망" : "부상·장해") + ", " + TYPES[$("ctype").value]],
+        ["사고 당시 나이", `만 ${yr(x.birth, x.accident)}세`],
+        ["책임비율", `사업주 ${x.ratio}%, 근로자 과실 ${100 - x.ratio}%`],
+        ["소득 기준", x.incomeType === "salary" ? `월급여 ${w1(x.salary)}` : `${num($("ownWage").value) ? "직접 넣은 노임" : $("job").value + " 노임"}, 월 ${x.workDays}일`],
+        ["1인당 보상한도", x.limit ? w1(x.limit) : "입력 없음(한도 미적용)"],
+        ["자기부담금", x.deduct ? w1(x.deduct) : "없음"],
+        ["회사의 법률상 배상액", w1(r.lawPrin)]
+      ];
+      if (death) facts.push(["유족급여 수령 방식", MODES[x.survMode]], ["유족급여(일시금 상당)", w1(r.b.surv)]);
+      else facts.push(["치료 종결일", x.careEnd], ["산재 장해등급", x.grade ? x.grade + "급" : "입력 없음"], ["상실률", x.parts.length ? x.parts.map((p) => `${p.name || "부위 미기재"} ${p.rate}%${tm(p)}${p.pre ? `(기왕증 ${p.pre}%)` : ""}`).join(", ") : `영구 ${x.loss}%${x.tempLoss ? `, 한시 ${x.tempLoss}%(${x.tempMonths}개월)` : ""}${x.preexist ? `, 기왕증 ${x.preexist}%` : ""}`], ["장해급여(일시금 상당)", w1(r.b.dis)]);
+      const rs = [...new Set([-20, -10, 0, 10, 20].map((d) => Math.min(100, Math.max(0, x.ratio + d))))];
+      const warn = [...$("est").hidden ? [] : [$("est").textContent], ...$("alert").hidden ? [] : [...$("alert").querySelectorAll("li")].map((e) => e.textContent), ...side2(x, r).map((s) => `예판금에 넣지 않은 금액: ${s[0]} ${s[1]} (${s[2]})`), "보상한도액, 자기부담금과 빼는 순서, 지연손해금·소송비용의 보상 여부는 증권과 약관 원문에서 확인하십시오.", `위자료는 ${x.solMode === "auto" ? "기준금액 × 상실률 × 책임비율로 추정한 값" : "직접 넣은 값"}입니다.`];
+      return {
+        date: today,
+        name: $("rname").value.trim(),
+        sample: isEx,
+        pay: w1(r.pay),
+        range: $("range").textContent,
+        facts,
+        items,
+        formula: `(손해액 − 같은 성질의 산재급여) × 책임비율 ${x.ratio}%. 위자료에서는 산재급여를 빼지 않습니다.`,
+        rows: r.rows.map((g) => [`${g.s}~${g.e} (${g.part})`, `${w1(g.monthly)}${death ? ", 생계비 1/3 공제" : ""}`, +(g.rate * 100).toFixed(2) + "%", g.h.toFixed(4), won(g.amt)]),
+        heirs: death && !x.ownShare && H && H.list.length && T ? H.list.map((h) => {
+          const l = T.loss * h.share, u = h.recv ? Math.min(l, T.usedIns / H.n) : 0;
+          return [`${h.name}(${h.num}/${H.den})${h.recv ? " 수급" : ""}`, won(l), neg(u), won(Math.max(0, l - u) * x.ratio / 100)];
+        }) : null,
+        sens: [rs.map((v) => v === x.ratio ? `${v}%(적용)` : v + "%"), rs.map((v) => won(GJ.calc({ ...x, ratio: v }).pay / 1e4))],
+        warn,
+        foot: ["근거: 대법원 2023다297141, 2021다241618(공제 후 과실상계), 2020다216240, 2009다8581", "내부 검토용 시뮬레이션이며 실제 판결·합의 결과와 다를 수 있습니다. 최종 판단은 담당자와 법무가 합니다.", $("maker").textContent]
+      };
+    }, bar2 = function() {
+      const inp = view === "input";
+      if (!$("barb")) return;
+      $("barl").innerHTML = inp ? MISS.length ? `필수 입력<b>${MISS.length}개 남음</b>` : "필수 입력<b>완료</b>" : `예판금<b>${R ? won(R.pay) + "원" : "-"}</b>`;
+      $("barb").textContent = inp ? "산출하기" : wide.matches ? "결과 보기" : "입력값 고치기";
+      $("bar").classList.toggle("on", inp ? !seen.go : !seen.qbox);
+    }, go2 = function(v, to) {
+      view = v;
+      document.getElementById("gj").dataset.view = v;
+      seen.go = seen.qbox = true;
+      bar2();
+      if (to) {
+        const e = $(to);
+        scrollTo({ top: Math.max(0, e.getBoundingClientRect().top + scrollY - 16) });
+      }
+    }, submit2 = function() {
+      draw2();
+      if (MISS.length) {
+        $("need").hidden = false;
+        $("need").textContent = `${MISS.map((e) => e[1]).join(", ")} 입력이 필요합니다.`;
+        MISS.forEach((e) => $(e[0]).setAttribute("aria-invalid", "true"));
+        const f = $(MISS[0][0]);
+        f.focus({ preventScroll: true });
+        f.scrollIntoView({ block: "center" });
+        return;
+      }
+      go2("result", "out");
+      save();
+    };
+    var drawFut = drawFut2, drawParts = drawParts2, drawPays = drawPays2, load = load2, input = input2, compare = compare2, side = side2, drawPaid = drawPaid2, stat = stat2, drawMp = drawMp2, drawMl = drawMl2, withPart = withPart2, range2 = range22, drawFind = drawFind2, addRef = addRef2, resetFind = resetFind2, draw = draw2, paint = paint2, drawCases = drawCases2, text = text2, report = report2, bar = bar2, go = go2, submit = submit2;
+    const $ = (i) => document.getElementById("gj-" + i), won = (n) => Math.round(n).toLocaleString("ko-KR");
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const num = (v) => {
+      const n = parseFloat(String(v ?? "").replace(/[^\d.]/g, ""));
+      return isFinite(n) ? n : 0;
+    };
+    const blank = (v) => String(v ?? "").trim() === "" ? null : num(v);
+    const today = (() => {
+      const d = /* @__PURE__ */ new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    })();
+    const IDS = ["accident", "birth", "careEnd", "workAge", "job", "ownWage", "salary", "retireAge", "workDays", "severance", "loss", "preexist", "tempLoss", "tempTerm", "tempMonths", "ratio", "ctype", "solBase", "solFixed", "past", "funeral", "lifeYears", "careN", "careFrom", "careTo", "avgWage", "grade", "bRest", "bDis", "bNurse", "bSurv", "bFun", "spouse", "kids", "parents", "recv", "recvN", "shareOwn", "kidsY", "parY", "survMode", "disMode", "bFutMed", "bFutNurse", "limit", "deduct", "dedOrder", "prepaid", "other", "judge", "payDay", "delayMode", "cost", "costMode", "solInt", "inner", "endType", "actual", "stayEnd", "homeInc"];
+    const EXCL = [["noIns", "산재보험 급부가 이루어지지 않음", "특별약관 제1조 제2항. 의무보험 미가입이면 받았을 금액을 뺀 초과분만 봅니다(보통약관 제8조 제3항)."], ["x3y", "재해일부터 3년이 지난 뒤 배상청구를 받음", "특별약관 제3조 제4호"], ["xdust", "티끌, 먼지, 석면, 분진, 소음으로 생긴 손해", "특별약관 제3조 제5호"], ["xsub", "원수급인·하도급인의 근로자(미리 정한 보험료 없음)", "보통약관 제4조 제1항 제4호"], ["xdrive", "근로자의 무면허·음주운전 또는 고의·범죄", "보통약관 제4조 제1항 제2·3호"], ["xintent", "회사의 고의, 또는 고의·중과실 법령위반이 사고 원인", "보통약관 제4조 제1항 제1호"]];
+    const FREE = { tempTerm: "36", workAge: "65", workDays: "20", retireAge: "60", ratio: "70", job: "보통인부", ctype: "machine", solBase: "100,000,000", funeral: "5,000,000", grade: "", spouse: "", recv: "auto", survMode: "pen", disMode: "lump", delayMode: "", costMode: "", endType: "suit", dedOrder: "before" };
+    const EX = { v: { ...FREE, spouse: "legal", kids: "2", kidsY: "2", accident: "2024-05-20", birth: "1980-03-10", careEnd: "2025-03-20", loss: "25", avgWage: "120,000", grade: "10", lifeYears: "37", limit: "200,000,000", salary: "3,500,000" }, c: {}, kind: "injury", inc: "labor", sol: "auto", fut: [{ name: "핀 제거", amount: "3,000,000", every: "", first: "24" }], ex: true };
+    const BLANK = { v: { ...FREE }, c: {}, kind: "injury", inc: "labor", sol: "auto", fut: [] };
+    let parts = [], pays = [];
+    let futs = [], isEx = true, open = false, R, view = "input", MISS = [];
+    $("job").innerHTML = Object.keys(WAGE).map((k) => `<option>${k}</option>`).join("");
+    $("grade").innerHTML = '<option value="">없음·미정</option>' + Object.keys(GJ.DIS).map((k) => `<option value="${k}">${k}급 (${won(GJ.DIS[k])}일분)</option>`).join("");
+    $("ctype").innerHTML = Object.entries(TYPES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+    $("cf").innerHTML = '<option value="">전체</option>' + $("ctype").innerHTML;
+    $("excl").innerHTML = EXCL.map(([i, t, s]) => `<label class="ck"><input type="checkbox" id="gj-${i}"><span>${t}<span class="hint">${s}</span></span></label>`).join("");
+    const CK = ["faultCover", "foreign", ...EXCL.map((e) => e[0])], radio = (n) => {
+      var _a2;
+      return (_a2 = document.querySelector(`input[name=gj-${n}]:checked`)) == null ? void 0 : _a2.value;
+    };
+    const rowBox = (p, i, name, body) => `<div class="fr">${body}<button type="button" data-rm="${i}" aria-label="${name} 삭제">삭제</button></div>`;
+    const cell = (id, i, k, v, label, attr = "", cls = "") => `<label for="gj-${id}${k}${i}"${cls ? ` class="${cls}"` : ""}>${label}<input id="gj-${id}${k}${i}" data-r="${i}" data-f="${k}" value="${esc(v || "")}" ${attr}></label>`;
+    const TERM = [["", "영구장해"], ["36", "한시 3년"], ["60", "한시 5년"], ["t", "한시, 직접 입력"]];
+    const isRef = (p) => !!p.ref && num(p.rate) === num(p.ref.v);
+    const badge = (p) => !p.ref ? "" : isRef(p) ? `참고값, 감정 전 추정 (${esc(p.ref.g)}급, ${esc(p.ref.n)}, 직업계수 ${esc(p.ref.c)}). ${esc(p.ref.s)}` : `직접 수정함 (참고값 ${esc(p.ref.v)}%에서)`;
+    const state = () => ({ v: Object.fromEntries(IDS.map((i) => [i, $(i).value])), c: Object.fromEntries(CK.map((i) => [i, $(i).checked])), kind: radio("kind"), inc: radio("inc"), sol: radio("sol"), fut: futs, parts, pays, ex: isEx, view });
+    const commonW = [...COMMON_PAST, ...WAGE_FROM.map((d, i) => [d, WAGE["보통인부"][i]])];
+    const lower = (c) => !c.c.startsWith("대법원"), CHECKED = ["2023나20869", "2015나46116", "2011나17107"], unsure = (c) => lower(c) && !CHECKED.some((n) => c.c.includes(n));
+    const usable = (t) => CASES.filter((c) => c.r != null && !c.x && (!t || c.t === t));
+    const range = (t) => {
+      const r = usable(t).map((c) => c.r);
+      return { n: r.length, lo: Math.min(...r), hi: Math.max(...r) };
+    };
+    const refStat = (t) => {
+      const r = REFS.filter((c) => c.src === "ref" && !c.na && (!t || c.t === t)).map((c) => c.r).sort((a, b) => a - b), n = r.length;
+      return n ? { n, lo: r[0], hi: r[n - 1], md: n % 2 ? r[(n - 1) / 2] : (r[n / 2 - 1] + r[n / 2]) / 2 } : null;
+    };
+    const show = (cls, on) => document.querySelectorAll("#gj ." + cls).forEach((e) => e.hidden = !on);
+    const MODES = { lump: "일시금", pen: "연금", half: "절반씩", wait: "아직 받지 않음" };
+    const COEF = [["56", "5와 6 모두 보기"], ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => [String(n), String(n)])];
+    const opts = (a, first) => (first ? `<option value="">${first}</option>` : "") + a.map(([v, n]) => `<option value="${v}">${n}</option>`).join("");
+    $("mg").innerHTML = opts(Object.keys(NAT).map((k) => [k, k + "급"]), "고르십시오");
+    $("mc").innerHTML = opts(COEF);
+    $("mj").innerHTML = opts(Object.entries(JOBG).map(([k, v]) => [k, v[0]]), "고르지 않음");
+    let pick = -1, found = null;
+    const fmt = (a, b) => a === b ? a + "%" : `${a}~${b}%`, coefs = () => $("mc").value === "56" ? [5, 6] : [+$("mc").value];
+    const REDOV = REDO.map((o) => ({ n: o.n, a: Math.max(0, (o.loss + o.rest) * o.r - o.ben) + o.s, b: (Math.max(0, o.loss - o.ben) + o.rest) * o.r + o.s })), mx = Math.max(...REDOV.map((o) => o.b));
+    $("redo").innerHTML = REDOV.map((o) => `<div class="r"><b>${o.n}</b>${[["a", "cut"], ["b", "pay"]].map(([k, c]) => `<div class="b"><i style="width:${o[k] / mx * 100}%;background:var(--${c})"></i><span>${won(o[k] / 1e4)}만</span></div>`).join("")}</div>`).join("");
+    $("law").innerHTML = BASIS.map(([t, d, l]) => `<div><h3>${t}</h3><p>${d}</p><p>${l.map(([n, i]) => `${n}`).join(", ")}</p></div>`).join("");
+    const KEY = "gj-plus-state-1", hot = null;
+    const save = () => {
+      var _a2;
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state()));
+      } catch {
+      }
+      (_a2 = hot == null ? void 0 : hot.snapshot) == null ? void 0 : _a2.call(hot, state);
+    };
+    document.addEventListener("input", (e) => {
+      const t = e.target;
+      if (t.id === "gj-cf" || t.id === "gj-cq") {
+        drawCases2();
+        return;
+      }
+      if (!t.closest("#gj-f")) return;
+      if (t.classList.contains("m")) {
+        const end = t.value.length - t.selectionEnd, d = t.value.replace(/\D/g, "");
+        t.value = d ? Number(d).toLocaleString("en-US") : "";
+        try {
+          const p = Math.max(0, t.value.length - end);
+          t.setSelectionRange(p, p);
+        } catch {
+        }
+      }
+      if (t.id === "gj-mg") drawMp2();
+      if (t.id === "gj-mp") {
+        pick = -1;
+        drawMl2();
+      }
+      if (t.id === "gj-mc") drawMl2();
+      if (t.name === "gj-mi") pick = +t.value;
+      if (/^gj-m[gpcjit]/.test(t.id)) {
+        drawFind2();
+        return;
+      }
+      if (t.dataset.k) futs[t.dataset.i][t.dataset.k] = t.value;
+      if (t.dataset.f) {
+        const bx = t.closest("#gj-parts") ? parts : pays;
+        bx[t.dataset.r][t.dataset.f] = t.value;
+        if (bx === parts && t.dataset.f === "type") {
+          drawParts2();
+          $("ptype" + t.dataset.r).focus();
+        }
+      }
+      if (t.dataset.f === "rate" && $("pb" + t.dataset.r)) $("pb" + t.dataset.r).textContent = badge(parts[t.dataset.r]).replace(/&[^;]+;/g, "");
+      isEx = false;
+      draw2();
+      save();
+    });
+    $("find").addEventListener("toggle", drawFind2);
+    $("madd").addEventListener("click", addRef2);
+    $("cfold").addEventListener("toggle", () => {
+      $("cfl").textContent = $("cfold").open ? "접기" : "열어보기";
+    });
+    $("ctype").addEventListener("change", () => {
+      $("cf").value = $("ctype").value;
+      open = false;
+      drawCases2();
+    });
+    $("addp").addEventListener("click", () => {
+      parts.push({ rate: "" });
+      drawParts2();
+      $("pname" + (parts.length - 1)).focus();
+      draw2();
+      save();
+    });
+    $("addb").addEventListener("click", () => {
+      pays.push({ type: radio("kind") === "death" ? "survL" : "rest" });
+      drawPays2();
+      $("btype" + (pays.length - 1)).focus();
+      draw2();
+      save();
+    });
+    for (const [id, get, dr] of [["parts", () => parts, drawParts2], ["pays", () => pays, drawPays2]]) $(id).addEventListener("click", (e) => {
+      var _a2;
+      const i = (_a2 = e.target.dataset) == null ? void 0 : _a2.rm;
+      if (i !== void 0) {
+        get().splice(i, 1);
+        dr();
+        isEx = false;
+        draw2();
+        save();
+      }
+    });
+    $("addf").addEventListener("click", () => {
+      futs.push({ name: "", amount: "", every: "", first: "" });
+      drawFut2();
+      $("fn" + (futs.length - 1)).focus();
+      draw2();
+      save();
+    });
+    $("futs").addEventListener("click", (e) => {
+      var _a2;
+      const i = (_a2 = e.target.dataset) == null ? void 0 : _a2.del;
+      if (i !== void 0) {
+        futs.splice(i, 1);
+        drawFut2();
+        draw2();
+        save();
+      }
+    });
+    const wide = matchMedia("(min-width:861px)"), seen = { go: true, qbox: true };
+    $("f").addEventListener("submit", (e) => {
+      e.preventDefault();
+      submit2();
+    });
+    $("barb").addEventListener("click", () => view === "input" ? submit2() : wide.matches ? go2("result", "out") : go2("input", "fbox"));
+    $("back").addEventListener("click", () => {
+      go2("input", "fbox");
+      save();
+    });
+    wide.addEventListener("change", bar2);
+    let last = null;
+    const swap = (s) => {
+      last = state();
+      load2(s);
+      save();
+      $("new").textContent = "되돌리기";
+    };
+    $("new").addEventListener("click", () => {
+      if (last) {
+        const s = last;
+        last = null;
+        load2(s);
+        $("new").textContent = "모두 지우기";
+      } else {
+        swap(BLANK);
+        go2("input");
+      }
+      save();
+    });
+    $("ex").addEventListener("click", () => swap(EX));
+    $("clist").addEventListener("click", (e) => {
+      var _a2;
+      const r = (_a2 = e.target.dataset) == null ? void 0 : _a2.r;
+      if (r) {
+        $("ratio").value = r;
+        isEx = false;
+        draw2();
+        save();
+        e.target.textContent = `${r}% 적용함`;
+      }
+    });
+    $("cs").addEventListener("change", () => {
+      open = false;
+      drawCases2();
+    });
+    $("more").addEventListener("click", () => {
+      open = !open;
+      drawCases2();
+    });
+    const saver = ((_a = window.claude) == null ? void 0 : _a.use) ? Promise.resolve(window.claude.use("downloads")).catch(() => null) : null;
+    const NOSAVE = "이 화면에서는 파일을 저장할 수 없습니다. 크롬이나 엣지에서 대시보드를 열어 저장하십시오. 아래는 같은 보고서 그림입니다.";
+    $("pdf").addEventListener("click", async () => {
+      const m = report2(), say = (t) => {
+        $("pdfmsg").textContent = t;
+      };
+      if (!m) {
+        say("필요한 입력을 먼저 채우십시오.");
+        return;
+      }
+      $("pdf").disabled = true;
+      $("pdfimg").hidden = true;
+      say("보고서를 만드는 중입니다.");
+      let cv = null;
+      const fall = (t) => {
+        say(t);
+        if (cv) {
+          $("pdfimg").src = cv.toDataURL("image/png");
+          $("pdfimg").hidden = false;
+        }
+      };
+      try {
+        const all = JSON.stringify(m) + "근재보험 예판금 산출 보고서 작성일 내부 검토용 사건과 조건 내역 항목 손해액 공제 책임비율 적용 뒤 기간별 계산 상속인별 확인할 점 외 개 구간 대시보드에서";
+        try {
+          await Promise.race([Promise.all([400, 600, 700].map((w) => document.fonts.load(w + ' 20px "IBM Plex Sans KR"', all))), new Promise((f) => setTimeout(f, 4e3))]);
+        } catch {
+        }
+        cv = GJPDF.draw(m).canvas;
+        const data = GJPDF.pdf(cv, "근재보험 예판금 산출 보고서"), filename = `예판금_산출보고서_${today.replace(/-/g, "")}.pdf`;
+        if (saver) {
+          const d = await Promise.race([saver, new Promise((f) => setTimeout(() => f(null), 8e3))]);
+          if (!d) fall(NOSAVE);
+          else {
+            await d.save({ filename, data });
+            say("PDF를 저장했습니다. 내려받기 폴더를 확인하십시오.");
+          }
+        } else {
+          const u = URL.createObjectURL(data), l = document.createElement("a");
+          l.href = u;
+          l.download = filename;
+          document.body.append(l);
+          l.click();
+          l.remove();
+          setTimeout(() => URL.revokeObjectURL(u), 6e4);
+          say("PDF 내려받기를 시작했습니다. 파일이 없으면 브라우저의 내려받기 차단 여부를 확인하십시오.");
+        }
+      } catch (e) {
+        if ((e == null ? void 0 : e.code) === "declined") say("저장을 취소했습니다.");
+        else if ((e == null ? void 0 : e.code) === "rate_limited") say("저장 확인 창이 이미 열려 있거나 요청이 많습니다. 잠시 뒤 다시 누르십시오.");
+        else fall(cv ? NOSAVE : "PDF를 만들지 못했습니다. 산출내역 복사를 쓰십시오.");
+      } finally {
+        $("pdf").disabled = false;
+      }
+    });
+    $("copy").addEventListener("click", async () => {
+      const t = text2();
+      if (!t) {
+        $("copied").textContent = "필요한 입력을 먼저 채우십시오.";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(t);
+        $("copied").textContent = "복사했습니다.";
+      } catch {
+        const a = $("copytext");
+        a.hidden = false;
+        a.value = t;
+        a.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch {
+        }
+        if (ok) a.hidden = true;
+        $("copied").textContent = ok ? "복사했습니다." : "아래 글을 선택해 복사하십시오.";
+      }
+    });
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) seen[e.target.id.slice(3)] = e.isIntersecting;
+      bar2();
+    });
+    io.observe($("qbox"));
+    io.observe($("go"));
+    const start = (d) => {
+      var _a2;
+      let s = d && d.v ? d : null;
+      const back = !!s;
+      if (!s) try {
+        s = JSON.parse(localStorage.getItem(KEY));
+      } catch {
+      }
+      load2(s && s.v && (back || !s.ex) ? s : BLANK);
+      go2(back && s.view === "result" && R ? "result" : "input");
+      $("cf").value = "";
+      drawCases2();
+      (_a2 = hot == null ? void 0 : hot.snapshot) == null ? void 0 : _a2.call(hot, state);
+    };
+    (hot == null ? void 0 : hot.ready) ? hot.ready(start) : start(hot == null ? void 0 : hot.data);
+  }
+})();
+</script>
+</body></html>
