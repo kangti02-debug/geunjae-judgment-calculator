@@ -1,0 +1,16 @@
+{
+  "name": "geunjae-judgment-calculator",
+  "version": "1.1.0",
+  "private": true,
+  "description": "근재보험 사용자배상책임 예판금 산출 보완판 (망분리 오프라인 대시보드 및 계산 엔진)",
+  "scripts": {
+    "build:offline": "node 소스/build-offline.js",
+    "check:offline": "node tests/check-offline.js",
+    "test": "node --test tests/engine.test.js",
+    "verify": "npm test && npm run build:offline && npm run check:offline"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "lightningcss": "^1.29.0"
+  }
+}

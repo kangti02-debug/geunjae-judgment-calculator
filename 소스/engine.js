@@ -15,10 +15,10 @@
   const addYears = (s, n) => { const o = D(s); const y = o.y + n; const d = o.m === 2 && o.d === 29 && (y % 4 || (y % 100 === 0 && y % 400)) ? 28 : o.d; return iso({ y, m: o.m, d }); };
   const days = (a, b) => Math.max(0, Math.round((Date.parse(b) - Date.parse(a)) / 864e5));
 
-  // 단리 연금현가율(월 5/12%), 누계 240 상한
+  // 단리 연금현가율(월 5/12%), 누계 240 상한 (최대 12,000개월 = 1,000년 방어 상한)
   const HT = [0];
   function H(n) {
-    n = Math.max(0, Math.floor(n));
+    n = Math.min(12000, Math.max(0, Math.floor(Number.isFinite(n) ? n : 0)));
     for (let k = HT.length; k <= n; k++) HT[k] = HT[k - 1] + 1 / (1 + k * 5 / 1200);
     return Math.min(240, HT[n]);
   }
@@ -47,25 +47,42 @@
      연금은 산재보험법 63조 순위(배우자만, 없으면 자격 있는 자녀, 부모), 일시금은 65조 순위(배우자, 자녀 전원, 부모 전원)
      recv: auto 또는 spouse | child | parent 로 직접 지정 */
   function heirs(o) {
-    const int = v => Math.max(0, Math.floor(v || 0));
-    const kids = int(o.kids), par = kids ? 0 : Math.min(2, int(o.parents)), sp = o.spouse === 'legal', anySp = o.spouse !== 'none', den = (sp ? 3 : 0) + 2 * (kids + par);
-    const ky = Math.min(kids, int(o.kidsY)), py = Math.min(2, int(o.parY)), able = anySp || ky > 0 || py > 0;
+    const int = v => { const n = Math.floor(Number(v) || 0); return Number.isFinite(n) ? Math.max(0, n) : 0; };
+    const kids = Math.min(50, int(o.kids)), parInput = Math.min(2, int(o.parents)), par = kids ? 0 : parInput;
+    const sp = o.spouse === 'legal', anySp = o.spouse !== 'none' && !!o.spouse, den = (sp ? 3 : 0) + 2 * (kids + par);
+    const ky = Math.min(kids, int(o.kidsY));
+    // 자녀가 없을 때는 실제 부모 수(par) 이내로만 연금 자격 부모 수를 제한(존재하지 않는 부모 배제)
+    const py = kids ? (parInput > 0 ? Math.min(parInput, int(o.parY)) : Math.min(2, int(o.parY))) : Math.min(par, int(o.parY));
+    const able = anySp || ky > 0 || py > 0;
     const pension = o.mode !== 'lump' && able;
     const list = [];
     if (sp) list.push({ who: 'spouse', name: '배우자', num: 3 });
     for (let i = 0; i < kids; i++) list.push({ who: 'child', name: kids > 1 ? `자녀${i + 1}` : '자녀', num: 2 });
     for (let i = 0; i < par; i++) list.push({ who: 'parent', name: par > 1 ? `부모${i + 1}` : '부모', num: 2 });
-    let recv, want;
-    if (o.recv && o.recv !== 'auto') { recv = o.recv; want = int(o.recvN) || 99; }
+    const rawRecvN = o.recvN, hasRecvN = rawRecvN !== null && rawRecvN !== undefined && String(rawRecvN).trim() !== '';
+    let recv, want, recvCapped = false, recvZero = false;
+    if (o.recv && o.recv !== 'auto') {
+      recv = o.recv;
+      if (recv === 'spouse') {
+        want = 1;
+      } else {
+        want = hasRecvN ? int(rawRecvN) : 99;
+        if (hasRecvN && want === 0) recvZero = true;
+      }
+    }
     else if (anySp) { recv = 'spouse'; want = 1; }
     else if (pension) { recv = ky ? 'child' : 'parent'; want = ky || py; }
     else { recv = kids ? 'child' : 'parent'; want = 99; }
-    const same = list.filter(h => h.who === recv), n = Math.min(same.length, want);
+    const same = list.filter(h => h.who === recv);
+    const maxElig = pension ? (recv === 'spouse' ? (anySp ? 1 : 0) : recv === 'child' ? ky : recv === 'parent' ? py : 0) : same.length;
+    const capN = Math.min(same.length, maxElig);
+    if (o.recv && o.recv !== 'auto' && hasRecvN && want > capN && same.length > capN) recvCapped = true;
+    const n = Math.min(capN, want);
     same.slice(0, n).forEach(h => h.recv = true);
-    list.forEach(h => { h.share = h.num / den; });
+    list.forEach(h => { h.share = den ? h.num / den : 0; });
     // 연금 가산: 수급권자와 생계를 같이한 수급자격자 1명마다 5%, 20%까지(별표 3)
     const heads = (anySp ? 1 : 0) + ky + py, penRate = 0.47 + Math.min(0.2, 0.05 * heads);
-    return { list, den, recv, n, able, pension, penRate, share: den ? same.slice(0, n).reduce((a, h) => a + h.share, 0) : 0 };
+    return { list, den, recv, n, able, pension, penRate, recvCapped, recvZero, share: den ? same.slice(0, n).reduce((a, h) => a + h.share, 0) : 0 };
   }
 
   /* 부위별 장해를 합친 상실률(%): 1 − Π(1 − 상실률 × (1 − 기왕증)). m = 치료 종결 뒤 개월. m을 비우면 영구장해만 */
@@ -136,12 +153,21 @@
     const lifeM = Math.round((x.lifeYears || 0) * 12);
 
     // 향후치료비·보조구: {amount, every(년, 0이면 한 번), first(사고 뒤 개월)}
+    const FUT_CAP = 1200;
     const fut = (x.future || []).filter(f => f.amount > 0).map(f => {
-      let t = 0, n = 0;
-      if (!f.every) { t = f.amount * pv(f.first || 0); n = 1; }
-      else for (let m = f.first || 0; m <= lifeM && n < 600; m += Math.max(1, Math.round(f.every * 12))) { t += f.amount * pv(m); n++; }
-      return { ...f, count: n, pv: Math.floor(t * keep) };
+      let t = 0, n = 0, truncated = false;
+      const startM = Math.max(0, Math.round(f.first || 0));
+      if (!f.every) { t = f.amount * pv(startM); n = 1; }
+      else {
+        const step = Math.max(1, Math.round(f.every * 12));
+        for (let m = startM; m <= lifeM; m += step) {
+          if (n >= FUT_CAP) { truncated = true; break; }
+          t += f.amount * pv(m); n++;
+        }
+      }
+      return { ...f, count: n, truncated, pv: Math.floor(t * keep) };
     });
+    if (!death && fut.some(f => f.truncated)) warn.push(`반복 향후치료비·보조구 횟수가 상한(${FUT_CAP}회)을 넘어 일부 기간이 제외되었습니다. 반복 주기와 여명을 확인하십시오.`);
     const futSum = death ? 0 : fut.reduce((a, f) => a + f.pv, 0);
 
     // 개호비: 보통인부 노임 × 인원 × 365/12
@@ -171,6 +197,10 @@
     };
     if (x.noIns) warn.push('산재 급부가 이루어지지 않은 상태입니다. 사용자배상책임 특별약관 제1조 제2항은 급부가 이루어진 경우에 한하여 보상한다고 정합니다.');
     const hr = death && x.family ? heirs({ ...x.family, mode: x.survMode }) : null, sh = x.share ?? (hr ? hr.share : 0);
+    const noHeir = !!(death && !x.ownShare && hr && hr.list.length === 0);
+    if (noHeir) warn.push('입력된 법정상속인(법률상 배우자·자녀·부모)이 없습니다. 실제 손해배상 청구권자와 상속분을 별도로 확인하십시오.');
+    if (death && !x.ownShare && hr && hr.recvCapped) warn.push('직접 지정한 수급 인원이 연금 수급자격자 수를 넘어 자격자 수만큼만 유족급여를 공제했습니다.');
+    if (death && !x.ownShare && hr && hr.recvZero) warn.push('수급 인원이 0명으로 지정되어 유족급여를 공제하지 않았습니다.');
     const items = [];
     const add = (key, name, loss, ben, ben2) => {
       if (loss <= 0) return;
@@ -203,9 +233,10 @@
     const prepaid = x.prepaid || 0;
     const lawPrin = Math.max(0, sum('law') + sol - prepaid);
     let insPrin = Math.max(0, sum('ins') + sol - prepaid);
-    // 피재자과실담보 특별약관(사망 한정): 본인 과실로 못 받는 재산상 손해를 더함
+    // 피재자과실담보 특별약관(사망 한정): 본인 과실로 못 받는 재산상 손해를 더함(약관상 사업주 책임 0% 제외)
     let faultCover = 0;
     if (death && x.faultCover && r > 0) faultCover = items.reduce((a, i) => a + Math.max(0, i.loss - i.usedIns) * (1 - r), 0);
+    if (death && x.faultCover && r === 0) warn.push('사업주 책임비율이 0%인 경우 약관상 피재자과실담보 특별약관은 적용되지 않습니다.');
     // 지연손해금(선고일까지 연 5%)과 소송비용: in 한도 안, out 한도와 별도, 그 밖은 더하지 않음
     const delayDays = x.judge ? days(x.accident, x.judge) : 0, cost = x.cost || 0;
     const limit = x.limit > 0 ? x.limit : Infinity, ded = x.deduct || 0;
@@ -229,7 +260,7 @@
     const pension = Math.floor(death ? (hr ? aw * 365 * hr.penRate * (x.survMode === 'half' ? 0.5 : 1) : 0) : aw * (PEN[x.grade] || 0));
     if (outside > 0 && x.other > 0) warn.push('한도와 별도로 더한 지연손해금·소송비용은 다른 보험과 나누지 않았습니다.');
     if (loss > limit) warn.push('손해액이 1인당 보상한도액을 넘어 한도까지만 반영했습니다.');
-    return { pay, heirs: hr, share: sh, mStay: fg ? mStay : null, pension, inner, outside, cost, oldLaw: Math.floor(oldLaw), oldPay, after, afterDays, own, recourse, solo: Math.floor(solo), loss: Math.floor(loss), lawPrin: Math.floor(lawPrin), insPrin: Math.floor(insPrin), items, rows, careRows, fut, gross, sol, soloAuto, faultCover: Math.floor(faultCover), delay, delayDays, prepaid, est, b, restDays, mWork, mCare, mTemp, lifeM, work, warn, A1, A2, care, futSum, sev,
+    return { pay, heirs: hr, noHeir, share: sh, mStay: fg ? mStay : null, pension, inner, outside, cost, oldLaw: Math.floor(oldLaw), oldPay, after, afterDays, own, recourse, solo: Math.floor(solo), loss: Math.floor(loss), lawPrin: Math.floor(lawPrin), insPrin: Math.floor(insPrin), items, rows, careRows, fut, gross, sol, soloAuto, faultCover: Math.floor(faultCover), delay, delayDays, prepaid, est, b, restDays, mWork, mCare, mTemp, lifeM, work, warn, A1, A2, care, futSum, sev,
       dedLaw: items.reduce((a, i) => a + i.used, 0), dedIns: items.reduce((a, i) => a + i.usedIns, 0), propIns: Math.floor(sum('ins')), propLaw: Math.floor(sum('law')) };
   }
   root.GJ = { calc, heirs, combine, H, pv, months, addYears, days, wageRows, net, DIS, PEN };

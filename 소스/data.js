@@ -1,5 +1,11 @@
-/* 화면에서 쓰는 기준값과 판결 목록. 노임을 갱신할 때는 WAGE_FROM 끝에 조사월, 각 직종 끝에 단가를 더한다 */
+/* 화면에서 쓰는 기준값과 판결 목록. 노임을 갱신할 때는 WAGE_FROM 끝에 조사월, 각 직종 끝에 단가를 더하거나 화면의 노임단가 업로드 기능을 쓴다 */
 const WAGE_FROM = ['2024-09-01', '2025-05-01', '2025-09-01', '2026-05-01'];
+const WAGE_META = {
+  sourceName: '대한건설협회 건설업 임금실태조사',
+  appliedLabel: '2026년 9월 1일 적용(2026년 5월 조사 기준)',
+  commonStart: '2019-05-01',
+  otherStart: WAGE_FROM[0]
+};
 const WAGE = {
   '보통인부': [169804, 171037, 172068, 172698], '작업반장': [213033, 214661, 215907, 218316], '특별인부': [221506, 224490, 226122, 228717],
   '조력공': [180331, 179958, 179028, 181496], '비계공': [279433, 279613, 281939, 284440], '형틀목공': [272831, 273074, 275790, 275379],
@@ -132,3 +138,206 @@ const PAYS = {
   nurseM: ['간병료(요양급여 중)', 'nurse'], nurse: ['간병급여', 'nurse'], med: ['요양급여(치료비)', 'med'],
   survL: ['유족급여(일시금)', 'survL'], survP: ['유족급여(연금)', 'survP'], fun: ['장례비', 'fun'], job: ['직업재활급여', 'job'], spec: ['장해·유족특별급여', 'spec']
 };
+
+/* 사용자 업로드 노임단가(CSV 또는 JSON)를 검증·병합한다.
+   CSV 지원 형식:
+   1) 행=직종, 열=기준일(YYYY-MM-DD): 직종,2026-09-01,2027-01-01
+   2) 행=기준일(YYYY-MM-DD), 열=직종: 기준일,보통인부,작업반장
+   JSON 지원 형식:
+   { appliedLabel?, sourceName?, wageFrom: ["YYYY-MM-DD",...], wages: { "직종": [단가,...] } }
+   또는 { dates: [...], wages: {...} } */
+function parseWageUpload(text, fileName, baseFrom = WAGE_FROM, baseWage = WAGE, baseCommon = COMMON_PAST) {
+  const ISO = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+  const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+  const MAX_JOBS = 200, MAX_DATES = 100, MAX_CELLS = 5000, MAX_JOB_LEN = 40, MAX_META_LEN = 80;
+  const hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const validDate = s => {
+    if (!ISO.test(s)) return false;
+    const [y, m, d] = s.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  };
+  const parseAmt = v => {
+    if (typeof v === 'number') {
+      return Number.isSafeInteger(v) && v > 0 && v <= 1e8 ? v : null;
+    }
+    if (typeof v !== 'string') return null;
+    const s = v.trim().replace(/원$/, '').trim();
+    if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(s)) return null;
+    const n = Number(s.replace(/,/g, ''));
+    return Number.isSafeInteger(n) && n > 0 && n <= 1e8 ? n : null;
+  };
+  const raw = String(text ?? '').replace(/^\uFEFF/, '').trim();
+  if (!raw) throw new Error('파일이 비어 있습니다.');
+
+  const updates = new Map(); // job -> Map(date -> amount)
+  let label = '', sourceName = '', cellCount = 0;
+  const addEntry = (job, dt, amt, loc) => {
+    const j = String(job ?? '').trim();
+    if (!j) throw new Error(`${loc ? loc + ': ' : ''}직종명이 비어 있습니다.`);
+    if (j.length > MAX_JOB_LEN) throw new Error(`${loc ? loc + ': ' : ''}직종명이 너무 깁니다(${MAX_JOB_LEN}자 이하).`);
+    if (FORBIDDEN_KEYS.has(j)) throw new Error(`${loc ? loc + ': ' : ''}허용되지 않는 직종명입니다: ${j}`);
+    if (!validDate(dt)) throw new Error(`${loc ? loc + ': ' : ''}기준일 형식이 올바르지 않습니다: ${dt} (YYYY-MM-DD 형식 필요)`);
+    const v = parseAmt(amt);
+    if (v === null) throw new Error(`${loc ? loc + ': ' : ''}${j} (${dt})의 단가가 올바르지 않습니다: ${amt}`);
+    if (!updates.has(j)) {
+      if (updates.size >= MAX_JOBS) throw new Error(`직종 수가 상한(${MAX_JOBS}개)을 초과했습니다.`);
+      updates.set(j, new Map());
+    }
+    const jm = updates.get(j);
+    if (jm.has(dt)) throw new Error(`${loc ? loc + ': ' : ''}${j} (${dt}) 기준일이 중복되었습니다.`);
+    jm.set(dt, v);
+    cellCount++;
+    if (cellCount > MAX_CELLS) throw new Error(`업로드 항목 수가 상한(${MAX_CELLS}건)을 초과했습니다.`);
+  };
+
+  if (raw.startsWith('{')) {
+    let obj;
+    try { obj = JSON.parse(raw); } catch { throw new Error('JSON 형식을 해석할 수 없습니다.'); }
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('JSON 최상위는 객체여야 합니다.');
+    const dates = obj.wageFrom || obj.dates;
+    const wobj = obj.wages;
+    if (!Array.isArray(dates) || !dates.length || !wobj || typeof wobj !== 'object' || Array.isArray(wobj)) {
+      throw new Error('JSON에는 wageFrom(날짜 배열)과 wages(직종별 단가 객체)가 필요합니다.');
+    }
+    if (dates.length > MAX_DATES) throw new Error(`기준일 수가 상한(${MAX_DATES}개)을 초과했습니다.`);
+    const seenDates = new Set();
+    const normDates = dates.map((d, idx) => {
+      if (typeof d !== 'string') throw new Error(`${idx + 1}번째 기준일이 문자열이 아닙니다.`);
+      const ds = d.trim();
+      if (!validDate(ds)) throw new Error(`기준일 형식이 올바르지 않습니다: ${d}`);
+      if (seenDates.has(ds)) throw new Error(`기준일이 중복되었습니다: ${ds}`);
+      seenDates.add(ds);
+      return ds;
+    });
+    for (const job of Object.keys(wobj)) {
+      const arr = wobj[job];
+      if (!Array.isArray(arr) || arr.length !== normDates.length) throw new Error(`${job}의 단가 개수(${Array.isArray(arr) ? arr.length : 0})가 기준일 개수(${normDates.length})와 다릅니다.`);
+      arr.forEach((v, i) => {
+        if (v !== null && v !== '' && v !== undefined) addEntry(job, normDates[i], v, `${job}[${i + 1}]`);
+      });
+    }
+    label = typeof obj.appliedLabel === 'string' ? obj.appliedLabel.trim().slice(0, MAX_META_LEN) : '';
+    sourceName = typeof obj.sourceName === 'string' ? obj.sourceName.trim().slice(0, MAX_META_LEN) : '';
+  } else {
+    // 엄격 CSV 파싱 (따옴표 종결 및 행별 열 개수 검사)
+    const parseCsvLine = (line, rowNo) => {
+      const cells = []; let cur = '', q = false, inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (q) {
+          if (ch === '"') {
+            if (line[i + 1] === '"') { cur += '"'; i++; }
+            else { q = false; inQ = true; }
+          } else cur += ch;
+        } else {
+          if (ch === '"' && !cur.length && !inQ) { q = true; }
+          else if (ch === ',') { cells.push(cur.trim()); cur = ''; inQ = false; }
+          else if (inQ && ch !== ' ' && ch !== '\t') throw new Error(`${rowNo}행: 닫힌 따옴표 뒤에 잘못된 문자가 있습니다.`);
+          else cur += ch;
+        }
+      }
+      if (q) throw new Error(`${rowNo}행: 따옴표가 닫히지 않았습니다.`);
+      cells.push(cur.trim());
+      return cells;
+    };
+    const rawLines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const lines = rawLines.map((l, idx) => parseCsvLine(l, idx + 1));
+    if (lines.length < 2 || lines[0].length < 2) throw new Error('CSV에는 헤더 행과 1개 이상의 데이터 행이 필요합니다.');
+    const head = lines[0];
+    for (let r = 1; r < lines.length; r++) {
+      if (lines[r].length !== head.length) {
+        throw new Error(`${r + 1}행의 열 개수(${lines[r].length})가 헤더(${head.length})와 다릅니다. 쉼표가 든 금액은 따옴표("175,000")로 감싸거나 쉼표를 빼십시오.`);
+      }
+    }
+    const headHasDates = head.slice(1).every(c => validDate(c));
+    const colHasDates = lines.slice(1).every(r => validDate(r[0]));
+    if (headHasDates) {
+      const dates = head.slice(1);
+      if (dates.length > MAX_DATES) throw new Error(`기준일 수가 상한(${MAX_DATES}개)을 초과했습니다.`);
+      const seenDates = new Set();
+      dates.forEach((d, c) => {
+        if (seenDates.has(d)) throw new Error(`헤더 ${c + 2}열: 기준일이 중복되었습니다(${d}).`);
+        seenDates.add(d);
+      });
+      const seenJobs = new Set();
+      for (let r = 1; r < lines.length; r++) {
+        const row = lines[r], job = row[0];
+        if (!job) throw new Error(`${r + 1}행: 직종명이 비어 있습니다.`);
+        if (seenJobs.has(job)) throw new Error(`${r + 1}행: 직종이 중복되었습니다(${job}).`);
+        seenJobs.add(job);
+        for (let c = 0; c < dates.length; c++) {
+          const val = row[c + 1];
+          if (val !== undefined && val !== '') addEntry(job, dates[c], val, `${r + 1}행 ${c + 2}열`);
+        }
+      }
+    } else if (colHasDates) {
+      const jobs = head.slice(1);
+      if (lines.length - 1 > MAX_DATES) throw new Error(`기준일 수가 상한(${MAX_DATES}개)을 초과했습니다.`);
+      const seenJobs = new Set();
+      jobs.forEach((j, c) => {
+        if (!j) throw new Error(`헤더 ${c + 2}열: 직종명이 비어 있습니다.`);
+        if (seenJobs.has(j)) throw new Error(`헤더 ${c + 2}열: 직종이 중복되었습니다(${j}).`);
+        seenJobs.add(j);
+      });
+      const seenDates = new Set();
+      for (let r = 1; r < lines.length; r++) {
+        const row = lines[r], dt = row[0];
+        if (seenDates.has(dt)) throw new Error(`${r + 1}행: 기준일이 중복되었습니다(${dt}).`);
+        seenDates.add(dt);
+        for (let c = 0; c < jobs.length; c++) {
+          const val = row[c + 1];
+          if (val !== undefined && val !== '') addEntry(jobs[c], dt, val, `${r + 1}행 ${c + 2}열`);
+        }
+      }
+    } else {
+      throw new Error('CSV 첫 행의 열 제목 또는 첫 열에 YYYY-MM-DD 형식의 기준일이 있어야 합니다.');
+    }
+  }
+
+  if (!updates.size) throw new Error('반영할 노임단가 항목이 없습니다.');
+
+  // 기본 단가표와 병합(직종별 [날짜, 단가] 정렬 배열 생성, 프로토타입 오염 방지)
+  const tables = Object.create(null);
+  const allJobs = [...new Set([...Object.keys(baseWage), ...updates.keys()])];
+  const uploadedDates = new Set();
+  let changedCount = 0;
+  for (const j of allJobs) {
+    const map = new Map();
+    if (j === '보통인부') baseCommon.forEach(([d, w]) => map.set(d, w));
+    if (hasOwn(baseWage, j)) baseFrom.forEach((d, i) => map.set(d, baseWage[j][i]));
+    if (updates.has(j)) {
+      for (const [d, w] of updates.get(j).entries()) {
+        if (map.get(d) !== w) changedCount++;
+        map.set(d, w);
+        uploadedDates.add(d);
+      }
+    }
+    tables[j] = [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  }
+  const sortedUploaded = [...uploadedDates].sort();
+  return {
+    fileName: String(fileName || '업로드 단가표').trim().slice(0, MAX_META_LEN),
+    appliedLabel: label || `${sortedUploaded[sortedUploaded.length - 1]} 기준 업로드 반영`,
+    sourceName: sourceName || '사용자 업로드 노임단가',
+    uploadedJobs: [...updates.keys()],
+    uploadedDates: sortedUploaded,
+    latestDate: sortedUploaded[sortedUploaded.length - 1],
+    changedCount,
+    tables
+  };
+}
+
+function makeWageCsvTemplate(baseFrom = WAGE_FROM, baseWage = WAGE) {
+  const lastIdx = baseFrom.length - 1;
+  const lastDate = baseFrom[lastIdx];
+  const [y, m] = lastDate.split('-').map(Number);
+  const nextDate = m < 9 ? `${y}-09-01` : `${y + 1}-05-01`;
+  const header = ['직종', lastDate, nextDate];
+  const rows = Object.keys(baseWage).map(j => [j, baseWage[j][lastIdx], '']);
+  return '\uFEFF' + [header, ...rows].map(r => r.join(',')).join('\r\n');
+}
+
+if (typeof globalThis !== 'undefined') {
+  globalThis.GJ_DATA = { WAGE_FROM, WAGE_META, WAGE, COMMON_PAST, TYPES, CASES, REFS, REDO, BASIS, PAYS, parseWageUpload, makeWageCsvTemplate };
+}

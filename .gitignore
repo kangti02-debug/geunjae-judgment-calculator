@@ -1,0 +1,5 @@
+node_modules/
+소스/offline.html
+.DS_Store
+Thumbs.db
+*.log
