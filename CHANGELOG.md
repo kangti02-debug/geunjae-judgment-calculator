@@ -7,7 +7,12 @@
 
 ## 2026-12-31
 
-### 5. 다른 PC/프로젝트 인수인계 체계 정비 (`HANDOFF.md`, `README.md`, `CHANGELOG.md`, `AGENTS.md`, `CLAUDE.md`)
+### 6. 4분 사용 설명 동영상 제작·Gmail 발송 및 최종 3중 통합 백업
+- 실제 `근재_예판금_산출_보완판_망분리용.html` 화면(1920×1080 Full HD) + 한국어 신경망 내레이션(`ko-KR-SunHiNeural`) + 동기화 자막·12챕터 구성의 **`근재_예판금_산출_사용설명서_4분.mp4`** (4분 18초, 7.55 MB) 생성.
+- 최종 망분리 HTML과 4분 MP4 동영상을 `kangti02@gmail.com`으로 발송 완료.
+- 최신 인수인계서(`HANDOFF.md`, `CHANGELOG.md`, `README.md`, `AGENTS.md`, `CLAUDE.md`)와 동영상 포함 전체 산출물을 **GitHub(`chore-push-file-to`), 바탕화면(`AI놀이터`), 구글 드라이브(`G:\내 드라이브`)** 3곳에 완전 백업.
+
+### 5. 다른 PC/프로젝트 인수인계 체계 정비 (`HANDOFF.md`, `README.md`, `CHANGELOG.md`, `AGENTS.md`, `CLAUDE.md`) — 커밋 `994f05f`
 - 다른 PC나 새 AI 세션에서 폴더만 열어도 이전 작업 이력, 확정 정책 6건, 남은 2·3단계 로드맵, 검증 명령을 즉시 파악할 수 있도록 루트 인수인계 문서 및 AI 에이전트 지침 파일 추가.
 - GitHub(`chore-push-file-to`), 바탕화면(`AI놀이터`), 구글 드라이브(`G:\내 드라이브`) 3곳 동기화.
 

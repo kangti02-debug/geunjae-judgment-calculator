@@ -45,6 +45,8 @@ npm.cmd run verify
 ```text
 .
 ├── 근재_예판금_산출_보완판_망분리용.html   # 배포용 단일 오프라인 HTML (자동 생성)
+├── 근재_예판금_산출_사용설명서_4분.mp4     # 4분 18초 Full HD 한국어 사용 설명 동영상
+├── sanjae_mcbride_ref.html               # 산재–맥브라이드 42건 연계 참고표 원본 모듈
 ├── 소스/
 │   ├── index.html                        # 화면 마크업·스타일
 │   ├── app.js                            # UI 상태, 검증, sessionStorage, 노임 업로드, 참고표 연동
